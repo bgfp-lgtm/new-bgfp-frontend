@@ -313,9 +313,9 @@ const ContactModal = ({
                     Locations
                   </p>
                   <p className="text-gray-800 font-medium text-sm leading-relaxed">
-                    UK: Seymour Road, London N8 0BH
+                    UK: Seymour Road, London N8 0BH (Pan UK)
                     <br />
-                    India: serving clients nationwide
+                    India: Rohini, New Delhi (Pan India)
                   </p>
                 </div>
               </div>
@@ -329,10 +329,17 @@ const ContactModal = ({
                     Contact Info
                   </p>
                   <p className="text-gray-800 font-medium text-sm">
-                    bgfp@birthgiverfilmproduction.com
+                    <a href="tel:+447776842718" className="hover:text-red-600">
+                      UK / +44 7776 842718
+                    </a>
                   </p>
                   <p className="text-gray-800 font-medium text-sm mt-1">
-                    +44 7776 842718
+                    <a href="tel:+919999159950" className="hover:text-red-600">
+                      India / +91 99991 59950
+                    </a>
+                  </p>
+                  <p className="text-gray-800 font-medium text-sm mt-1">
+                    bgfp@birthgiverfilmproduction.com
                   </p>
                 </div>
               </div>

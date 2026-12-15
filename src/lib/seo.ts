@@ -32,6 +32,12 @@ export const BUSINESS = {
     postalCode: "N8 0BH",
     addressCountry: "GB",
   },
+  indiaAddress: {
+    addressLocality: "Rohini, New Delhi",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
+  indiaTelephone: "+91 99991 59950",
   geo: { latitude: 51.5823, longitude: -0.1227 },
   openingHours: "Mo-Sa 09:00-19:00",
   markets: [
@@ -219,10 +225,10 @@ export function organizationJsonLd() {
     image: BUSINESS.logo,
     email: BUSINESS.email,
     telephone: BUSINESS.telephone,
-    address: {
-      "@type": "PostalAddress",
-      ...BUSINESS.ukAddress,
-    },
+    address: [
+      { "@type": "PostalAddress", ...BUSINESS.ukAddress },
+      { "@type": "PostalAddress", ...BUSINESS.indiaAddress },
+    ],
     geo: {
       "@type": "GeoCoordinates",
       ...BUSINESS.geo,
@@ -246,7 +252,15 @@ export function organizationJsonLd() {
         contactType: "sales",
         telephone: BUSINESS.telephone,
         email: BUSINESS.email,
-        areaServed: BUSINESS.markets.map((m) => m.code),
+        areaServed: "GB",
+        availableLanguage: ["English"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: BUSINESS.indiaTelephone,
+        email: BUSINESS.email,
+        areaServed: "IN",
         availableLanguage: ["English"],
       },
     ],

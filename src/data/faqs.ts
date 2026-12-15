@@ -15,7 +15,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Where is Birthgiver Film Productions based?",
     answer:
-      "We are based in the United Kingdom and India. Our UK studio is on Seymour Road, London N8 0BH, and we produce work for clients across the UK and India, as well as for brands worldwide.",
+      "We are based in the United Kingdom and India. Our UK studio is on Seymour Road, London N8 0BH, our India office is in Rohini, New Delhi, and we produce work for clients across the UK and India, as well as for brands worldwide.",
   },
   {
     question: "Do you work with businesses in India?",
@@ -35,7 +35,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How do I get a quote for a project?",
     answer:
-      "Send us a brief through the contact page, email bgfp@birthgiverfilmproduction.com, or call or WhatsApp +44 7776 842718. We reply with questions about scope, timeline and budget, then a proposal for the project.",
+      "Send us a brief through the contact page, email bgfp@birthgiverfilmproduction.com, or call +44 7776 842718 (UK) or +91 99991 59950 (India). We reply with questions about scope, timeline and budget, then a proposal for the project.",
   },
 ];
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/contact",
   fallbackTitle: "Contact Birthgiver | Film Production UK & India",
   fallbackDescription:
-    "Contact Birthgiver Film Productions in the UK and India to discuss your film, video marketing or website project. Call or WhatsApp +44 7776 842718.",
+    "Contact Birthgiver Film Productions in the UK and India to discuss your film, video marketing or website project. Call +44 7776 842718 (UK) or +91 99991 59950 (India).",
 });
 
 export default function ContactLayout({
