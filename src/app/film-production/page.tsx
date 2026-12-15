@@ -12,8 +12,12 @@ import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
+import FilmLinks from "@/components/film/FilmLinks";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import FaqSection from "@/components/FaqSection";
+import { filmFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("film-production");
@@ -22,10 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/film-production",
     // NOTE: this page's Strapi `seo.metaTitle` is currently empty, so this
     // fallback is what actually ships. Set metaTitle in Strapi to override.
-    fallbackTitle:
-      "Film Production Services UK | Birthgiver Film Productions",
+    fallbackTitle: "Film Production Company UK & India | Birthgiver",
     fallbackDescription:
-      "Full-service film production in the UK — from concept to final cut. Corporate video, commercials and cinematic brand storytelling.",
+      "Full-service film production in the UK and India, from concept to final cut. Commercials, corporate video, documentaries and cinematic brand films.",
   });
 }
 
@@ -36,27 +39,27 @@ export default async function FilmProductionPage() {
   const pageResponse = await getPageBySlug("film-production");
   const pageBlock =
     pageResponse?.data?.[0]?.blocks?.find(
-      (block: any) => block.__component === "blocks.film"
+      (block: any) => block.__component === "blocks.film",
     ) ||
     pageResponse?.data?.[0]?.blocks?.find(
-      (block: any) => block.__component === "blocks.marketing"
+      (block: any) => block.__component === "blocks.marketing",
     );
 
   const herosection = pageBlock?.herosection;
 
   const servicesResponse = await getPageBySlug("services");
   const serviceBlock = servicesResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.service"
+    (block: any) => block.__component === "blocks.service",
   );
 
   const filmServiceData = serviceBlock?.services?.find(
-    (service: any) => service.href === "/film-production"
+    (service: any) => service.href === "/film-production",
   );
   const subServices = filmServiceData?.subServices || [];
 
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
-    (block: any) => block.__component === "homepage.collaborations"
+    (block: any) => block.__component === "homepage.collaborations",
   );
 
   const logos =
@@ -74,30 +77,28 @@ export default async function FilmProductionPage() {
     "Bringing stories to life with cinematic excellence. We manage every frame from concept to final cut.";
   const heroVideo = herosection?.video?.url
     ? getStrapiMedia(herosection.video.url)
-    : "/film.mp4";
+    : null;
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: heroTitle,
-    description: heroDesc,
-    serviceType: "Film Production",
-    provider: {
-      "@type": "Organization",
-      name: "Birthgiver Film Productions",
-      url: "https://www.birthgiverfilmproductions.com",
-      logo: "https://www.birthgiverfilmproductions.com/logo.png",
-    },
-    areaServed: "Global",
-    url: "https://www.birthgiverfilmproductions.com/film-production",
-  };
+  const structuredData = [
+    serviceJsonLd({
+      name: heroTitle,
+      description: heroDesc,
+      serviceType: "Film Production",
+      path: "/film-production",
+      offers: subServices.map((service: any) => ({
+        name: service.title,
+        description: service.description,
+      })),
+    }),
+    breadcrumbJsonLd([
+      { name: "Services", path: "/services" },
+      { name: "Film Production", path: "/film-production" },
+    ]),
+  ];
 
   return (
     <main className="bg-white text-zinc-900 w-full min-h-screen selection:bg-red-600 selection:text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      <JsonLd data={structuredData} />
       {/* 1. HERO SECTION (NO CHANGE) */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         <div className="absolute inset-0 w-full h-full z-0">
@@ -108,7 +109,7 @@ export default async function FilmProductionPage() {
             playsInline
             className="w-full h-full object-cover opacity-90"
           >
-            <source src={heroVideo || ""} type="video/mp4" />
+            {heroVideo && <source src={heroVideo} type="video/mp4" />}
           </video>
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
@@ -202,6 +203,10 @@ export default async function FilmProductionPage() {
           </div>
         </section>
       )}
+
+      <FaqSection faqs={filmFaqs} title="Film production questions" />
+
+      <FilmLinks />
 
       <CTASectionTwo />
     </main>

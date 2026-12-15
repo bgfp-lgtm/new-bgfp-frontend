@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import CTASection from "@/components/CTASection";
+import { projectDisplayTitle, projectSlug } from "@/lib/projects";
 import Link from "next/link";
 import Image from "next/image";
 import VideoModal from "./VideoModal";
@@ -86,7 +86,10 @@ export default function ProjectPage({
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
               {heading}
             </h2>
-            <p className="text-gray-500">Click a project to watch its video.</p>
+            <p className="text-gray-500">
+              TV commercials, ad films and brand films for clients in the UK
+              and India. Select a project to watch it.
+            </p>
           </div>
 
           {!displayedProjects ? (
@@ -103,21 +106,13 @@ export default function ProjectPage({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {displayedProjects.map((project: any) => {
                 const hasLink = project.link && project.link.trim().length > 0;
+                const href = `/projects/${projectSlug(project)}`;
 
                 return (
-                  <button
+                  <Link
                     key={project.id}
-                    disabled={!hasLink}
-                    suppressHydrationWarning // ADD THIS
-                    onClick={() => {
-                      if (hasLink) {
-                        setOpenVideoUrl(project.link);
-                        setOpenTitle(project.title);
-                      }
-                    }}
-                    className={`group relative w-full aspect-video rounded-3xl overflow-hidden text-left focus:outline-none transition-all duration-500 ${
-                      hasLink ? "cursor-pointer" : "cursor-default"
-                    }`}
+                    href={href}
+                    className="group relative block w-full aspect-video rounded-3xl overflow-hidden text-left focus:outline-none transition-all duration-500"
                   >
                     {/* 1. Background Image (Scales on Hover) */}
                     {project.image?.url ? (
@@ -125,7 +120,7 @@ export default function ProjectPage({
                         width={1000}
                         height={1000}
                         src={project.image.url}
-                        alt={`${project.title} image`}
+                        alt={projectDisplayTitle(project)}
                         className="w-full h-full object-cover transform transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                       />
                     ) : (
@@ -161,10 +156,10 @@ export default function ProjectPage({
 
                       {/* B. Title (SECOND) */}
                       <h3 className="text-xl md:text-xl font-bold text-white tracking-wide drop-shadow-md leading-tight text-left">
-                        {project.title}
+                        {projectDisplayTitle(project)}
                       </h3>
                     </div>
-                  </button>
+                  </Link>
                 );
               })}
             </div>

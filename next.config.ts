@@ -68,7 +68,9 @@ const nextConfig: NextConfig = {
               "font-src 'self' data: https://*; " +
               "connect-src 'self' https://*; " +
               "media-src 'self' https://* data: blob:; " +
-              "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; " +
+              // google.com is needed for the Maps embed on /contact, which
+              // this policy previously blocked.
+              "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com; " +
               "upgrade-insecure-requests;",
           },
           {

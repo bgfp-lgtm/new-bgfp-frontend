@@ -1,0 +1,1100 @@
+{
+ "date": "2026-12-15",
+ "base": "http://localhost:3456",
+ "site_files": {
+  "/robots.txt": {
+   "status": 200,
+   "content_type": "text/plain",
+   "is_html": false
+  },
+  "/llms.txt": {
+   "status": 200,
+   "content_type": "text/plain; charset=UTF-8",
+   "is_html": false
+  },
+  "/sitemap.xml": {
+   "status": 200,
+   "content_type": "application/xml",
+   "is_html": false
+  }
+ },
+ "summary": {
+  "pages": 48,
+  "errors": 0,
+  "pages_with_jsonld": 48,
+  "pages_with_one_h1": 48,
+  "titles_over_60": 2,
+  "descriptions_over_160": 0,
+  "titles_mentioning_india": 15,
+  "pages_mentioning_india": 48
+ },
+ "pages": [
+  {
+   "url": "http://localhost:3456/",
+   "status": 200,
+   "title": "Birthgiver Film Productions | Film Studio in UK & India",
+   "title_len": 55,
+   "description_len": 152,
+   "canonical": "https://www.birthgiverfilmproductions.com",
+   "h1": [
+    "BirthGiver Film Productions"
+   ],
+   "jsonld_types": [
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 1018,
+   "mentions_uk": 14,
+   "mentions_india": 9,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/services",
+   "status": 200,
+   "title": "Film, Marketing & Web Services UK & India | Birthgiver",
+   "title_len": 54,
+   "description_len": 154,
+   "canonical": "https://www.birthgiverfilmproductions.com/services",
+   "h1": [
+    "Our Services"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 2059,
+   "mentions_uk": 21,
+   "mentions_india": 10,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production",
+   "status": 200,
+   "title": "Film Production Company UK & India | Birthgiver",
+   "title_len": 47,
+   "description_len": 153,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production",
+   "h1": [
+    "End-to-End Film Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 890,
+   "mentions_uk": 9,
+   "mentions_india": 6,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/marketing-strategy",
+   "status": 200,
+   "title": "Video Marketing Strategy Agency UK & India | Birthgiver",
+   "title_len": 55,
+   "description_len": 144,
+   "canonical": "https://www.birthgiverfilmproductions.com/marketing-strategy",
+   "h1": [
+    "Marketing & Strategy"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 768,
+   "mentions_uk": 11,
+   "mentions_india": 5,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/software-development",
+   "status": 200,
+   "title": "Website & Software Development UK & India | Birthgiver",
+   "title_len": 54,
+   "description_len": 125,
+   "canonical": "https://www.birthgiverfilmproductions.com/software-development",
+   "h1": [
+    "Software & Development"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 928,
+   "mentions_uk": 5,
+   "mentions_india": 4,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/projects",
+   "status": 200,
+   "title": "Film & Video Production Portfolio UK & India | Birthgiver",
+   "title_len": 57,
+   "description_len": 143,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects",
+   "h1": [
+    "Our Projects"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 328,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/about-us",
+   "status": 200,
+   "title": "About Birthgiver | Film Production Studio UK & India",
+   "title_len": 52,
+   "description_len": 160,
+   "canonical": "https://www.birthgiverfilmproductions.com/about-us",
+   "h1": [
+    "BirthGiver Film Productions"
+   ],
+   "jsonld_types": [
+    "AboutPage",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 881,
+   "mentions_uk": 3,
+   "mentions_india": 2,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/contact",
+   "status": 200,
+   "title": "Contact Birthgiver | Film Production UK & India",
+   "title_len": 47,
+   "description_len": 147,
+   "canonical": "https://www.birthgiverfilmproductions.com/contact",
+   "h1": [
+    "Let's build something bold."
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "ContactPage",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 174,
+   "mentions_uk": 6,
+   "mentions_india": 5,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/careers",
+   "status": 200,
+   "title": "Film Production Careers UK & India | Birthgiver",
+   "title_len": 47,
+   "description_len": 115,
+   "canonical": "https://www.birthgiverfilmproductions.com/careers",
+   "h1": [
+    "Start Your Film Career"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 515,
+   "mentions_uk": 4,
+   "mentions_india": 2,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/blog",
+   "status": 200,
+   "title": "Film Production & Video Marketing Blog | Birthgiver",
+   "title_len": 51,
+   "description_len": 141,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog",
+   "h1": [
+    "Film Production & Video Marketing Insights"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 357,
+   "mentions_uk": 10,
+   "mentions_india": 2,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/film-production/tv-commercials",
+   "status": 200,
+   "title": "TV Commercial & Ad Film Production UK & India | Birthgiver",
+   "title_len": 58,
+   "description_len": 128,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/tv-commercials",
+   "h1": [
+    "TV Commercial & Ad Film Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 661,
+   "mentions_uk": 11,
+   "mentions_india": 8,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/corporate-video",
+   "status": 200,
+   "title": "Corporate Video Production UK & India | Birthgiver",
+   "title_len": 50,
+   "description_len": 137,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/corporate-video",
+   "h1": [
+    "Corporate Video Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 549,
+   "mentions_uk": 7,
+   "mentions_india": 6,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/brand-films",
+   "status": 200,
+   "title": "Brand Film Production UK & India | Birthgiver",
+   "title_len": 45,
+   "description_len": 135,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/brand-films",
+   "h1": [
+    "Brand Film Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 478,
+   "mentions_uk": 7,
+   "mentions_india": 6,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/social-media-video",
+   "status": 200,
+   "title": "Social Media & Digital Video Production UK & India",
+   "title_len": 50,
+   "description_len": 147,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/social-media-video",
+   "h1": [
+    "Social Media & Digital Video Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 459,
+   "mentions_uk": 7,
+   "mentions_india": 6,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/documentaries",
+   "status": 200,
+   "title": "Documentary Production Company UK & India | Birthgiver",
+   "title_len": 54,
+   "description_len": 156,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/documentaries",
+   "h1": [
+    "Documentary Production"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 415,
+   "mentions_uk": 7,
+   "mentions_india": 6,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/uk",
+   "status": 200,
+   "title": "Film & Video Production Company UK | Birthgiver",
+   "title_len": 47,
+   "description_len": 158,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/uk",
+   "h1": [
+    "Film & Video Production in the UK"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 518,
+   "mentions_uk": 25,
+   "mentions_india": 4,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/film-production/india",
+   "status": 200,
+   "title": "Film & Ad Film Production Company India | Birthgiver",
+   "title_len": 52,
+   "description_len": 160,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/india",
+   "h1": [
+    "Film & Ad Film Production in India"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 597,
+   "mentions_uk": 8,
+   "mentions_india": 19,
+   "title_mentions_india": true
+  },
+  {
+   "url": "http://localhost:3456/film-production/london",
+   "status": 200,
+   "title": "Film & Video Production Company London | Birthgiver",
+   "title_len": 51,
+   "description_len": 157,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/london",
+   "h1": [
+    "Film & Video Production in London"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 518,
+   "mentions_uk": 28,
+   "mentions_india": 4,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/film-production/mumbai",
+   "status": 200,
+   "title": "Ad Film Production House Mumbai | Birthgiver",
+   "title_len": 44,
+   "description_len": 146,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/mumbai",
+   "h1": [
+    "Ad Film & Video Production in Mumbai"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 521,
+   "mentions_uk": 6,
+   "mentions_india": 9,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/film-production/delhi",
+   "status": 200,
+   "title": "Corporate Video & Ad Film Production Delhi NCR | Birthgiver",
+   "title_len": 59,
+   "description_len": 142,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/delhi",
+   "h1": [
+    "Corporate Video & Ad Film Production in Delhi NCR"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 513,
+   "mentions_uk": 5,
+   "mentions_india": 6,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/film-production/bangalore",
+   "status": 200,
+   "title": "Corporate & Product Video Production Bangalore | Birthgiver",
+   "title_len": 59,
+   "description_len": 140,
+   "canonical": "https://www.birthgiverfilmproductions.com/film-production/bangalore",
+   "h1": [
+    "Corporate & Product Video Production in Bangalore"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization",
+    "ProfessionalService",
+    "Service",
+    "WebSite"
+   ],
+   "words": 453,
+   "mentions_uk": 5,
+   "mentions_india": 6,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/en-passant-trailer",
+   "status": 200,
+   "title": "En Passant Trailer | Birthgiver Film Productions",
+   "title_len": 48,
+   "description_len": 113,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/en-passant-trailer",
+   "h1": [
+    "En Passant"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 184,
+   "mentions_uk": 2,
+   "mentions_india": 2,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/lfw-metaverse-marketing",
+   "status": 200,
+   "title": "LFW Metaverse Marketing | Birthgiver Film Productions",
+   "title_len": 53,
+   "description_len": 118,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/lfw-metaverse-marketing",
+   "h1": [
+    "LFW Metaverse"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 200,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/kia-motors",
+   "status": 200,
+   "title": "Kia Motors Commercial | Birthgiver Film Productions",
+   "title_len": 51,
+   "description_len": 116,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/kia-motors",
+   "h1": [
+    "Kia Motors"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 206,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/carlsberg-smooth-soda",
+   "status": 200,
+   "title": "Carlsberg Smooth Soda Commercial",
+   "title_len": 32,
+   "description_len": 127,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/carlsberg-smooth-soda",
+   "h1": [
+    "Carlsberg Smooth Soda"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 204,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/royal-enfield",
+   "status": 200,
+   "title": "Royal Enfield Commercial | Birthgiver Film Productions",
+   "title_len": 54,
+   "description_len": 119,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/royal-enfield",
+   "h1": [
+    "Royal Enfield"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 206,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/samsung-tv-commercial",
+   "status": 200,
+   "title": "Samsung TV Commercial | Birthgiver Film Productions",
+   "title_len": 51,
+   "description_len": 116,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/samsung-tv-commercial",
+   "h1": [
+    "Samsung"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 207,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/vox-pop-1",
+   "status": 200,
+   "title": "Vox Pop 1 Corporate Film | Birthgiver Film Productions",
+   "title_len": 54,
+   "description_len": 119,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/vox-pop-1",
+   "h1": [
+    "Vox Pop 1"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 210,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/marks-and-spencer-london-tv-commercial",
+   "status": 200,
+   "title": "Marks & Spencer London TV Commercial",
+   "title_len": 36,
+   "description_len": 131,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/marks-and-spencer-london-tv-commercial",
+   "h1": [
+    "Marks & Spencer London"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 209,
+   "mentions_uk": 6,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/gym-x-brezza",
+   "status": 200,
+   "title": "Gym x Brezza Commercial | Birthgiver Film Productions",
+   "title_len": 53,
+   "description_len": 118,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/gym-x-brezza",
+   "h1": [
+    "Gym x Brezza"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/renault-duster-tv-commercial",
+   "status": 200,
+   "title": "Renault Duster TV Commercial | Birthgiver Film Productions",
+   "title_len": 58,
+   "description_len": 123,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/renault-duster-tv-commercial",
+   "h1": [
+    "Renault Duster"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 209,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/signature-d-man",
+   "status": 200,
+   "title": "Signature D Man Commercial | Birthgiver Film Productions",
+   "title_len": 56,
+   "description_len": 121,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/signature-d-man",
+   "h1": [
+    "Signature D Man"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/harappa-digital",
+   "status": 200,
+   "title": "Harappa Digital Film | Birthgiver Film Productions",
+   "title_len": 50,
+   "description_len": 123,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/harappa-digital",
+   "h1": [
+    "Harappa Digital"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/brezza-x-influencer-tv-commercial",
+   "status": 200,
+   "title": "Brezza x Influencer TV Commercial",
+   "title_len": 33,
+   "description_len": 128,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/brezza-x-influencer-tv-commercial",
+   "h1": [
+    "Brezza x Influencer"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 207,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/absolut-born-colourless-tv-commercial",
+   "status": 200,
+   "title": "Absolut Born Colourless TV Commercial",
+   "title_len": 37,
+   "description_len": 132,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/absolut-born-colourless-tv-commercial",
+   "h1": [
+    "Absolut Born Colourless"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/jeep-meridian-car",
+   "status": 200,
+   "title": "Jeep Meridian Car Commercial | Birthgiver Film Productions",
+   "title_len": 58,
+   "description_len": 123,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/jeep-meridian-car",
+   "h1": [
+    "Jeep Meridian Car"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/nexa-black-edition-tv-commercial",
+   "status": 200,
+   "title": "Nexa Black Edition TV Commercial",
+   "title_len": 32,
+   "description_len": 127,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/nexa-black-edition-tv-commercial",
+   "h1": [
+    "Nexa Black Edition"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/dabur-tulsi-toothpaste-digital-commercial",
+   "status": 200,
+   "title": "Dabur Tulsi Toothpaste Digital Commercial",
+   "title_len": 41,
+   "description_len": 136,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/dabur-tulsi-toothpaste-digital-commercial",
+   "h1": [
+    "Dabur Tulsi Toothpaste"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 207,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/dabur-neem-tooth-paste",
+   "status": 200,
+   "title": "Dabur Neem Tooth Paste Commercial",
+   "title_len": 33,
+   "description_len": 128,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/dabur-neem-tooth-paste",
+   "h1": [
+    "Dabur Neem Tooth Paste"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 207,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/safety-film-speeding-alert",
+   "status": 200,
+   "title": "Safety Film: Speeding Alert Corporate Film",
+   "title_len": 42,
+   "description_len": 137,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/safety-film-speeding-alert",
+   "h1": [
+    "Safety Film: Speeding Alert"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 208,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/dabur-clove-toothpaste",
+   "status": 200,
+   "title": "Dabur Clove Toothpaste Commercial",
+   "title_len": 33,
+   "description_len": 128,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/dabur-clove-toothpaste",
+   "h1": [
+    "Dabur Clove Toothpaste"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 204,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/brezza-s-cng-tv-commercial",
+   "status": 200,
+   "title": "Brezza S-CNG TV Commercial | Birthgiver Film Productions",
+   "title_len": 56,
+   "description_len": 121,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/brezza-s-cng-tv-commercial",
+   "h1": [
+    "Brezza S-CNG"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 209,
+   "mentions_uk": 4,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/projects/safety-film-airbag",
+   "status": 200,
+   "title": "Safety Film: Airbag Corporate Film",
+   "title_len": 34,
+   "description_len": 129,
+   "canonical": "https://www.birthgiverfilmproductions.com/projects/safety-film-airbag",
+   "h1": [
+    "Safety Film: Airbag"
+   ],
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "VideoObject",
+    "WebSite"
+   ],
+   "words": 206,
+   "mentions_uk": 3,
+   "mentions_india": 3,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/blog/why-your-uk-brand-needs-a-full-service-film-production-partner",
+   "status": 200,
+   "title": "Why Your UK Brand Needs a Full-Service Film Production Partner?",
+   "title_len": 63,
+   "description_len": 159,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog/why-your-uk-brand-needs-a-full-service-film-production-partner",
+   "h1": [
+    "Why Your UK Brand Needs a Full-Service Film Production Partner?"
+   ],
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 693,
+   "mentions_uk": 8,
+   "mentions_india": 1,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/blog/getting-your-short-film-seen-a-uk-filmmaker-s-guide",
+   "status": 200,
+   "title": "Getting Your Short Film Seen — A UK Filmmaker's Guide",
+   "title_len": 53,
+   "description_len": 159,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog/getting-your-short-film-seen-a-uk-filmmaker-s-guide",
+   "h1": [
+    "Getting Your Short Film Seen — A UK Filmmaker's Guide"
+   ],
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 769,
+   "mentions_uk": 9,
+   "mentions_india": 1,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/blog/marketing-strategy",
+   "status": 200,
+   "title": "Marketing Strategy | Birthgiver Film Productions",
+   "title_len": 48,
+   "description_len": 64,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog/marketing-strategy",
+   "h1": [
+    "Marketing Strategy"
+   ],
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 526,
+   "mentions_uk": 6,
+   "mentions_india": 1,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/blog/software-and-website-development",
+   "status": 200,
+   "title": "Software & Website Development | Birthgiver Film Productions",
+   "title_len": 60,
+   "description_len": 69,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog/software-and-website-development",
+   "h1": [
+    "Software & Website Development"
+   ],
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 417,
+   "mentions_uk": 2,
+   "mentions_india": 1,
+   "title_mentions_india": false
+  },
+  {
+   "url": "http://localhost:3456/blog/what-s-the-real-cost-of-a-corporate-video-in-the-uk-2025-insights",
+   "status": 200,
+   "title": "What's the Real Cost of a Corporate Video in the UK? (2025 Insights)",
+   "title_len": 68,
+   "description_len": 156,
+   "canonical": "https://www.birthgiverfilmproductions.com/blog/what-s-the-real-cost-of-a-corporate-video-in-the-uk-2025-insights",
+   "h1": [
+    "What's the Real Cost of a Corporate Video in the UK? (2025 Insights)"
+   ],
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Organization",
+    "ProfessionalService",
+    "WebSite"
+   ],
+   "words": 791,
+   "mentions_uk": 8,
+   "mentions_india": 1,
+   "title_mentions_india": false
+  }
+ ]
+}

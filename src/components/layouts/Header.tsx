@@ -25,7 +25,7 @@ export default function Header({ data }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const pathname = usePathname();
-  const logoUrl = getStrapiMedia(data?.logo?.url) || "/logo.png";
+  const logoUrl = getStrapiMedia(data?.logo?.url) || "/logo.webp";
 
   const navLinks = [
     { id: 1, name: "Home", path: "/" },
@@ -97,7 +97,7 @@ export default function Header({ data }: HeaderProps) {
         <Link href="/" passHref onClick={closeMenu}>
           <Image
             src={logoUrl}
-            alt={data?.logo?.name || "logo"}
+            alt="Birthgiver Film Productions logo"
             width={130}
             height={130}
             priority

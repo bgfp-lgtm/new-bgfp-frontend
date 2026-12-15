@@ -57,6 +57,8 @@ const projectQuery = () =>
         fields: ["url", "name"],
       },
     },
+    // Default page size is 25; project pages are built from this list.
+    pagination: { pageSize: 100 },
   });
 
 export async function getProject() {
@@ -378,4 +380,14 @@ export async function getPageBySlug(slug: string) {
     method: "GET",
     next: { revalidate: 3600 },
   });
+}
+
+/** All projects as an array; never throws (a CMS outage yields []). */
+export async function getProjectList() {
+  try {
+    const response = await getProject();
+    return Array.isArray(response?.data) ? response.data : [];
+  } catch {
+    return [];
+  }
 }

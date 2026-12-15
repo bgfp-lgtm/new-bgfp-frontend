@@ -6,7 +6,14 @@ import Header from "@/components/layouts/Header";
 import Footer from "@/components/layouts/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getGlobalData } from "@/data/loader";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import {
+  BUSINESS,
+  organizationJsonLd,
+  SITE_NAME,
+  SITE_URL,
+  websiteJsonLd,
+} from "@/lib/seo";
 import { DM_Sans } from "next/font/google";
 
 const dmSans = DM_Sans({
@@ -26,6 +33,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: BUSINESS.legalName,
+  category: "Film production",
+  formatDetection: { telephone: false, address: false, email: false },
   icons: {
     icon: "/logofav.png",
   },
@@ -42,6 +54,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`antialiased ${dmSans.className}`}>
+        {/* Site-wide entity graph: one Organization every page links to. */}
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <div className="overflow-x-hidden lg:overflow-x-visible">
           <Header data={headerData} />
         </div>

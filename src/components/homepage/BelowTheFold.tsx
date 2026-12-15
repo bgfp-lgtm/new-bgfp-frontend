@@ -27,6 +27,8 @@ interface Props {
     otherServices: any;
     readyData: any;
     cta: any;
+    /** Server-rendered content placed just before the closing CTA. */
+    children?: React.ReactNode;
 }
 
 export default function BelowTheFold({
@@ -35,12 +37,14 @@ export default function BelowTheFold({
     otherServices,
     readyData,
     cta,
+    children,
 }: Props) {
     return (
         <>
             <OtherServices data={otherServices} readyData={readyData} />
             <CustomerTestimonials data={testimonials} />
             <Loop data={collaborations} />
+            {children}
             <CTASection data={cta} />
         </>
     );

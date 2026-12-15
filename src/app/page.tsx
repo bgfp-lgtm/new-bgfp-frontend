@@ -7,53 +7,62 @@ import OurBrandsLogos from "@/components/OurBrandsLogos";
 import BelowTheFold from "@/components/homepage/BelowTheFold";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import FaqSection from "@/components/FaqSection";
+import { homeFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const homepage = await getHomepageQuery();
   return buildMetadata({
+    override: {
+      // Distinct from /film-production so the two pages don't compete.
+      title: "Birthgiver Film Productions | Film Studio in UK & India",
+      description:
+        "Birthgiver Film Productions is a UK and India based film production studio offering end-to-end video production, marketing strategy and web development.",
+    },
     seo: homepage?.data?.seo,
     path: "/",
-    fallbackTitle: "Birthgiver Film Productions",
+    fallbackTitle: "Film Production Company UK & India | Birthgiver",
     fallbackDescription:
-      "Comprehensive film and video production services",
+      "Birthgiver Film Productions is a UK and India based film production studio offering end-to-end video production, marketing strategy and web development.",
   });
 }
 
 export default async function Home() {
   const response = await getHomepageQuery();
+  const blocks: any[] = response?.data?.blocks ?? [];
   // Fetch Project Data
   const { data: projects } = await getProject();
 
-  const herosection = response.data.blocks.find(
+  const herosection = blocks.find(
     (blocks: any) => blocks.__component === "blocks.hero-section"
   );
 
-  const introSection = response.data.blocks.find(
+  const introSection = blocks.find(
     (blocks: any) => blocks.__component === "homepage.spectrum"
   );
 
-  const services = response.data.blocks.find(
+  const services = blocks.find(
     (blocks: any) => blocks.__component === "homepage.service"
   );
 
-  const otherServices = response.data.blocks.find(
+  const otherServices = blocks.find(
     (blocks: any) => blocks.__component === "homepage.other-services"
   );
 
-  const ready = response.data.blocks.find(
+  const ready = blocks.find(
     (blocks: any) => blocks.__component === "homepage.ready-to-get-started"
   );
 
-  const testimonials = response.data.blocks.find(
+  const testimonials = blocks.find(
     (blocks: any) => blocks.__component === "homepage.testimonials"
   );
 
-  const collaborations = response.data.blocks.find(
+  const collaborations = blocks.find(
     (blocks: any) => blocks.__component === "homepage.collaborations"
   );
 
   const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta[0];
+  const cta = globalresponse?.data?.cta?.[0];
 
   return (
     // FIX: Added 'overflow-x-hidden' to the main wrapper to prevent horizontal scrollbars
@@ -70,7 +79,12 @@ export default async function Home() {
         testimonials={testimonials}
         collaborations={collaborations}
         cta={cta}
-      />
+      >
+        <FaqSection
+          faqs={homeFaqs}
+          intro="Film production, marketing and web development for brands in the UK and India."
+        />
+      </BelowTheFold>
     </div>
   );
 }

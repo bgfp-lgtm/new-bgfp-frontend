@@ -87,7 +87,7 @@ export default function ContactPage() {
             </h1>
             <p className="text-lg md:text-xl text-gray-500 max-w-md font-medium leading-relaxed">
               Ready to transform your digital presence? We are currently
-              accepting new partnerships.
+              accepting new partnerships across the UK and India.
             </p>
           </div>
 
@@ -106,14 +106,24 @@ export default function ContactPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="group cursor-pointer">
-                <label className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
-                  Studio
-                </label>
+              <address className="group not-italic">
+                <span className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
+                  United Kingdom
+                </span>
                 <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
-                  Seymour Road London,
+                  Seymour Road, London
                   <br />
-                  UK N8 0BH
+                  N8 0BH, UK
+                </p>
+              </address>
+              <div className="group">
+                <span className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
+                  India
+                </span>
+                <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
+                  Serving clients across India
+                  <br />
+                  by email, phone and WhatsApp
                 </p>
               </div>
               <div className="group">
