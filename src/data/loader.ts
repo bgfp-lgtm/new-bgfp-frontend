@@ -1,7 +1,8 @@
+import qs from "qs";
+import { localPosts } from "@/data/localPosts";
+import { SITE_URL } from "@/lib/seo";
 import { fetchAPI } from "@/utils/fetch-api";
 import { getStrapiURL } from "@/utils/get-strapi-url";
-
-import qs from "qs";
 
 const allBlogsQuery = () =>
   qs.stringify(
@@ -14,8 +15,18 @@ const allBlogsQuery = () =>
     },
     {
       encodeValuesOnly: true,
-    }
+    },
   );
+
+/** Code-published posts, in the same shape as Strapi entries. */
+const localBlogPosts = () =>
+  localPosts.map((post) => ({
+    ...post,
+    image: { ...post.image, absoluteUrl: `${SITE_URL}${post.image.url}` },
+  }));
+
+const byNewest = (a: { date?: string }, b: { date?: string }) =>
+  new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
 
 export async function getBlogs() {
   const path = "/api/blogs";
@@ -23,7 +34,18 @@ export async function getBlogs() {
   const url = new URL(path, BASE_URL);
 
   url.search = allBlogsQuery();
-  return await fetchAPI(url.href, { method: "GET" });
+  // Strapi posts plus posts published from src/data/localPosts.ts, newest first.
+  // A CMS outage still leaves the local posts listed.
+  const response = await fetchAPI(url.href, { method: "GET" }).catch(
+    () => null,
+  );
+  const cmsPosts = Array.isArray(response?.data) ? response.data : [];
+  const slugs = new Set(cmsPosts.map((post: { slug?: string }) => post.slug));
+  const merged = [
+    ...cmsPosts,
+    ...localBlogPosts().filter((post) => !slugs.has(post.slug)),
+  ].sort(byNewest);
+  return { ...(response || {}), data: merged };
 }
 
 const blogBySlugQuery = (slug: string) =>
@@ -37,10 +59,12 @@ const blogBySlugQuery = (slug: string) =>
       },
       pagination: { pageSize: 1 },
     },
-    { encodeValuesOnly: true }
+    { encodeValuesOnly: true },
   );
 
 export async function getBlogBySlug(slug: string) {
+  const local = localBlogPosts().find((post) => post.slug === slug);
+  if (local) return { data: [local] };
   const path = "/api/blogs";
   const BASE_URL = getStrapiURL();
   const url = new URL(path, BASE_URL);
