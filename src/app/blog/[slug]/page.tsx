@@ -1,27 +1,85 @@
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import { getBlogBySlug, getGlobalData } from "@/data/loader";
-import Markdown from "react-markdown";
-import {
-  FaUser,
-  FaCalendar,
-  FaTag,
-  FaArrowLeft,
-  FaShare,
-  FaImage,
-} from "react-icons/fa";
-import Image from "next/image";
-import CTASectionTwo from "@/components/CTASectionTwo";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  FaArrowLeft,
+  FaCalendar,
+  FaImage,
+  FaShare,
+  FaTag,
+  FaUser,
+} from "react-icons/fa";
+import Markdown, { type Components } from "react-markdown";
+import CTASectionTwo from "@/components/CTASectionTwo";
+import JsonLd from "@/components/JsonLd";
+import { getBlogBySlug, getGlobalData } from "@/data/loader";
 import {
   blogPostingJsonLd,
   breadcrumbJsonLd,
   buildMetadata,
   fitDescription,
 } from "@/lib/seo";
-import JsonLd from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/*
+ * Styles for post bodies. The page uses `prose` classes, but the Tailwind
+ * typography plugin is not installed, so headings, lists and links are
+ * styled here.
+ */
+const markdownComponents: Components = {
+  h2: ({ children }) => (
+    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-4 leading-tight">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="text-xl md:text-2xl font-semibold text-gray-900 mt-8 mb-3">
+      {children}
+    </h3>
+  ),
+  p: ({ children }) => (
+    <p className="text-lg text-gray-700 leading-relaxed mb-5">{children}</p>
+  ),
+  ul: ({ children }) => (
+    <ul className="list-disc pl-6 space-y-2 mb-6 text-lg text-gray-700 marker:text-red-600">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="list-decimal pl-6 space-y-2 mb-6 text-lg text-gray-700 marker:text-red-600 marker:font-semibold">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li className="leading-relaxed pl-1">{children}</li>,
+  strong: ({ children }) => (
+    <strong className="font-semibold text-gray-900">{children}</strong>
+  ),
+  em: ({ children }) => <em className="text-gray-500">{children}</em>,
+  hr: () => <hr className="my-10 border-gray-200" />,
+  a: ({ href, children }) => {
+    const external = href?.startsWith("http");
+    return (
+      <a
+        href={href}
+        className="text-red-600 underline underline-offset-4 hover:text-red-700"
+        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      >
+        {children}
+      </a>
+    );
+  },
+  img: ({ src, alt }) => (
+    // biome-ignore lint/performance/noImgElement: inline post images of unknown size
+    <img
+      src={typeof src === "string" ? src : undefined}
+      alt={alt || ""}
+      loading="lazy"
+      className="mx-auto my-6 max-h-[640px] w-auto rounded-xl"
+    />
+  ),
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -39,7 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       post?.subtitle ||
       "Insights on film production, video marketing and creative strategy from the Birthgiver Film Productions team.",
     ogType: "article",
-    image: post?.image?.url,
+    image: post?.image?.absoluteUrl || post?.image?.url,
   });
 }
 
@@ -67,7 +125,7 @@ export default async function BlogDetailPage({ params }: Props) {
       slug,
       title: post.title,
       description: post.subtitle ? fitDescription(post.subtitle) : null,
-      image: post.image?.url,
+      image: post.image?.absoluteUrl || post.image?.url,
       datePublished: post.date || post.publishedAt,
       dateModified: post.updatedAt,
     }),
@@ -106,7 +164,7 @@ export default async function BlogDetailPage({ params }: Props) {
                     height={630}
                     priority
                     src={post.image.url}
-                    alt={post.title}
+                    alt={post.image.alt || post.title}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent"></div>
@@ -150,7 +208,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 </div>
                 <div className="flex items-center gap-2 text-gray-500">
                   <FaTag className="w-4 h-4" />
-                  <span>{post.category || "Uncategorized"}</span>
+                  <span>{post.category || "Insights"}</span>
                 </div>
                 <button className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors duration-200 ml-auto">
                   <FaShare className="w-4 h-4" />
@@ -160,7 +218,9 @@ export default async function BlogDetailPage({ params }: Props) {
 
               {/* Post Content */}
               <div className="prose prose-lg prose-gray max-w-none">
-                <Markdown>{post?.content || ""}</Markdown>
+                <Markdown components={markdownComponents}>
+                  {post?.content || ""}
+                </Markdown>
               </div>
 
               {/* Post Footer */}

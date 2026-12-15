@@ -120,7 +120,7 @@ export default async function BlogPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <FaTag className="w-4 h-4" />
-                      <span>{featuredPost.category || "Uncategorized"}</span>
+                      <span>{featuredPost.category || "Insights"}</span>
                     </div>
                   </div>
 
@@ -229,7 +229,7 @@ export default async function BlogPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           <FaTag className="w-4 h-4" />
-                          <span>{post.category || "Uncategorized"}</span>
+                          <span>{post.category || "Insights"}</span>
                         </div>
                       </div>
                     </div>

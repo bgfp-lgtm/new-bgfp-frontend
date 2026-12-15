@@ -15,7 +15,7 @@ type BlogPost = {
   slug: string;
   date?: string;
   updatedAt?: string;
-  image?: { url?: string } | null;
+  image?: { url?: string; absoluteUrl?: string } | null;
 };
 
 type Project = CmsProject;
@@ -92,7 +92,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: newest([post.updatedAt, post.date]),
       changeFrequency: "monthly",
       priority: 0.6,
-      ...(post.image?.url && { images: [post.image.url] }),
+      ...((post.image?.absoluteUrl || post.image?.url) && {
+        images: [(post.image?.absoluteUrl || post.image?.url) as string],
+      }),
     }));
 
   const filmRoutes: MetadataRoute.Sitemap = filmPages.map((page) => ({
