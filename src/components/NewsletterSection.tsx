@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import type React from "react";
+import { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "done">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
 
   // Same endpoint and payload as the footer signup, so both land in the
   // newsletter sheet. (The form previously only logged to the console.)
@@ -18,15 +18,7 @@ export default function NewsletterSection() {
     if (!email) return;
     setStatus("submitting");
     try {
-      await fetch(
-        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec",
-        {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, type: "newsletter" }),
-        },
-      );
+      await submitEnquiry({ email, type: "newsletter" });
       setEmail("");
       setStatus("done");
     } catch {

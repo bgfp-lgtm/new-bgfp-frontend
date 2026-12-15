@@ -12,6 +12,7 @@ import {
 } from "react-icons/bs";
 import { FaTimes, FaArrowRight, FaPaperPlane } from "react-icons/fa";
 import Image from "next/image";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 // --- 1. Quote Form Modal (Get Your Quote) with Google Sheets Integration ---
 const QuoteFormModal = ({
@@ -30,7 +31,7 @@ const QuoteFormModal = ({
   });
 
   const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
+    "idle" | "submitting" | "success" | "error" | "failed"
   >("idle");
 
   useEffect(() => {
@@ -66,17 +67,7 @@ const QuoteFormModal = ({
     try {
       setStatus("submitting");
 
-      const GOOGLE_SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec";
-
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors", // Required for Google Apps Script redirects
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
+      await submitEnquiry(form);
 
       setStatus("success");
       setForm({
@@ -91,7 +82,7 @@ const QuoteFormModal = ({
       setTimeout(() => onClose(), 2000);
     } catch (error) {
       console.error("Submission error:", error);
-      setStatus("error");
+      setStatus("failed");
     }
   };
 
@@ -128,6 +119,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="text"
+              aria-label="Your name"
               name="name"
               required
               value={form.name}
@@ -143,6 +135,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="email"
+              aria-label="Email address"
               name="email"
               required
               value={form.email}
@@ -158,6 +151,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="tel"
+              aria-label="Phone number"
               name="phone"
               value={form.phone}
               onChange={handleChange}
@@ -172,6 +166,7 @@ const QuoteFormModal = ({
             </label>
             <div className="relative">
               <select
+                aria-label="Type of enquiry"
                 name="inquiryType"
                 required
                 value={form.inquiryType}
@@ -210,6 +205,7 @@ const QuoteFormModal = ({
               Project Details
             </label>
             <textarea
+              aria-label="Your message"
               name="message"
               required
               rows={4}
@@ -242,6 +238,15 @@ const QuoteFormModal = ({
           {status === "error" && (
             <p className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest">
               * Please fill out all required fields.
+            </p>
+          )}
+          {status === "failed" && (
+            <p
+              role="alert"
+              className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest"
+            >
+              Sorry, your message didn't send. Please try again, or message us
+              on WhatsApp.
             </p>
           )}
         </form>
@@ -374,15 +379,16 @@ export default function CTASectionTwo() {
           <div className="absolute inset-0 z-0">
             <Image
               src="/bg.jpg"
-              alt="CTA Background"
+              alt=""
               fill
+              sizes="(min-width: 1280px) 1280px, 100vw"
               className="object-cover"
-              priority
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-black/35" />
           </div>
 
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none z-0"></div>
+          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none z-0"></div>
 
           <div className="relative z-10 flex flex-col items-center justify-center text-center">
             <h3 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl leading-tight">

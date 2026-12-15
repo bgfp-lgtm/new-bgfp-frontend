@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { FaArrowRight, FaPaperPlane, FaChevronDown } from "react-icons/fa";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -14,14 +15,14 @@ export default function ContactPage() {
   });
 
   const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
+    "idle" | "submitting" | "success" | "error" | "failed"
   >("idle");
   const [activeField, setActiveField] = useState<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -39,21 +40,7 @@ export default function ContactPage() {
     try {
       setStatus("submitting");
 
-      // 2. Your Specific Google Apps Script URL
-      const GOOGLE_SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec";
-
-      // 3. Send data using fetch
-      // Note: 'no-cors' is used because Google Apps Script
-      // redirects the request, which browsers block by default.
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
+      await submitEnquiry(form);
 
       // 4. Update UI Status and Reset Form
       setStatus("success");
@@ -66,7 +53,7 @@ export default function ContactPage() {
       });
     } catch (error) {
       console.error("Submission error:", error);
-      setStatus("error");
+      setStatus("failed");
     }
   };
 
@@ -164,6 +151,7 @@ export default function ContactPage() {
               </label>
               <input
                 type="text"
+                aria-label="Your name"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
@@ -192,6 +180,7 @@ export default function ContactPage() {
               </label>
               <input
                 type="email"
+                aria-label="Email address"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
@@ -220,6 +209,7 @@ export default function ContactPage() {
               </label>
               <input
                 type="tel"
+                aria-label="Phone number"
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
@@ -249,6 +239,7 @@ export default function ContactPage() {
               </label>
               <div className="relative">
                 <select
+                  aria-label="Type of enquiry"
                   name="inquiryType"
                   value={form.inquiryType}
                   onChange={handleChange}
@@ -286,6 +277,7 @@ export default function ContactPage() {
                 05 / Project Details
               </label>
               <textarea
+                aria-label="Your message"
                 name="message"
                 rows={3}
                 value={form.message}
@@ -321,6 +313,15 @@ export default function ContactPage() {
               {status === "error" && (
                 <p className="mt-6 text-red-600 font-bold text-sm tracking-widest uppercase">
                   * Please fill out all required fields.
+                </p>
+              )}
+              {status === "failed" && (
+                <p
+                  role="alert"
+                  className="mt-6 text-red-600 font-bold text-sm tracking-widest uppercase"
+                >
+                  Sorry, your message didn't send. Please try again, or message
+                  us on WhatsApp.
                 </p>
               )}
               {status === "success" && (

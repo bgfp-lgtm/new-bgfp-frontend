@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { BsInstagram, BsLinkedin, BsTiktok } from "react-icons/bs";
 import Image from "next/image";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function FooterComponent({ data }: any) {
   // Map social icons to the component array
@@ -24,21 +25,7 @@ export default function FooterComponent({ data }: any) {
     try {
       setStatus("submitting");
 
-      // Your provided Google Apps Script URL
-      const GOOGLE_SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec";
-
-      // Send data to the script
-      // We include 'type: "newsletter"' so your script knows to put this in Sheet2
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: email,
-          type: "newsletter",
-        }),
-      });
+      await submitEnquiry({ email, type: "newsletter" });
 
       setStatus("success");
       setEmail("");
@@ -72,7 +59,7 @@ export default function FooterComponent({ data }: any) {
         <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-blue-900/10 blur-[100px]" />
 
         {/* Noise Texture Overlay */}
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 mix-blend-soft-light"></div>
+        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-5 mix-blend-soft-light"></div>
       </div>
 
       <div className="relative z-10 max-w-8xl mx-auto px-6 md:px-10 lg:px-12 py-20">

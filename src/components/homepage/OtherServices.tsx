@@ -18,6 +18,7 @@ import {
 import { FaArrowRight, FaTimes, FaPaperPlane } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 // --- Component Helpers ---
 
@@ -145,7 +146,7 @@ const QuoteFormModal = ({
   });
 
   const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
+    "idle" | "submitting" | "success" | "error" | "failed"
   >("idle");
 
   useEffect(() => {
@@ -163,7 +164,7 @@ const QuoteFormModal = ({
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -178,17 +179,7 @@ const QuoteFormModal = ({
 
     try {
       setStatus("submitting");
-      const GOOGLE_SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec";
-
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
+      await submitEnquiry(form);
 
       setStatus("success");
       setForm({
@@ -203,7 +194,7 @@ const QuoteFormModal = ({
       setTimeout(() => onClose(), 2000);
     } catch (error) {
       console.error("Submission error:", error);
-      setStatus("error");
+      setStatus("failed");
     }
   };
 
@@ -240,6 +231,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="text"
+              aria-label="Your name"
               name="name"
               required
               value={form.name}
@@ -255,6 +247,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="email"
+              aria-label="Email address"
               name="email"
               required
               value={form.email}
@@ -270,6 +263,7 @@ const QuoteFormModal = ({
             </label>
             <input
               type="tel"
+              aria-label="Phone number"
               name="phone"
               value={form.phone}
               onChange={handleChange}
@@ -284,6 +278,7 @@ const QuoteFormModal = ({
             </label>
             <div className="relative">
               <select
+                aria-label="Type of enquiry"
                 name="inquiryType"
                 required
                 value={form.inquiryType}
@@ -322,6 +317,7 @@ const QuoteFormModal = ({
               Project Details
             </label>
             <textarea
+              aria-label="Your message"
               name="message"
               required
               rows={4}
@@ -341,8 +337,8 @@ const QuoteFormModal = ({
               {status === "submitting"
                 ? "Processing..."
                 : status === "success"
-                ? "Sent!"
-                : "Send Request"}
+                  ? "Sent!"
+                  : "Send Request"}
             </span>
             {status === "success" ? (
               <FaPaperPlane />
@@ -354,6 +350,15 @@ const QuoteFormModal = ({
           {status === "error" && (
             <p className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest">
               * Please fill out all required fields.
+            </p>
+          )}
+          {status === "failed" && (
+            <p
+              role="alert"
+              className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest"
+            >
+              Sorry, your message didn't send. Please try again, or message us
+              on WhatsApp.
             </p>
           )}
         </form>
@@ -402,7 +407,7 @@ const ServiceCard = ({ service }: { service: any }) => (
 // --- Main Component ---
 export default function OtherServices({ data, readyData }: any) {
   const [activeModal, setActiveModal] = useState<"contact" | "quote" | null>(
-    null
+    null,
   );
 
   const services =
@@ -501,7 +506,7 @@ export default function OtherServices({ data, readyData }: any) {
               <div className="absolute inset-0 bg-black/35" />
             </div>
 
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none z-0"></div>
+            <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none z-0"></div>
 
             <div className="relative z-10 flex flex-col items-center justify-center text-center">
               <h3 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl leading-tight">
