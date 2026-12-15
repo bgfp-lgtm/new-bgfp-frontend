@@ -17,6 +17,16 @@ const iconMap: { [key: string]: React.ReactNode } = {
   "Opening Hours": <FaClock className="text-white text-2xl" />,
 };
 
+// Address and contact lines for the homepage cards. These are set here, not
+// in Strapi, so they always match the contact page and the contact pop-ups.
+// (Strapi still controls the card titles, order and opening hours.)
+const cardTextOverride: { [key: string]: string } = {
+  "Our Address":
+    "UK: Seymour Road, London, UK N8 0BH (Pan UK)\nIndia: Rohini, New Delhi (Pan India)",
+  "Contact Us":
+    "UK / +44 7776 842718\nIndia / +91 99991 59950\nbgfp@birthgiverfilmproduction.com",
+};
+
 export default function CTASection({ data }: any) {
   const router = useRouter();
 
@@ -112,8 +122,8 @@ export default function CTASection({ data }: any) {
                     {card.title}
                   </h3>
 
-                  <p className="text-gray-400 leading-relaxed mb-8 lg:max-w-[200px] wrap-break-word text-sm md:text-base wrap-break-words w-full">
-                    {card.subtitle}
+                  <p className="text-gray-400 leading-relaxed mb-8 lg:max-w-[260px] wrap-break-word whitespace-pre-line text-sm md:text-base wrap-break-words w-full">
+                    {cardTextOverride[card.title] ?? card.subtitle}
                   </p>
 
                   <div className="mt-auto">
