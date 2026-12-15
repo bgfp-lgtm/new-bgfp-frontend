@@ -1,5 +1,6 @@
 import qs from "qs";
 import { localPosts } from "@/data/localPosts";
+import { localPostsBatch2 } from "@/data/localPostsBatch2";
 import { SITE_URL } from "@/lib/seo";
 import { fetchAPI } from "@/utils/fetch-api";
 import { getStrapiURL } from "@/utils/get-strapi-url";
@@ -20,7 +21,7 @@ const allBlogsQuery = () =>
 
 /** Code-published posts, in the same shape as Strapi entries. */
 const localBlogPosts = () =>
-  localPosts.map((post) => ({
+  [...localPostsBatch2, ...localPosts].map((post) => ({
     ...post,
     image: { ...post.image, absoluteUrl: `${SITE_URL}${post.image.url}` },
   }));

@@ -12,6 +12,8 @@ export type LocalPost = {
   id: string;
   slug: string;
   title: string;
+  /** Shorter <title> for search results (about 50 characters). */
+  metaTitle?: string;
   /** Shown under the title and used as the meta description. */
   subtitle: string;
   by: string;
@@ -29,6 +31,7 @@ export const localPosts: LocalPost[] = [
   {
     id: "local-ad-film-cost-india",
     slug: "ad-film-production-cost-india-mumbai-delhi",
+    metaTitle: "Ad Film Production Cost India 2027: Mumbai vs Delhi",
     title:
       "Ad Film Production Cost in India (2027): Mumbai vs Delhi Budget Guide",
     subtitle:
@@ -102,6 +105,7 @@ Birthgiver Film Productions works across the UK and India. If your brand is laun
   {
     id: "local-filming-permit-london",
     slug: "filming-permit-london-guide-for-brands",
+    metaTitle: "Filming Permit London 2027: Fees & Rules for Brands",
     title: "Do You Need a Filming Permit in London? A Guide for Brands (2027)",
     subtitle:
       "When you need permission to film in London, what the borough film offices charge, how much notice to give, and the simple rules that keep a small crew legal.",
@@ -178,6 +182,7 @@ We're a [London film and video production company](/film-production/london) base
   {
     id: "local-shooting-permission-delhi-mumbai",
     slug: "film-shooting-permission-delhi-mumbai",
+    metaTitle: "Film Shooting Permission in Delhi & Mumbai (2027)",
     title:
       "How to Get Film Shooting Permission in Delhi and Mumbai (2027 Guide)",
     subtitle:
@@ -256,6 +261,7 @@ Birthgiver Film Productions produces ad films and corporate videos across India,
   {
     id: "local-vertical-video-b2b",
     slug: "vertical-video-for-b2b-brands-one-shoot",
+    metaTitle: "Vertical Video for B2B: 20 Videos From One Shoot",
     title:
       "Vertical Video for B2B Brands: How to Get 20 Videos From One Shoot Day",
     subtitle:
@@ -328,6 +334,7 @@ We run these content days for brands in [London](/film-production/london) and ac
   {
     id: "local-ai-vs-live-action",
     slug: "ai-vs-live-action-ad-films",
+    metaTitle: "AI vs Live-Action Ad Films: What Brands Should Use",
     title: "AI vs Live-Action Ad Films: What Brands Should Use in 2027",
     subtitle:
       "AI video is cheaper and faster, but research shows audiences trust AI-made ads less. Here is when AI helps, when real filming wins, and how a hybrid approach gets the best of both.",
