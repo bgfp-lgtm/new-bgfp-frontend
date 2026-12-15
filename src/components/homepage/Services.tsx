@@ -1,127 +1,192 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
-  BsLightbulb,
-  BsClipboardData,
-  BsMegaphone,
+  BsArrowUpRight,
+  BsCameraReels,
   BsCode,
-  BsArrowRight,
+  BsCodeSlash,
+  BsMegaphone,
 } from "react-icons/bs";
 
-const iconMap: { [key: string]: React.ReactNode } = {
-  "End-to-End Film Production": <BsClipboardData className="w-6 h-6" />,
-  "Marketing & Strategy": <BsMegaphone className="w-6 h-6" />,
-  "Software & Website Development": <BsLightbulb className="w-6 h-6" />,
+// Background clips cut from Birthgiver's own edits ("BGFP Edits"):
+// film  = behind the scenes on the BGFP London studio shoot,
+// marketing = the "Colours of Winter" London social reel,
+// software  = website-builder product explainer footage.
+// Each is a short, silent, 640x800 loop of about 1 MB.
+const mediaByPath: { [path: string]: { video: string; poster: string } } = {
+  "/film-production": {
+    video: "/services/film-production.mp4",
+    poster: "/services/film-production.jpg",
+  },
+  "/marketing-strategy": {
+    video: "/services/marketing-strategy.mp4",
+    poster: "/services/marketing-strategy.jpg",
+  },
+  "/software-development": {
+    video: "/services/software-development.mp4",
+    poster: "/services/software-development.jpg",
+  },
 };
+
+// In Strapi the Marketing and Software descriptions are swapped (each card
+// describes the other service). These are Strapi's own words, put back on
+// the right cards.
+const descriptionByPath: { [path: string]: string } = {
+  "/marketing-strategy":
+    "Grow your business with data-driven marketing and branding solutions. From brand identity and digital campaigns to content marketing, we help businesses replicate the success of leading brands.",
+  "/software-development":
+    "Build a powerful digital presence with custom websites, apps, and software solutions tailored to your business needs. Our focus on UX, scalability, and performance ensures your brand stands out online.",
+};
+
+const iconByPath: { [path: string]: React.ReactNode } = {
+  "/film-production": <BsCameraReels className="w-5 h-5" />,
+  "/marketing-strategy": <BsMegaphone className="w-5 h-5" />,
+  "/software-development": <BsCodeSlash className="w-5 h-5" />,
+};
+
+function ServiceVideo({ video, poster }: { video: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // Keep a still poster for people who ask for less motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Only load and play the clip while the card is on screen.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+      src={video}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      tabIndex={-1}
+    />
+  );
+}
 
 export default function Services({ data }: any) {
   if (!data?.cards) return null;
 
   return (
-    <section className="w-full py-10 bg-gray-50 lg:mt-10">
-      <div className="max-w-8xl mx-auto px-4 md:px-8">
-        {/* Header Section */}
-        <div className="text-center mb-16 space-y-4">
-          <motion.h2
+    <section className="relative w-full overflow-hidden bg-neutral-950 py-20 md:py-28">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.12),transparent_60%)]" />
+
+      <div className="relative max-w-8xl mx-auto px-4 md:px-8">
+        {/* Header */}
+        <div className="mx-auto mb-14 max-w-3xl text-center md:mb-20">
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            className="text-sm font-bold tracking-widest text-red-600 uppercase"
+            className="text-sm font-bold uppercase tracking-[0.3em] text-red-500"
           >
             What We Do
-          </motion.h2>
+          </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold text-gray-900"
+            className="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl"
           >
             {data.title || "Our Services"}
           </motion.h2>
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ delay: 0.2 }}
-            className="w-24 h-1 bg-red-600 mx-auto rounded-full mt-6"
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="mx-auto mt-6 h-1 w-24 origin-center rounded-full bg-red-600"
           />
         </div>
 
-        {/* Grid Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Cards */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {data.cards.map((card: any, index: number) => {
-            const icon = iconMap[card.title] || <BsCode className="w-6 h-6" />;
-            const ariaLabel = `Learn more about ${card.title}`;
+            const path: string = card.link?.path || "#";
+            const media = mediaByPath[path];
+            const description = descriptionByPath[path] || card.description;
+            const icon = iconByPath[path] || <BsCode className="w-5 h-5" />;
+            const number = String(index + 1).padStart(2, "0");
 
             return (
-              <motion.div
+              <motion.article
                 key={card.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group relative h-[500px] w-full overflow-hidden rounded-3xl cursor-pointer bg-gray-200"
+                transition={{ delay: index * 0.12, duration: 0.6 }}
+                className="group relative h-[520px] w-full overflow-hidden rounded-3xl bg-neutral-900 ring-1 ring-white/10 transition-shadow duration-500 hover:shadow-2xl hover:shadow-red-900/30 md:h-[560px]"
               >
-                {/* 1. Background Image with Zoom Effect */}
-                <div className="absolute inset-0 w-full h-full will-change-transform">
-                  <Image
+                {/* Background: the service's own clip, or the Strapi image */}
+                {media ? (
+                  <ServiceVideo video={media.video} poster={media.poster} />
+                ) : card.image?.url ? (
+                  // biome-ignore lint/performance/noImgElement: Strapi fallback only
+                  <img
                     src={card.image.url}
-                    alt={card.title} // keep alt text for SEO
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110 hover:opacity-20"
-                    // Optimization: Tighter sizes based on 3-column grid design
-                    sizes="(max-width: 768px) 95vw, (max-width: 1200px) 50vw, 33vw"
-                    priority={index < 2}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
-                  {/* Overlay Gradient */}
-                  <div className="absolute inset-0 bg-linear-to-t from-black/95 hover:backdrop-blur-md via-black/70 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
+                ) : null}
+
+                {/* Shading so the text always reads */}
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/65 to-black/15" />
+                <div className="pointer-events-none absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/25" />
+
+                {/* Top row: number and icon */}
+                <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6 md:p-8">
+                  <span className="font-mono text-sm tracking-widest text-white/80">
+                    {number}
+                    <span className="mx-2 inline-block h-px w-8 bg-white/50 align-middle" />
+                  </span>
+                  <span className="rounded-2xl border border-white/20 bg-white/10 p-3 text-white backdrop-blur-md transition-colors duration-300 group-hover:border-red-600 group-hover:bg-red-600">
+                    {icon}
+                  </span>
                 </div>
 
-                {/* 2. Floating Icon Badge */}
-                <div className="absolute top-6 right-6 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-white shadow-lg group-hover:bg-red-600 group-hover:border-red-600 transition-colors duration-300 z-10">
-                  {icon}
+                {/* Text */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-8">
+                  <h3 className="text-2xl font-bold leading-tight text-white md:text-3xl">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-200/90 md:text-[15px]">
+                    {description}
+                  </p>
+                  <Link
+                    href={path}
+                    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors duration-300 hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {card.link?.name || "Learn More"}
+                    <span className="sr-only"> about {card.title}</span>
+                    <BsArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
                 </div>
-
-                {/* 3. Content Area */}
-                <div className="absolute bottom-0 left-0 w-full px-8 pb-12 flex flex-col justify-end h-full pointer-events-none z-10">
-                  {/* Container that slides up on hover */}
-                  <div className="transform transition-transform duration-500 translate-y-8 group-hover:translate-y-0 will-change-transform">
-                    <h3 className="text-2xl font-bold text-white mb-3 leading-tight drop-shadow-md">
-                      {card.title}
-                    </h3>
-
-                    {/* Description - Collapsible */}
-                    <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
-                      <div className="overflow-hidden">
-                        <p className="text-gray-200 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                          {card.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Call to Action Button - RED PILL */}
-                    <div className="mt-6 pointer-events-auto">
-                      <Link
-                        href={card.link?.path || "#"}
-                        className="inline-flex items-center bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-red-600/30"
-                        aria-label={ariaLabel}
-                        title={ariaLabel}
-                      >
-                        <span className="mr-2">
-                          {card.link?.name || "Learn More"}
-                          <span className="sr-only"> about {card.title}</span>
-                        </span>
-                        <BsArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>
