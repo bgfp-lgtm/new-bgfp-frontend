@@ -7,24 +7,31 @@ import LogoLoop from "@/components/homepage/LogoLoop";
 import { getStrapiMedia } from "@/lib/utils";
 import NewsletterSection from "@/components/NewsletterSection";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
-// 1. Import the Newsletter Component
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import FaqSection from "@/components/FaqSection";
+import { homeFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("services");
   return buildMetadata({
+    override: {
+      title: "Film, Marketing & Web Services UK & India | Birthgiver",
+      description:
+        "Film and video production, video marketing strategy and website and software development for brands in the UK and India, delivered end to end by one team.",
+    },
     seo: response?.data?.[0]?.seo,
     path: "/services",
-    fallbackTitle: "Services | Birthgiver Film Productions",
+    fallbackTitle: "Film, Marketing & Web Services UK & India | Birthgiver",
     fallbackDescription:
-      "Film production, marketing strategy and software development services from Birthgiver Film Productions.",
+      "Film and video production, video marketing strategy and website and software development for brands in the UK and India, delivered end to end by one team.",
   });
 }
 
 export default async function Services() {
   // --- Data Fetching ---
   const response = await getPageBySlug("services");
-  const serviceBlock = response.data[0]?.blocks?.find(
+  const serviceBlock = response?.data?.[0]?.blocks?.find(
     (block: any) => block.__component === "blocks.service"
   );
   const herosection = serviceBlock?.herosection;
@@ -45,30 +52,26 @@ export default async function Services() {
       title: brand.name,
     })) || [];
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: herosection?.title || "Our Services",
-    description:
-      herosection?.description ||
-      "We craft digital experiences that merge art, technology, and strategy.",
-    serviceType: "General Services",
-    provider: {
-      "@type": "Organization",
-      name: "Birthgiver Film Productions",
-      url: "https://www.birthgiverfilmproductions.com",
-      logo: "https://www.birthgiverfilmproductions.com/logo.png",
-    },
-    areaServed: "Global",
-    url: "https://www.birthgiverfilmproductions.com/services",
-  };
+  const heroTitle = herosection?.title || "Our Services";
+  const structuredData = [
+    serviceJsonLd({
+      name: "Film production, marketing strategy and software development",
+      description:
+        herosection?.description ||
+        "End-to-end film and video production, video marketing strategy, and website and software development for brands in the UK and India.",
+      serviceType: "Creative production agency",
+      path: "/services",
+      offers: services.map((service: any) => ({
+        name: service.title,
+        description: service.description,
+      })),
+    }),
+    breadcrumbJsonLd([{ name: "Services", path: "/services" }]),
+  ];
 
   return (
     <main className="bg-white min-h-screen text-zinc-900 selection:bg-black selection:text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      <JsonLd data={structuredData} />
       {/* --- 1. HERO SECTION --- */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 px-6 md:px-12 bg-zinc-900 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -79,19 +82,21 @@ export default async function Services() {
             playsInline
             className="w-full h-full object-cover opacity-70"
           >
-            <source src={herosection?.video?.url} type="video/mp4" />
+            {herosection?.video?.url && (
+              <source src={herosection.video.url} type="video/mp4" />
+            )}
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         </div>
 
         <div className="relative z-10 w-full max-w-screen-2xl mx-auto text-white">
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-8 leading-[0.9]">
-            {herosection.title}
+            {heroTitle}
           </h1>
           <div className="flex justify-between items-end border-t border-white/20 pt-8 mt-8">
             <p className="max-w-md text-lg text-zinc-300 font-light">
               We craft digital experiences that merge art, technology, and
-              strategy.
+              strategy for brands across the UK and India.
             </p>
             <div className="hidden md:flex flex-col items-center animate-bounce">
               <span className="text-[10px] uppercase tracking-widest mb-2">
@@ -123,7 +128,7 @@ export default async function Services() {
 
               {/* Sub-Services: Alternating Rows */}
               <div className="flex flex-col gap-32">
-                {service.subServices.map(
+                {(service.subServices || []).map(
                   (subService: any, subIndex: number) => {
                     // Logic to alternate layout: Even = Image Left, Odd = Image Right
                     const isEven = subIndex % 2 === 0;
@@ -178,14 +183,14 @@ export default async function Services() {
                     );
                   }
                 )}
-                <NewsletterSection />
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* --- 3. NEWSLETTER SECTION (Added Here) --- */}
+      {/* --- 3. NEWSLETTER SECTION (once, not once per service) --- */}
+      <NewsletterSection />
 
       {/* --- 4. Logo Loop --- */}
       {logos.length > 0 && (
@@ -207,6 +212,8 @@ export default async function Services() {
           </div>
         </section>
       )}
+
+      <FaqSection faqs={homeFaqs} />
 
       <CTASection data={cta} />
     </main>

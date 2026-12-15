@@ -18,7 +18,8 @@ const highlightText = (text: string | undefined, highlight: string) => {
 export default function IntroSection({ data }: any) {
   if (!data) return null;
 
-  const main = highlightText(data?.title, "UK");
+  // Highlight both home markets wherever the CMS title mentions them.
+  const mainParts = (data?.title || "").split(/(UK|India)/);
   const titleTwo = highlightText(data?.title2, "Empowering Businesses.");
 
   return (
@@ -68,9 +69,19 @@ export default function IntroSection({ data }: any) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {main.before}
-              <span className="relative inline-block text-red-600">UK</span>
-              {main.after}
+              {mainParts.map((part: string, i: number) =>
+                part === "UK" || part === "India" ? (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: static split
+                    key={i}
+                    className="relative inline-block text-red-600"
+                  >
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </motion.h2>
           </div>
 

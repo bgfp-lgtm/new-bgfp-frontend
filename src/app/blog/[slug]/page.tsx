@@ -10,11 +10,16 @@ import {
   FaShare,
   FaImage,
 } from "react-icons/fa";
-import CTASection from "@/components/CTASection";
 import Image from "next/image";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import {
+  blogPostingJsonLd,
+  breadcrumbJsonLd,
+  buildMetadata,
+  fitDescription,
+} from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       post?.subtitle ||
       "Insights on film production, video marketing and creative strategy from the Birthgiver Film Productions team.",
     ogType: "article",
+    image: post?.image?.url,
   });
 }
 
@@ -41,7 +47,7 @@ export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
 
   const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta[0];
+  const cta = globalresponse?.data?.cta?.[0];
 
   const { data } = await getBlogBySlug(slug);
   const post = data?.[0];
@@ -56,8 +62,24 @@ export default async function BlogDetailPage({ params }: Props) {
     </div>
   );
 
+  const structuredData = [
+    blogPostingJsonLd({
+      slug,
+      title: post.title,
+      description: post.subtitle ? fitDescription(post.subtitle) : null,
+      image: post.image?.url,
+      datePublished: post.date || post.publishedAt,
+      dateModified: post.updatedAt,
+    }),
+    breadcrumbJsonLd([
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${slug}` },
+    ]),
+  ];
+
   return (
     <div className="min-h-screen bg-gray-950">
+      <JsonLd data={structuredData} />
       {/* Back Button */}
       <div className="w-full px-4 md:px-20 pt-8">
         <div className="max-w-4xl mx-auto">
@@ -80,8 +102,9 @@ export default async function BlogDetailPage({ params }: Props) {
               {post.image && post.image.url ? (
                 <>
                   <Image
-                    width={200}
-                    height={200}
+                    width={1200}
+                    height={630}
+                    priority
                     src={post.image.url}
                     alt={post.title}
                     className="w-full h-full object-cover"
@@ -118,7 +141,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 <div className="flex items-center gap-2 text-gray-500">
                   <FaCalendar className="w-4 h-4" />
                   <span>
-                    {new Date(post.date).toLocaleDateString("en-US", {
+                    {new Date(post.date).toLocaleDateString("en-GB", {
                       month: "long",
                       day: "numeric",
                       year: "numeric",

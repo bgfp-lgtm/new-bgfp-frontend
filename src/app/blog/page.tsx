@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import CTASection from "@/components/CTASection";
 import { getBlogs, getGlobalData } from "@/data/loader";
 
 import {
@@ -13,23 +12,24 @@ import {
 } from "react-icons/fa";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   // The `blog` content type has no Strapi `seo` component.
   return buildMetadata({
     path: "/blog",
-    fallbackTitle: "Blog | Birthgiver Film Productions",
+    fallbackTitle: "Film Production & Video Marketing Blog | Birthgiver",
     fallbackDescription:
-      "Insights on film production, video marketing and creative strategy from the Birthgiver Film Productions team.",
+      "Practical guides on film production, video marketing, budgets and creative strategy for brands in the UK and India, from the Birthgiver team.",
   });
 }
 
 export default async function BlogPage() {
-  const { data: posts } = await getBlogs();
+  const posts: any[] = (await getBlogs())?.data ?? [];
 
   const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta[0];
+  const cta = globalresponse?.data?.cta?.[0];
 
   // Separate featured post (first post) from regular posts
   const featuredPost = posts[0];
@@ -49,6 +49,16 @@ export default async function BlogPage() {
       {/* UPDATED: py-16 -> py-10 */}
       <div className="w-full px-4 md:px-20 py-10">
         <div className="max-w-7xl mx-auto">
+          <JsonLd data={breadcrumbJsonLd([{ name: "Blog", path: "/blog" }])} />
+          <header className="mb-12">
+            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">
+              Film Production &amp; Video Marketing Insights
+            </h1>
+            <p className="text-lg text-gray-400 max-w-3xl">
+              Guides on film production, video marketing, budgets and creative
+              strategy for brands in the UK and India.
+            </p>
+          </header>
           {/* Featured Post Section */}
           {featuredPost && (
             // UPDATED: mb-20 -> mb-12
@@ -103,7 +113,7 @@ export default async function BlogPage() {
                       <FaCalendar className="w-4 h-4" />
                       <span>
                         {new Date(featuredPost.date).toLocaleDateString(
-                          "en-US",
+                          "en-GB",
                           { month: "long", day: "numeric", year: "numeric" }
                         )}
                       </span>
@@ -210,7 +220,7 @@ export default async function BlogPage() {
                         <div className="flex items-center gap-2">
                           <FaCalendar className="w-4 h-4" />
                           <span>
-                            {new Date(post.date).toLocaleDateString("en-US", {
+                            {new Date(post.date).toLocaleDateString("en-GB", {
                               month: "long",
                               day: "numeric",
                               year: "numeric",

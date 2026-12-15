@@ -305,12 +305,12 @@ const ContactModal = ({
                 </div>
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
-                    Address
+                    Locations
                   </p>
                   <p className="text-gray-800 font-medium text-sm leading-relaxed">
-                    Seymour Road London,
+                    UK: Seymour Road, London N8 0BH
                     <br />
-                    UK N8 0BH
+                    India: serving clients nationwide
                   </p>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import CTASection from "@/components/CTASection";
 import {
   getPageBySlug,
   getGlobalData,
@@ -14,7 +13,10 @@ import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import FaqSection from "@/components/FaqSection";
+import { softwareFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   // NOTE: no `software-development` entry exists in Strapi yet, so `seo` is
@@ -23,10 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: response?.data?.[0]?.seo,
     path: "/software-development",
-    fallbackTitle:
-      "Software & Website Development UK | Birthgiver Film Productions",
+    fallbackTitle: "Website & Software Development UK & India | Birthgiver",
     fallbackDescription:
-      "Custom software and website development — from marketing sites to bespoke web applications, built and shipped by Birthgiver.",
+      "Custom website and software development for businesses in the UK and India, from marketing sites to bespoke web applications.",
   });
 }
 
@@ -78,28 +79,26 @@ export default async function SoftwareDevelopmentPage() {
     ? getStrapiMedia(herosection.video.url)
     : "/coding.mp4";
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: heroTitle,
-    description: heroDesc,
-    serviceType: "Software Development",
-    provider: {
-      "@type": "Organization",
-      name: "Birthgiver Film Productions",
-      url: "https://www.birthgiverfilmproductions.com",
-      logo: "https://www.birthgiverfilmproductions.com/logo.png",
-    },
-    areaServed: "Global",
-    url: "https://www.birthgiverfilmproductions.com/software-development",
-  };
+  const structuredData = [
+    serviceJsonLd({
+      name: heroTitle,
+      description: heroDesc,
+      serviceType: "Software Development",
+      path: "/software-development",
+      offers: subServices.map((service: any) => ({
+        name: service.title,
+        description: service.description,
+      })),
+    }),
+    breadcrumbJsonLd([
+      { name: "Services", path: "/services" },
+      { name: "Software Development", path: "/software-development" },
+    ]),
+  ];
 
   return (
     <main className="bg-white text-zinc-900 w-full min-h-screen selection:bg-red-600 selection:text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      <JsonLd data={structuredData} />
       {/* --- 1. Cinematic Hero Section --- */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
@@ -111,7 +110,7 @@ export default async function SoftwareDevelopmentPage() {
             playsInline
             className="w-full h-full object-cover opacity-90"
           >
-            <source src={heroVideo || ""} type="video/mp4" />
+            {heroVideo && <source src={heroVideo} type="video/mp4" />}
           </video>
           {/* Gradient for text readability */}
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
@@ -203,6 +202,8 @@ export default async function SoftwareDevelopmentPage() {
           </div>
         </section>
       )}
+
+      <FaqSection faqs={softwareFaqs} title="Website and software questions" />
 
       <CTASectionTwo />
     </main>

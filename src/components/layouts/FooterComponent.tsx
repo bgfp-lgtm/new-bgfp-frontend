@@ -82,7 +82,7 @@ export default function FooterComponent({ data }: any) {
             <div>
               <Image
                 src={"/logo.webp"}
-                alt={"logo"}
+                alt="Birthgiver Film Productions logo"
                 width={130}
                 height={130}
                 priority
@@ -220,7 +220,7 @@ export default function FooterComponent({ data }: any) {
         <div className="mt-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs text-neutral-500">
           {/* We Work With - Horizontal List */}
           <div className="flex flex-wrap items-center gap-x-2">
-            <span className="text-neutral-300 font-semibold">We work in:</span>
+            <span className="text-neutral-300 font-semibold">Based in:</span>
             {data?.workWith?.map((location: any, index: number) => (
               <span key={location.id} className="flex items-center">
                 {index > 0 && <span className="mx-2 text-neutral-700">•</span>}
@@ -228,7 +228,7 @@ export default function FooterComponent({ data }: any) {
               </span>
             ))}
             <span className="mx-2 text-neutral-700">•</span>
-            <span className="text-red-500 font-medium">Global</span>
+            <span className="text-red-500 font-medium">Working globally</span>
           </div>
 
           <div className="text-right">{data?.rights}</div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 /**
  * `contact/page.tsx` is a client component and cannot export metadata, so the
@@ -7,9 +8,9 @@ import { buildMetadata } from "@/lib/seo";
  */
 export const metadata: Metadata = buildMetadata({
   path: "/contact",
-  fallbackTitle: "Contact | Birthgiver Film Productions",
+  fallbackTitle: "Contact Birthgiver | Film Production UK & India",
   fallbackDescription:
-    "Get in touch with Birthgiver Film Productions to discuss your film, video marketing or software project.",
+    "Contact Birthgiver Film Productions in the UK and India to discuss your film, video marketing or website project. Call or WhatsApp +44 7776 842718.",
 });
 
 export default function ContactLayout({
@@ -17,5 +18,20 @@ export default function ContactLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            url: `${SITE_URL}/contact`,
+            about: { "@id": ORG_ID },
+          },
+          breadcrumbJsonLd([{ name: "Contact", path: "/contact" }]),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

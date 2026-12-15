@@ -1,32 +1,34 @@
 import { getGlobalData, getPageBySlug } from "@/data/loader";
 import AboutUs from "@/components/aboutpage/AboutUs";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("about");
   return buildMetadata({
+    override: {
+      title: "About Birthgiver | Film Production Studio UK & India",
+      description:
+        "Meet the team behind Birthgiver Film Productions, a creative film production studio in the UK and India delivering cinematic video, marketing and software work.",
+    },
     seo: response?.data?.[0]?.seo,
     path: "/about-us",
-    fallbackTitle: "About Us | Birthgiver Film Productions",
+    fallbackTitle: "About Us | Film Production Studio UK & India | Birthgiver",
     fallbackDescription:
-      "Meet the team behind Birthgiver Film Productions — a creative film production studio delivering cinematic video, marketing and software work.",
+      "Meet the team behind Birthgiver Film Productions, a creative film production studio in the UK and India delivering cinematic video, marketing and software work.",
   });
 }
-
-type Props = {};
 
 export default async function About() {
   const response = await getPageBySlug("about");
 
-  const aboutBlock = response.data[0]?.blocks?.find(
+  const aboutBlock = response?.data?.[0]?.blocks?.find(
     (block: any) => block.__component === "blocks.about-us"
   );
 
-  console.log("response data in about us page:", response);
-
   const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta[0];
+  const cta = globalresponse?.data?.cta?.[0];
 
   const herosectionData = aboutBlock?.herosection;
   const mission = aboutBlock?.mission;
@@ -38,6 +40,17 @@ export default async function About() {
 
   return (
     <div>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            url: `${SITE_URL}/about-us`,
+            about: { "@id": ORG_ID },
+          },
+          breadcrumbJsonLd([{ name: "About Us", path: "/about-us" }]),
+        ]}
+      />
       <AboutUs
         herosectionData={herosectionData}
         mission={mission}

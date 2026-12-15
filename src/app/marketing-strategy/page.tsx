@@ -13,7 +13,10 @@ import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import FaqSection from "@/components/FaqSection";
+import { marketingFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   // NOTE: no `marketing-strategy` entry exists in Strapi yet, so `seo` is
@@ -22,10 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: response?.data?.[0]?.seo,
     path: "/marketing-strategy",
-    fallbackTitle:
-      "Marketing Strategy Services UK | Birthgiver Film Productions",
+    fallbackTitle: "Video Marketing Strategy Agency UK & India | Birthgiver",
     fallbackDescription:
-      "Video-led marketing strategy that turns brand stories into measurable growth — campaign planning, content strategy and distribution.",
+      "Video-led marketing strategy for brands in the UK and India: campaign planning, content strategy and distribution that turn stories into growth.",
   });
 }
 
@@ -77,28 +79,26 @@ export default async function MarketingStrategyPage() {
     ? getStrapiMedia(herosection.video.url)
     : "/marketing.mp4";
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: heroTitle,
-    description: heroDesc,
-    serviceType: "Marketing & Strategy",
-    provider: {
-      "@type": "Organization",
-      name: "Birthgiver Film Productions",
-      url: "https://www.birthgiverfilmproductions.com",
-      logo: "https://www.birthgiverfilmproductions.com/logo.png",
-    },
-    areaServed: "Global",
-    url: "https://www.birthgiverfilmproductions.com/marketing-strategy",
-  };
+  const structuredData = [
+    serviceJsonLd({
+      name: heroTitle,
+      description: heroDesc,
+      serviceType: "Marketing Strategy",
+      path: "/marketing-strategy",
+      offers: subServices.map((service: any) => ({
+        name: service.title,
+        description: service.description,
+      })),
+    }),
+    breadcrumbJsonLd([
+      { name: "Services", path: "/services" },
+      { name: "Marketing Strategy", path: "/marketing-strategy" },
+    ]),
+  ];
 
   return (
     <main className="bg-white text-zinc-900 w-full min-h-screen selection:bg-red-600 selection:text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      <JsonLd data={structuredData} />
       {/* --- 1. Cinematic Hero Section --- */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
@@ -110,7 +110,7 @@ export default async function MarketingStrategyPage() {
             playsInline
             className="w-full h-full object-cover opacity-90"
           >
-            <source src={heroVideo || ""} type="video/mp4" />
+            {heroVideo && <source src={heroVideo} type="video/mp4" />}
           </video>
           {/* Gradient for text readability */}
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
@@ -121,7 +121,7 @@ export default async function MarketingStrategyPage() {
           <div className="flex items-center gap-3 mb-6">
             <div className="w-3 h-3 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
             <span className="text-xs font-mono uppercase tracking-widest text-white/80">
-              Global Strategy
+              UK · India · Global
             </span>
           </div>
 
@@ -202,6 +202,8 @@ export default async function MarketingStrategyPage() {
           </div>
         </section>
       )}
+
+      <FaqSection faqs={marketingFaqs} title="Marketing strategy questions" />
 
       <CTASectionTwo />
     </main>

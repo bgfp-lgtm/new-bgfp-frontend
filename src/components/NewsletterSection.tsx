@@ -7,11 +7,31 @@ import { FaPaperPlane } from "react-icons/fa";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "done">(
+    "idle",
+  );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Same endpoint and payload as the footer signup, so both land in the
+  // newsletter sheet. (The form previously only logged to the console.)
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Add your subscribe logic here
-    console.log("Subscribed:", email);
+    if (!email) return;
+    setStatus("submitting");
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbz_le-IdpRryQJHTL7TTl0aXRp5O3Zj0mD7y8vDa5R1kyB9PH5KzrAhxnu7ZCk3xDIGlg/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, type: "newsletter" }),
+        },
+      );
+      setEmail("");
+      setStatus("done");
+    } catch {
+      setStatus("idle");
+    }
   };
 
   return (
@@ -40,8 +60,8 @@ export default function NewsletterSection() {
 
               <p className="text-lg text-zinc-400 font-medium">
                 Stay ahead of the curve. Get the latest industry trends,
-                strategic insights, and agency news delivered directly to your
-                inbox.
+                strategic insights, and agency news from our UK and India teams,
+                delivered directly to your inbox.
               </p>
 
               {/* Pill Shaped Form */}
@@ -59,9 +79,16 @@ export default function NewsletterSection() {
                 />
                 <button
                   type="submit"
+                  disabled={status === "submitting"}
                   className="absolute right-2 top-2 bottom-2 bg-red-600 hover:bg-red-700 text-white px-6 rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-red-600/20 flex items-center gap-2 group"
                 >
-                  <span>Subscribe</span>
+                  <span>
+                    {status === "submitting"
+                      ? "Subscribing…"
+                      : status === "done"
+                        ? "Subscribed!"
+                        : "Subscribe"}
+                  </span>
                   <FaPaperPlane className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
