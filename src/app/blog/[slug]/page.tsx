@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     path: `/blog/${slug}`,
     fallbackTitle: post?.title
-      ? `${post.title} | Birthgiver Film Productions`
+      ? `${post.metaTitle || post.title} | Birthgiver Film Productions`
       : "Blog | Birthgiver Film Productions",
     fallbackDescription:
       post?.subtitle ||
