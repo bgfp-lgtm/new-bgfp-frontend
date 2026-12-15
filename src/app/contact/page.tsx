@@ -108,9 +108,9 @@ export default function ContactPage() {
                   India
                 </span>
                 <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
-                  Serving clients across India
+                  Rohini, New Delhi
                   <br />
-                  by email, phone and WhatsApp
+                  India
                 </p>
               </div>
               <div className="group">
@@ -119,9 +119,15 @@ export default function ContactPage() {
                 </label>
                 <Link
                   href="tel:+447776842718"
-                  className="text-lg font-medium text-gray-900 hover:text-red-600 transition-colors"
+                  className="block text-lg font-medium text-gray-900 hover:text-red-600 transition-colors"
                 >
-                  +44 7776 842718
+                  UK / +44 7776 842718
+                </Link>
+                <Link
+                  href="tel:+919999159950"
+                  className="block text-lg font-medium text-gray-900 hover:text-red-600 transition-colors"
+                >
+                  India / +91 99991 59950
                 </Link>
               </div>
             </div>
