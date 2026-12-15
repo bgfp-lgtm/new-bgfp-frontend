@@ -179,15 +179,19 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
           {Array.from({ length: count }).map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => api?.scrollTo(index)}
               className={cn(
-                "lg:h-2 lg:w-2 w-1 h-1 rounded-full transition-all duration-500 cursor-pointer",
+                "relative lg:h-2 lg:w-2 w-1 h-1 rounded-full transition-all duration-500 cursor-pointer",
                 current === index
                   ? "bg-zinc-900 "
                   : "bg-zinc-300 hover:bg-zinc-400",
               )}
               aria-label={`Go to slide ${index + 1}`}
-            />
+            >
+              {/* Invisible larger tap area so the small dot is easy to hit on phones */}
+              <span className="absolute -inset-4" />
+            </button>
           ))}
         </div>
       </div>

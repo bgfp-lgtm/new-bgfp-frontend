@@ -17,7 +17,7 @@ export const localPostsBatch2: LocalPost[] = [
     title:
       "Influencer Ad Rules in the UK and India (2027): What Brands Must Disclose",
     subtitle:
-      "The new ASA and CMA influencer guide and ASCI's rules in India, explained for brands: which labels count, how long they must stay on screen, and who is liable.",
+      "The new ASA and CMA influencer guide and India's ASCI rules, explained for brands: which labels count, how long they stay on screen, and who is liable.",
     by: BY,
     category: "Video Marketing",
     date: "2026-12-15T14:00:00.000Z",
