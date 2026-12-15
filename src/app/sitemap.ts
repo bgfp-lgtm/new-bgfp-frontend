@@ -1,5 +1,14 @@
 import type { MetadataRoute } from "next";
+import { filmPages } from "@/data/filmPages";
 import { getBlogs, getProject } from "@/data/loader";
+import {
+  type Project as CmsProject,
+  projectDisplayTitle,
+  projectImage,
+  projectSlug,
+  projectSummary,
+  videoInfo,
+} from "@/lib/projects";
 import { SITE_URL } from "@/lib/seo";
 
 type BlogPost = {
@@ -9,10 +18,7 @@ type BlogPost = {
   image?: { url?: string } | null;
 };
 
-type Project = {
-  updatedAt?: string;
-  createdAt?: string;
-};
+type Project = CmsProject;
 
 /** Returns the newest of the given dates, or undefined. */
 const newest = (dates: (string | undefined)[]) => {
@@ -89,5 +95,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(post.image?.url && { images: [post.image.url] }),
     }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const filmRoutes: MetadataRoute.Sitemap = filmPages.map((page) => ({
+    url: `${SITE_URL}/film-production/${page.slug}`,
+    changeFrequency: "monthly",
+    priority: page.kind === "city" ? 0.8 : 0.85,
+  }));
+
+  // Project watch pages, with video entries for Google's video index.
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => {
+    const image = projectImage(project);
+    const video = project.link ? videoInfo(project.link) : null;
+    return {
+      url: `${SITE_URL}/projects/${projectSlug(project)}`,
+      lastModified: newest([project.updatedAt, project.createdAt]),
+      changeFrequency: "yearly",
+      priority: 0.6,
+      ...(image && { images: [image] }),
+      ...(image &&
+        video?.embedUrl && {
+          videos: [
+            {
+              title: projectDisplayTitle(project),
+              thumbnail_loc: image,
+              description: projectSummary(project),
+              player_loc: video.embedUrl,
+            },
+          ],
+        }),
+    };
+  });
+
+  return [...staticRoutes, ...filmRoutes, ...projectRoutes, ...blogRoutes];
 }

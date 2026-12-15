@@ -375,3 +375,39 @@ export function faqJsonLd(faqs: Faq[]) {
     })),
   };
 }
+
+type VideoJsonLdArgs = {
+  path: string;
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  embedUrl?: string | null;
+  watchUrl?: string | null;
+};
+
+/** VideoObject for a project watch page (video results, key moments). */
+export function videoJsonLd({
+  path,
+  name,
+  description,
+  thumbnailUrl,
+  uploadDate,
+  embedUrl,
+  watchUrl,
+}: VideoJsonLdArgs) {
+  const url = new URL(path, SITE_URL).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name,
+    description: clean(description),
+    thumbnailUrl: [thumbnailUrl],
+    uploadDate,
+    ...(embedUrl && { embedUrl }),
+    ...(watchUrl && { url: watchUrl }),
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+  };
+}

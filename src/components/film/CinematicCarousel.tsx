@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/carousel";
 import VideoModal from "@/components/projectpage/VideoModal";
 import { cn, getStrapiMedia } from "@/lib/utils";
+import Link from "next/link";
+import { projectDisplayTitle, projectSlug } from "@/lib/projects";
 import Autoplay from "embla-carousel-autoplay";
 
 export default function CinematicCarousel({ projects }: { projects: any[] }) {
@@ -37,7 +39,7 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
   const handleStreamClick = (
     e: React.MouseEvent,
     videoUrl: string,
-    title: string
+    title: string,
   ) => {
     e.stopPropagation();
 
@@ -100,14 +102,14 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
                       "relative h-[50vh] sm:h-[60vh] md:h-[80vh] w-full rounded-2xl md:rounded-3xl overflow-hidden transform transition-all duration-700",
                       isActive
                         ? "scale-100 opacity-100 z-10"
-                        : "scale-[0.92] opacity-50 blur-[1px] z-0"
+                        : "scale-[0.92] opacity-50 blur-[1px] z-0",
                     )}
                   >
                     {/* Background Image */}
                     {imageUrl ? (
                       <Image
                         src={imageUrl}
-                        alt={project.title}
+                        alt={projectDisplayTitle(project)}
                         fill
                         className="object-cover"
                         priority={index < 3}
@@ -131,7 +133,7 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
                           "transition-all duration-700 flex flex-row items-center gap-4 md:gap-6 pointer-events-auto",
                           isActive
                             ? "translate-y-0 opacity-100 delay-100"
-                            : "translate-y-8 opacity-0"
+                            : "translate-y-8 opacity-0",
                         )}
                       >
                         {/* 1. Watch Now Button (UPDATED STYLE & RESPONSIVE PADDING) */}
@@ -156,7 +158,12 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
 
                         {/* 2. Responsive Title Size */}
                         <h3 className="text-lg sm:text-xl md:text-3xl font-bold text-white tracking-wide drop-shadow-md line-clamp-1">
-                          {project.title}
+                          <Link
+                            href={`/projects/${projectSlug(project)}`}
+                            className="hover:text-red-400 transition-colors"
+                          >
+                            {projectDisplayTitle(project)}
+                          </Link>
                         </h3>
                       </div>
                     </div>
@@ -177,7 +184,7 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
                 "lg:h-2 lg:w-2 w-1 h-1 rounded-full transition-all duration-500 cursor-pointer",
                 current === index
                   ? "bg-zinc-900 "
-                  : "bg-zinc-300 hover:bg-zinc-400"
+                  : "bg-zinc-300 hover:bg-zinc-400",
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

@@ -12,6 +12,7 @@ import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
+import FilmLinks from "@/components/film/FilmLinks";
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -38,27 +39,27 @@ export default async function FilmProductionPage() {
   const pageResponse = await getPageBySlug("film-production");
   const pageBlock =
     pageResponse?.data?.[0]?.blocks?.find(
-      (block: any) => block.__component === "blocks.film"
+      (block: any) => block.__component === "blocks.film",
     ) ||
     pageResponse?.data?.[0]?.blocks?.find(
-      (block: any) => block.__component === "blocks.marketing"
+      (block: any) => block.__component === "blocks.marketing",
     );
 
   const herosection = pageBlock?.herosection;
 
   const servicesResponse = await getPageBySlug("services");
   const serviceBlock = servicesResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.service"
+    (block: any) => block.__component === "blocks.service",
   );
 
   const filmServiceData = serviceBlock?.services?.find(
-    (service: any) => service.href === "/film-production"
+    (service: any) => service.href === "/film-production",
   );
   const subServices = filmServiceData?.subServices || [];
 
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
-    (block: any) => block.__component === "homepage.collaborations"
+    (block: any) => block.__component === "homepage.collaborations",
   );
 
   const logos =
@@ -204,6 +205,8 @@ export default async function FilmProductionPage() {
       )}
 
       <FaqSection faqs={filmFaqs} title="Film production questions" />
+
+      <FilmLinks />
 
       <CTASectionTwo />
     </main>
