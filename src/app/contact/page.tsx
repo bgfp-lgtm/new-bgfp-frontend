@@ -100,7 +100,7 @@ export default function ContactPage() {
                 <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
                   Seymour Road, London
                   <br />
-                  N8 0BH, UK
+                  N8 0BH, UK (Pan UK)
                 </p>
               </address>
               <div className="group">
@@ -110,7 +110,7 @@ export default function ContactPage() {
                 <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
                   Rohini, New Delhi
                   <br />
-                  India
+                  India (Pan India)
                 </p>
               </div>
               <div className="group">

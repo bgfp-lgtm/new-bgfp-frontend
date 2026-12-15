@@ -90,9 +90,9 @@ const ContactModal = ({
                     Locations
                   </p>
                   <p className="text-gray-800 font-medium text-sm leading-relaxed">
-                    UK: Seymour Road, London N8 0BH
+                    UK: Seymour Road, London N8 0BH (Pan UK)
                     <br />
-                    India: Rohini, New Delhi
+                    India: Rohini, New Delhi (Pan India)
                   </p>
                 </div>
               </div>
