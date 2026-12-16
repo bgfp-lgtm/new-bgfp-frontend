@@ -7,7 +7,7 @@ import {
   getProject,
 } from "@/data/loader";
 import { getStrapiMedia } from "@/lib/utils";
-import { cardImageFor } from "@/data/serviceCardImages";
+import { cardImageFor, sortFilmCards } from "@/data/serviceCardImages";
 import { FaFilm } from "react-icons/fa";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -56,7 +56,7 @@ export default async function FilmProductionPage() {
   const filmServiceData = serviceBlock?.services?.find(
     (service: any) => service.href === "/film-production",
   );
-  const subServices = filmServiceData?.subServices || [];
+  const subServices = sortFilmCards(filmServiceData?.subServices || []);
 
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
