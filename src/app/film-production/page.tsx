@@ -7,6 +7,7 @@ import {
   getProject,
 } from "@/data/loader";
 import { getStrapiMedia } from "@/lib/utils";
+import { cardImageFor } from "@/data/serviceCardImages";
 import { FaFilm } from "react-icons/fa";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -167,7 +168,9 @@ export default async function FilmProductionPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-gray-100 p-5 w-full items-stretch">
             {subServices.map((service: any, index: number) => {
-              const imageUrl = getStrapiMedia(service.image?.url);
+              const imageUrl =
+                cardImageFor(service.title) ??
+                getStrapiMedia(service.image?.url);
 
               return (
                 <ServiceCard
