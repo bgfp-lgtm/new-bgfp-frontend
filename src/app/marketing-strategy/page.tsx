@@ -7,7 +7,7 @@ import {
   getProject,
 } from "@/data/loader";
 import { getStrapiMedia } from "@/lib/utils";
-import { cardImageFor } from "@/data/serviceCardImages";
+import { cardImageFor, sortMarketingCards } from "@/data/serviceCardImages";
 import { FaChartLine } from "react-icons/fa";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -53,7 +53,9 @@ export default async function MarketingStrategyPage() {
   const marketingServiceData = serviceBlock?.services?.find(
     (service: any) => service.href === "/marketing-strategy"
   );
-  const subServices = marketingServiceData?.subServices || [];
+  const subServices = sortMarketingCards(
+    marketingServiceData?.subServices || [],
+  );
 
   // 4. Fetch Homepage Data for Brands (Collaborations)
   const homepageResponse = await getHomepageQuery();
