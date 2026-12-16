@@ -59,10 +59,30 @@ const filmCardOrder = [
   "Color Grading & Sound Design",
 ];
 
-export function sortFilmCards<T extends { title?: string }>(cards: T[]): T[] {
+// Display order for the Marketing & Strategy cards, same idea.
+const marketingCardOrder = [
+  "Social Media Campaigns & Community Engagement",
+  "PR & Influencer Partnerships",
+  "Film Branding & Identity Design",
+  "Poster & Key Art Design",
+  "Brand Campaign & Video Editing",
+  "Press Kits & Media Outreach",
+  "SEO for Films & Video",
+  "Festival Submission Strategy",
+];
+
+function sortByOrder<T extends { title?: string }>(
+  cards: T[],
+  order: string[],
+): T[] {
   const rank = (t?: string) => {
-    const i = t ? filmCardOrder.indexOf(t.trim()) : -1;
-    return i === -1 ? filmCardOrder.length : i;
+    const i = t ? order.indexOf(t.trim()) : -1;
+    return i === -1 ? order.length : i;
   };
   return [...cards].sort((a, b) => rank(a.title) - rank(b.title));
 }
+
+export const sortFilmCards = <T extends { title?: string }>(cards: T[]) =>
+  sortByOrder(cards, filmCardOrder);
+export const sortMarketingCards = <T extends { title?: string }>(cards: T[]) =>
+  sortByOrder(cards, marketingCardOrder);

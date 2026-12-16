@@ -26,6 +26,34 @@ const localBlogPosts = () =>
     image: { ...post.image, absoluteUrl: `${SITE_URL}${post.image.url}` },
   }));
 
+/**
+ * Colour cover images for older Strapi posts whose CMS covers are black and
+ * white or dark. Keyed by slug; overrides the Strapi image in lists and on
+ * the post page (including the social share image).
+ */
+const strapiCoverOverrides: Record<string, string> = {
+  "why-your-uk-brand-needs-a-full-service-film-production-partner":
+    "/blog/full-service-production-set.jpg",
+  "getting-your-short-film-seen-a-uk-filmmaker-s-guide":
+    "/blog/bgfp-clapperboard-london.jpg",
+  "marketing-strategy": "/blog/hotel-brand-film-arrival.jpg",
+  "software-and-website-development":
+    "/blog/website-on-laptop-tablet-phone.jpg",
+  "what-s-the-real-cost-of-a-corporate-video-in-the-uk-2025-insights":
+    "/blog/corporate-interview-shoot.jpg",
+};
+
+// biome-ignore lint/suspicious/noExplicitAny: Strapi entry shape
+const withCoverOverride = (post: any) => {
+  const url = post?.slug && strapiCoverOverrides[post.slug];
+  return url
+    ? {
+        ...post,
+        image: { ...post.image, url, absoluteUrl: `${SITE_URL}${url}` },
+      }
+    : post;
+};
+
 const byNewest = (a: { date?: string }, b: { date?: string }) =>
   new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
 
@@ -40,7 +68,9 @@ export async function getBlogs() {
   const response = await fetchAPI(url.href, { method: "GET" }).catch(
     () => null,
   );
-  const cmsPosts = Array.isArray(response?.data) ? response.data : [];
+  const cmsPosts = Array.isArray(response?.data)
+    ? response.data.map(withCoverOverride)
+    : [];
   const slugs = new Set(cmsPosts.map((post: { slug?: string }) => post.slug));
   const merged = [
     ...cmsPosts,
@@ -71,7 +101,10 @@ export async function getBlogBySlug(slug: string) {
   const url = new URL(path, BASE_URL);
 
   url.search = blogBySlugQuery(slug);
-  return await fetchAPI(url.href, { method: "GET" });
+  const response = await fetchAPI(url.href, { method: "GET" });
+  return Array.isArray(response?.data)
+    ? { ...response, data: response.data.map(withCoverOverride) }
+    : response;
 }
 
 const projectQuery = () =>
