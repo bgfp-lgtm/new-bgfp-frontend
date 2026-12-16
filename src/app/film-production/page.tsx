@@ -75,9 +75,9 @@ export default async function FilmProductionPage() {
   const heroDesc =
     herosection?.description ||
     "Bringing stories to life with cinematic excellence. We manage every frame from concept to final cut.";
-  const heroVideo = herosection?.video?.url
-    ? getStrapiMedia(herosection.video.url)
-    : null;
+  // Background clip cut from Birthgiver's own edits (set here, not in Strapi).
+  const heroVideo = "/services/film-production-hero.mp4";
+  const heroPoster = "/services/film-production-hero.jpg";
 
   const structuredData = [
     serviceJsonLd({
@@ -107,6 +107,8 @@ export default async function FilmProductionPage() {
             loop
             muted
             playsInline
+            poster={heroPoster}
+            aria-hidden="true"
             className="w-full h-full object-cover opacity-90"
           >
             {heroVideo && <source src={heroVideo} type="video/mp4" />}

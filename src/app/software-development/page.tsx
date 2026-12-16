@@ -75,9 +75,9 @@ export default async function SoftwareDevelopmentPage() {
   const heroDesc =
     herosection?.description ||
     "We engineer robust digital products. From complex backend architectures to fluid frontend experiences, we build the future.";
-  const heroVideo = herosection?.video?.url
-    ? getStrapiMedia(herosection.video.url)
-    : "/coding.mp4";
+  // Background clip cut from Birthgiver's own edits (set here, not in Strapi).
+  const heroVideo = "/services/software-development-hero.mp4";
+  const heroPoster = "/services/software-development-hero.jpg";
 
   const structuredData = [
     serviceJsonLd({
@@ -108,6 +108,8 @@ export default async function SoftwareDevelopmentPage() {
             loop
             muted
             playsInline
+            poster={heroPoster}
+            aria-hidden="true"
             className="w-full h-full object-cover opacity-90"
           >
             {heroVideo && <source src={heroVideo} type="video/mp4" />}

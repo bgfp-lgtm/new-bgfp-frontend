@@ -75,9 +75,9 @@ export default async function MarketingStrategyPage() {
   const heroDesc =
     herosection?.description ||
     "Comprehensive solutions to maximize reach. We don't just guess; we engineer impact through data and creativity.";
-  const heroVideo = herosection?.video?.url
-    ? getStrapiMedia(herosection.video.url)
-    : "/marketing.mp4";
+  // Background clip cut from Birthgiver's own edits (set here, not in Strapi).
+  const heroVideo = "/services/marketing-strategy-hero.mp4";
+  const heroPoster = "/services/marketing-strategy-hero.jpg";
 
   const structuredData = [
     serviceJsonLd({
@@ -108,6 +108,8 @@ export default async function MarketingStrategyPage() {
             loop
             muted
             playsInline
+            poster={heroPoster}
+            aria-hidden="true"
             className="w-full h-full object-cover opacity-90"
           >
             {heroVideo && <source src={heroVideo} type="video/mp4" />}
