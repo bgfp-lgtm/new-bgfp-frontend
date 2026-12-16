@@ -1,9 +1,10 @@
 // Card images for the sub-services on /film-production, /marketing-strategy
 // and /software-development, keyed by the card title in Strapi. Set here so
 // they override the Strapi images. Most are stills from Birthgiver's own
-// footage and event photos; where nothing fitted, a photoreal image was made
-// with Higgsfield (script, storyboard, budgeting, grading, SEO, and the
-// mobile, cloud, e-commerce, automation and UI/UX cards).
+// footage and event photos; the casting portrait was supplied by the owner;
+// where nothing fitted, a photoreal image was made with Higgsfield (script,
+// storyboard, budgeting, grading, SEO, and the mobile, ERP/CRM, API, cloud,
+// e-commerce, automation and UI/UX cards).
 const c = (name: string) => `/services/cards/${name}.jpg`;
 
 export const serviceCardImages: Record<string, string> = {
@@ -40,4 +41,28 @@ export const serviceCardImages: Record<string, string> = {
 
 export function cardImageFor(title: string | undefined): string | undefined {
   return title ? serviceCardImages[title.trim()] : undefined;
+}
+
+// Display order for the Film Production cards: bright, engaging pictures
+// with faces first, darker ones further down. Cards not listed keep their
+// Strapi order after these.
+const filmCardOrder = [
+  "Casting & Talent Selection",
+  "Cinematography & Visual Storytelling",
+  "Post-Production: Editing & VFX",
+  "Location Scouting & Set Design",
+  "Principal Photography / Filming",
+  "Storyboarding & Shot Planning",
+  "Direction & Creative Oversight",
+  "Budgeting & Production Scheduling",
+  "Script & Screenplay Development",
+  "Color Grading & Sound Design",
+];
+
+export function sortFilmCards<T extends { title?: string }>(cards: T[]): T[] {
+  const rank = (t?: string) => {
+    const i = t ? filmCardOrder.indexOf(t.trim()) : -1;
+    return i === -1 ? filmCardOrder.length : i;
+  };
+  return [...cards].sort((a, b) => rank(a.title) - rank(b.title));
 }
