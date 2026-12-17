@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CareersPage from "@/components/careerpage/CareersPage";
+import JsonLd from "@/components/JsonLd";
 import { getGlobalData, getPageBySlug } from "@/data/loader";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("careers");
@@ -24,14 +24,16 @@ export default async function Careers() {
   const response = await getPageBySlug("careers");
 
   const careersBlock = response?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.careers"
+    (block: any) => block.__component === "blocks.careers",
   );
 
   const globalresponse = await getGlobalData();
   const cta = globalresponse?.data?.cta?.[0];
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Careers", path: "/careers" }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Careers", path: "/careers" }])}
+      />
       <CareersPage careersBlock={careersBlock} cta={cta} />
     </div>
   );

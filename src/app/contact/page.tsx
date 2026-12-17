@@ -111,7 +111,8 @@ export default function ContactPage() {
   useEffect(() => {
     setDays(nextWorkingDays());
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") setZone("Asia/Kolkata");
+    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta")
+      setZone("Asia/Kolkata");
   }, []);
 
   const slotLabel = useMemo(() => {
@@ -451,8 +452,8 @@ export default function ContactPage() {
                   )}
                   {status === "failed" && (
                     <p role="alert" className="mt-4 text-sm text-red-400">
-                      Sorry, your message didn&apos;t send. Please try again,
-                      or message us on WhatsApp.
+                      Sorry, your message didn&apos;t send. Please try again, or
+                      message us on WhatsApp.
                     </p>
                   )}
                 </motion.form>

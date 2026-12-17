@@ -1,15 +1,15 @@
+import type { Metadata } from "next";
+import FaqSection from "@/components/FaqSection";
+import CinematicCarousel from "@/components/film/CinematicCarousel";
+import BelowTheFold from "@/components/homepage/BelowTheFold";
 import HeroSection from "@/components/homepage/HeroSection";
 import IntroSection from "@/components/homepage/IntroSection";
-import Services from "@/components/homepage/Services";
 import ScenesStrip from "@/components/homepage/ScenesStrip";
-import CinematicCarousel from "@/components/film/CinematicCarousel";
-import { getGlobalData, getHomepageQuery, getProject } from "@/data/loader";
+import Services from "@/components/homepage/Services";
 import OurBrandsLogos from "@/components/OurBrandsLogos";
-import BelowTheFold from "@/components/homepage/BelowTheFold";
-import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
-import FaqSection from "@/components/FaqSection";
 import { homeFaqs } from "@/data/faqs";
+import { getGlobalData, getHomepageQuery, getProject } from "@/data/loader";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const homepage = await getHomepageQuery();
@@ -35,31 +35,31 @@ export default async function Home() {
   const { data: projects } = await getProject();
 
   const herosection = blocks.find(
-    (blocks: any) => blocks.__component === "blocks.hero-section"
+    (blocks: any) => blocks.__component === "blocks.hero-section",
   );
 
   const introSection = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.spectrum"
+    (blocks: any) => blocks.__component === "homepage.spectrum",
   );
 
   const services = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.service"
+    (blocks: any) => blocks.__component === "homepage.service",
   );
 
   const otherServices = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.other-services"
+    (blocks: any) => blocks.__component === "homepage.other-services",
   );
 
   const ready = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.ready-to-get-started"
+    (blocks: any) => blocks.__component === "homepage.ready-to-get-started",
   );
 
   const testimonials = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.testimonials"
+    (blocks: any) => blocks.__component === "homepage.testimonials",
   );
 
   const collaborations = blocks.find(
-    (blocks: any) => blocks.__component === "homepage.collaborations"
+    (blocks: any) => blocks.__component === "homepage.collaborations",
   );
 
   const globalresponse = await getGlobalData();
