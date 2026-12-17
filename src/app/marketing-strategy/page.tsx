@@ -13,10 +13,12 @@ import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
+import ServicesPanel from "@/components/film/ServicesPanel";
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import HeroVideo from "@/components/HeroVideo";
 import WorkShowcase from "@/components/work/WorkShowcase";
 import { marketingCategories } from "@/data/workShowcase";
 import { marketingFaqs } from "@/data/faqs";
@@ -42,18 +44,18 @@ export default async function MarketingStrategyPage() {
   // 2. Fetch Data for Hero
   const pageResponse = await getPageBySlug("marketing-strategy");
   const pageBlock = pageResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.marketing"
+    (block: any) => block.__component === "blocks.marketing",
   );
   const herosection = pageBlock?.herosection;
 
   // 3. Fetch Data for Services Grid
   const servicesResponse = await getPageBySlug("services");
   const serviceBlock = servicesResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.service"
+    (block: any) => block.__component === "blocks.service",
   );
 
   const marketingServiceData = serviceBlock?.services?.find(
-    (service: any) => service.href === "/marketing-strategy"
+    (service: any) => service.href === "/marketing-strategy",
   );
   const subServices = sortMarketingCards(
     marketingServiceData?.subServices || [],
@@ -62,7 +64,7 @@ export default async function MarketingStrategyPage() {
   // 4. Fetch Homepage Data for Brands (Collaborations)
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
-    (block: any) => block.__component === "homepage.collaborations"
+    (block: any) => block.__component === "homepage.collaborations",
   );
 
   const logos =
@@ -108,17 +110,7 @@ export default async function MarketingStrategyPage() {
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={heroPoster}
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-90"
-          >
-            {heroVideo && <source src={heroVideo} type="video/mp4" />}
-          </video>
+          <HeroVideo src={heroVideo} poster={heroPoster} className="opacity-90" />
           {/* Gradient for text readability */}
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
@@ -144,50 +136,35 @@ export default async function MarketingStrategyPage() {
         </div>
       </section>
 
-      {/* --- 2. Strategic Services --- */}
-      {/* UPDATED: py-24 -> py-10 to match Film Page */}
-      <section className="relative w-full py-10 bg-white">
-        <div className="max-w-screen-2xl mx-auto">
-          {/* Section Header */}
-          {/* UPDATED: mb-16 -> mb-12 and pb-8 -> pb-10 */}
-          <div className="flex flex-col px-6 md:px-12 md:flex-row justify-between items-end mb-12 border-b border-zinc-200 pb-10">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-2">
-                {marketingServiceData?.title || "Strategic Channels"}
-              </h2>
-              <p className="text-zinc-500 font-medium">
-                Bridging the gap between creative vision and market impact.
-              </p>
-            </div>
-            <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-zinc-100 rounded-full">
-              <FaChartLine className="text-zinc-400" />
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">
-                Growth Engine
-              </span>
-            </div>
-          </div>
+      <WorkShowcase
+        categories={marketingCategories}
+        eyebrow="Marketing & Branding Case Studies"
+      />
 
-          {/* The Grid: 2 Columns with Gap */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-gray-100 p-5 w-full items-stretch">
-            {subServices.map((service: any, index: number) => {
-              const imageUrl =
-                cardImageFor(service.title) ??
-                getStrapiMedia(service.image?.url);
-
-              // 2. Use the component that handles the popup
-              return (
-                <ServiceCard
-                  key={service.id || index}
-                  service={service}
-                  imageUrl={imageUrl}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <WorkShowcase categories={marketingCategories} eyebrow="Marketing & Branding Case Studies" />
+      {/* --- What we offer (dark panel, matches Featured Projects) --- */}
+      <ServicesPanel
+        title={marketingServiceData?.title || "Strategic Channels"}
+        subtitle={"Bridging the gap between creative vision and market impact."}
+        badge={
+          <>
+            <FaChartLine className="h-3.5 w-3.5" />
+            <span className="text-xs font-bold uppercase tracking-widest">
+              Growth Engine
+            </span>
+          </>
+        }
+      >
+        {subServices.map((service: any, index: number) => (
+          <ServiceCard
+            key={service.id || index}
+            service={service}
+            index={index}
+            imageUrl={
+              cardImageFor(service.title) ?? getStrapiMedia(service.image?.url)
+            }
+          />
+        ))}
+      </ServicesPanel>
 
       {/* --- 4. Our Latest Projects --- */}
       <CinematicCarousel projects={projects} />

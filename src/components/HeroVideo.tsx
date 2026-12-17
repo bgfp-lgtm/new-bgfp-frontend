@@ -1,0 +1,69 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+/**
+ * Hero background: the poster paints first (and is the LCP image), the
+ * video only loads once the page has finished loading, on screens 768px and
+ * up, and never for people on data saver or reduced motion.
+ */
+export default function HeroVideo({
+  src,
+  poster,
+  className = "",
+}: {
+  src?: string;
+  poster?: string;
+  className?: string;
+}) {
+  const [play, setPlay] = useState(false);
+
+  useEffect(() => {
+    if (!src) return;
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    if (
+      window.innerWidth < 768 ||
+      nav.connection?.saveData ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const start = () => setPlay(true);
+    if (document.readyState === "complete") {
+      const id = setTimeout(start, 200);
+      return () => clearTimeout(id);
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [src]);
+
+  return (
+    <div className="absolute inset-0">
+      {poster && (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={`object-cover ${className}`}
+        />
+      )}
+      {play && src && (
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className={`absolute inset-0 h-full w-full object-cover ${className}`}
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      )}
+    </div>
+  );
+}

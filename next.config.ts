@@ -3,8 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
-    // This is the key fix for the "url parameter not allowed" error in containers
-    unoptimized: true, 
+    // Vercel resizes and converts images to WebP per screen size. Cached for
+    // 31 days so each size is only made once a month.
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 828, 1080, 1280, 1920],
     remotePatterns: [
       {
         protocol: "https",

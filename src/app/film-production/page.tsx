@@ -13,11 +13,13 @@ import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
+import ServicesPanel from "@/components/film/ServicesPanel";
 import FilmLinks from "@/components/film/FilmLinks";
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import HeroVideo from "@/components/HeroVideo";
 import { filmFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -103,17 +105,7 @@ export default async function FilmProductionPage() {
       {/* 1. HERO SECTION (NO CHANGE) */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         <div className="absolute inset-0 w-full h-full z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={heroPoster}
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-90"
-          >
-            {heroVideo && <source src={heroVideo} type="video/mp4" />}
-          </video>
+          <HeroVideo src={heroVideo} poster={heroPoster} className="opacity-90" />
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
 
@@ -142,47 +134,24 @@ export default async function FilmProductionPage() {
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION */}
-      {/* UPDATED: py-32 -> py-10 */}
-      <section className="relative w-full py-10 bg-white">
-        <div className="max-w-screen-2xl mx-auto">
-          {/* UPDATED: mb-20 -> mb-12 */}
-          <div className="flex flex-col px-6 md:px-12 lg:flex-row justify-between items-end mb-12 border-b border-zinc-200 pb-10">
-            <div className="max-w-5xl">
-              <span className="text-red-600 font-mono text-xs font-bold uppercase tracking-widest mb-4 block">
-                What We Do
-              </span>
-              <h2 className="text-5xl md:text-5xl w-full font-bold tracking-tighter text-zinc-900 mb-6">
-                {filmServiceData?.title || "Production Services"}
-              </h2>
-              <p className="text-zinc-500 text-lg md:text-xl leading-relaxed">
-                From pre-production logistics to post-production polish, we
-                provide end-to-end solutions for commercials, documentaries, and
-                feature films.
-              </p>
-            </div>
-            <div className="hidden lg:block pb-2">
-              <FaFilm className="text-zinc-200 text-6xl" />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-gray-100 p-5 w-full items-stretch">
-            {subServices.map((service: any, index: number) => {
-              const imageUrl =
-                cardImageFor(service.title) ??
-                getStrapiMedia(service.image?.url);
-
-              return (
-                <ServiceCard
-                  key={service.id || index}
-                  service={service}
-                  imageUrl={imageUrl}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 2. SERVICES SECTION (dark panel, matches Featured Projects) */}
+      <ServicesPanel
+        eyebrow="What We Do"
+        title={filmServiceData?.title || "Production Services"}
+        subtitle="From pre-production logistics to post-production polish, we provide end-to-end solutions for commercials, documentaries, and feature films."
+        badge={<FaFilm className="h-5 w-5" />}
+      >
+        {subServices.map((service: any, index: number) => (
+          <ServiceCard
+            key={service.id || index}
+            service={service}
+            index={index}
+            imageUrl={
+              cardImageFor(service.title) ?? getStrapiMedia(service.image?.url)
+            }
+          />
+        ))}
+      </ServicesPanel>
 
       {/* 3. NEW CINEMATIC CAROUSEL (NO CHANGE) */}
       <CinematicCarousel projects={projects} />
