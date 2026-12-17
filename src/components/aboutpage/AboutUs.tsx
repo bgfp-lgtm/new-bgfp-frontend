@@ -6,6 +6,31 @@ import CTASection from "@/components/CTASection";
 import { getStrapiMedia } from "@/lib/utils";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
+
+// Photos for the About page, matched by card title (set here, not in Strapi).
+// Each one is used only on this page.
+const aboutImg = (n: string) => `/about/${n}.jpg`;
+const highlightImages: Record<string, string> = {
+  "Focus on Emotional Impact": aboutImg("highlight-emotional-impact"),
+  "Collaborative Creativity": aboutImg("highlight-collaboration"),
+  "Innovative Storytelling & Technology": aboutImg("highlight-storytelling-tech"),
+  "Social & Sustainable Impact": aboutImg("highlight-social-impact"),
+};
+const featureImages: Record<string, string> = {
+  "Proven Expertise": aboutImg("feature-proven-expertise"),
+  "Collaborative Creativity": aboutImg("feature-collaborative"),
+  "Emotional Storytelling": aboutImg("feature-emotional-storytelling"),
+  "Innovative Technology": aboutImg("feature-innovative-tech"),
+  "Social & Sustainable Impact": aboutImg("feature-social-impact"),
+};
+const highlightFallback = Object.values(highlightImages);
+const featureFallback = Object.values(featureImages);
+const pickImg = (
+  map: Record<string, string>,
+  fallback: string[],
+  title: string | undefined,
+  i: number,
+) => (title && map[title.trim()]) || fallback[i % fallback.length];
 import CTASectionTwo from "../CTASectionTwo";
 
 // --- Helper Component ---
@@ -168,15 +193,25 @@ export default function AboutUs({
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="bg-gradient-to-br from-red-50 to-gray-50 rounded-2xl shadow-lg p-8 lg:p-10 border border-gray-100 h-full flex flex-col justify-center"
+                className="group relative h-full min-h-[520px] overflow-hidden rounded-[28px] bg-neutral-950 p-8 text-white shadow-lg lg:p-10 flex flex-col justify-end"
               >
-                <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                  <span className="w-1.5 h-8 bg-red-500 rounded-full mr-4 shrink-0"></span>
-                  {ourStory?.title}
-                </h4>
-                <p className="text-gray-700 leading-relaxed text-lg">
-                  {ourStory?.description}
-                </p>
+                <Image
+                  src="/about/story-on-set.jpg"
+                  alt="On set with Birthgiver Film Productions"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/20" />
+                <div className="relative">
+                  <h4 className="text-2xl font-bold text-white mb-6 flex items-center">
+                    <span className="w-1.5 h-8 bg-red-500 rounded-full mr-4 shrink-0"></span>
+                    {ourStory?.title}
+                  </h4>
+                  <p className="text-white/80 leading-relaxed text-lg">
+                    {ourStory?.description}
+                  </p>
+                </div>
               </motion.div>
             </div>
 
@@ -189,10 +224,20 @@ export default function AboutUs({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group relative bg-zinc-50 h-full p-8 md:p-10 flex flex-col justify-between hover:bg-white hover:shadow-xl transition-all duration-500 min-h-[300px] rounded-3xl border border-zinc-100"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-100 bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center mb-6 group-hover:border-red-600 transition-colors duration-300 shadow-sm shrink-0">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200">
+                    <Image
+                      src={pickImg(highlightImages, highlightFallback, highlight.title, index)}
+                      alt={highlight.title || ""}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  </div>
+                  <div className="relative flex flex-1 flex-col p-7">
+                    <div className="-mt-14 mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-md transition-colors duration-300 group-hover:border-red-600">
                       <SafeImage
                         url={highlight.image?.url}
                         alt={highlight.title || "icon"}
@@ -208,10 +253,7 @@ export default function AboutUs({
                       {highlight.description}
                     </p>
                   </div>
-                  {/* Decorative corner */}
-                  <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-2 h-2 bg-red-600 rounded-full"></div>
-                  </div>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
                 </motion.div>
               ))}
             </div>
@@ -249,29 +291,36 @@ export default function AboutUs({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: feature.delay || 0 }}
-                    className={`group relative bg-linear-to-br from-white to-gray-50 rounded-2xl border border-gray-200 p-8  transition-all duration-300 h-full ${
+                    className={`group relative flex min-h-[340px] h-full overflow-hidden rounded-[24px] bg-neutral-950 p-8 text-white ${
                       shouldSpan ? "md:col-span-2" : ""
                     }`}
                   >
-                    <div className="absolute inset-0 bg-linear-to-br  opacity-0 rounded-2xl transition-opacity duration-300 pointer-events-none" />
-
-                    <div className="relative z-10 flex flex-col h-full">
-                      <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 shrink-0">
+                    <Image
+                      src={pickImg(featureImages, featureFallback, feature.title, index)}
+                      alt={feature.title || ""}
+                      fill
+                      sizes={shouldSpan ? "(min-width: 768px) 1400px, 100vw" : "(min-width: 768px) 700px, 100vw"}
+                      className="object-cover object-[center_20%] transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/10" />
+                    <div className="relative z-10 mt-auto flex flex-col">
+                      <div className="mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/95">
                         <SafeImage
                           url={feature.image?.url}
                           alt={feature.title || "feature"}
                           width={24}
                           height={24}
-                          className="w-6 h-6 transition-all duration-300"
+                          className="w-6 h-6"
                         />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-3  transition-colors duration-300">
+                      <h3 className="mb-3 text-2xl font-bold text-white">
                         {feature.title}
                       </h3>
-                      <p className="text-gray-700 leading-relaxed flex-grow">
+                      <p className="max-w-2xl leading-relaxed text-white/75">
                         {feature.description}
                       </p>
                     </div>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
                   </motion.div>
                 );
               })}

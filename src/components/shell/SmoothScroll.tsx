@@ -15,8 +15,9 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      // Short, responsive glide: the page follows the wheel closely instead
+      // of drifting on for a second after you stop (which felt like lag).
+      lerp: 0.16,
       smoothWheel: true,
       anchors: true,
     });

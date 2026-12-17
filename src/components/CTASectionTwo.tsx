@@ -11,7 +11,6 @@ import {
   BsEnvelope,
 } from "react-icons/bs";
 import { FaTimes, FaArrowRight, FaPaperPlane } from "react-icons/fa";
-import Image from "next/image";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 
 // --- 1. Quote Form Modal (Get Your Quote) with Google Sheets Integration ---
@@ -383,19 +382,24 @@ export default function CTASectionTwo() {
           transition={{ duration: 0.8 }}
           className="relative overflow-hidden rounded-[2.5rem] px-6 py-16 sm:px-16 sm:py-24 shadow-2xl"
         >
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/bg.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 1280px, 100vw"
-              className="object-cover"
-              loading="lazy"
+          <div className="absolute inset-0 z-0 bg-neutral-950">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)",
+                backgroundSize: "88px 88px",
+                maskImage:
+                  "radial-gradient(ellipse at 70% 50%, black 20%, transparent 75%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse at 70% 50%, black 20%, transparent 75%)",
+              }}
             />
-            <div className="absolute inset-0 bg-black/35" />
+            <div className="absolute -left-24 -bottom-32 h-[420px] w-[420px] rounded-full bg-red-600/20 blur-[140px]" />
           </div>
 
-          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none z-0"></div>
+          
 
           <div className="relative z-10 flex flex-col items-center justify-center text-center">
             <h3 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl leading-tight">

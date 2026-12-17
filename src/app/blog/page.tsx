@@ -69,7 +69,7 @@ export default async function BlogPage() {
                   FEATURED POST
                 </h2>
                 <div className="flex items-center ml-4">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-red-600 rounded-full mr-3"></div>
                   <div className="h-px bg-white flex-1 min-w-[100px]"></div>
                 </div>
               </div>
@@ -77,17 +77,18 @@ export default async function BlogPage() {
               {/* Featured Post Card */}
               <Link
                 href={`/blog/${featuredPost.slug}`}
-                className="block bg-white rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-300 group"
+                className="group grid overflow-hidden rounded-[28px] bg-white shadow-2xl transition-all duration-500 hover:-translate-y-1 lg:grid-cols-[1.25fr_1fr]"
               >
                 {/* Featured Post Image */}
-                <div className="relative w-full h-80 md:h-96 overflow-hidden">
+                <div className="relative aspect-video w-full overflow-hidden bg-zinc-200 lg:aspect-auto lg:min-h-[460px]">
                   {featuredPost.image && featuredPost.image.url ? (
                     <Image
-                      width={1200}
-                      height={800}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 60vw, 100vw"
                       src={featuredPost.image.url}
                       alt={featuredPost.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
                     <NoImagePlaceholder />
@@ -155,7 +156,7 @@ export default async function BlogPage() {
                   BLOG POSTS
                 </h2>
                 <div className="flex items-center ml-4">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-red-600 rounded-full mr-3"></div>
                   <div className="h-px bg-white flex-1 min-w-[100px]"></div>
                 </div>
               </div>
@@ -166,17 +167,17 @@ export default async function BlogPage() {
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group"
+                    className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-white shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
                   >
                     {/* Post Image */}
-                    <div className="relative w-full h-64 overflow-hidden shrink-0">
+                    <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-zinc-200">
                       {post.image && post.image.url ? (
                         <Image
-                          width={600}
-                          height={400}
+                          fill
+                          sizes="(min-width: 768px) 50vw, 100vw"
                           src={post.image.url}
                           alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (
                         <NoImagePlaceholder />

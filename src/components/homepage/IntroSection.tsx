@@ -3,7 +3,75 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { FiArrowRight } from "react-icons/fi";
+
+/**
+ * Tall campaign photo that drifts gently with the pointer. The movement is
+ * set with CSS variables in one rAF, so it never re-renders React.
+ */
+function IntroImage({ alt }: { alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      el.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${(x * 5).toFixed(2)}deg`);
+      el.style.setProperty("--tx", `${(-x * 18).toFixed(1)}px`);
+      el.style.setProperty("--ty", `${(-y * 18).toFixed(1)}px`);
+    });
+  };
+  const onLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    for (const p of ["--rx", "--ry", "--tx", "--ty"]) el.style.removeProperty(p);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="[perspective:1200px]"
+    >
+      <div
+        ref={ref}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        className="group relative h-[520px] w-full overflow-hidden rounded-[28px] bg-neutral-900 shadow-2xl shadow-black/20 transition-transform duration-500 ease-out will-change-transform [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] md:h-[640px] lg:h-[760px] md:rounded-[36px]"
+      >
+        <Image
+          src="/home/intro-campaign.jpg"
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out [transform:translate3d(var(--tx,0px),var(--ty,0px),0)_scale(1.1)] group-hover:[transform:translate3d(var(--tx,0px),var(--ty,0px),0)_scale(1.14)]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/10" />
+        <div className="pointer-events-none absolute inset-x-6 bottom-6 flex flex-wrap gap-2 md:inset-x-8 md:bottom-8">
+          {["Film", "Marketing", "Software"].map((t) => (
+            <span
+              key={t}
+              className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur-md"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
+      </div>
+    </motion.div>
+  );
+}
 
 // Helper: split text into 2 parts around a highlight word
 const highlightText = (text: string | undefined, highlight: string) => {
@@ -24,24 +92,10 @@ export default function IntroSection({ data }: any) {
 
   return (
     <section className="relative w-full overflow-hidden bg-white">
-      {/* Soft floating background circles */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          className="absolute top-20 right-10 h-80 w-80 rounded-full bg-red-600/8 blur-3xl"
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-20 left-10 h-64 w-64 rounded-full bg-gray-900/5 blur-3xl"
-          animate={{ y: [0, 12, 0] }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-red-600/5 blur-3xl"
+      />
 
       <div className="relative w-full px-6 md:px-20 pt-16">
         <div className="max-w-6xl mx-auto">
@@ -89,7 +143,7 @@ export default function IntroSection({ data }: any) {
           {/* ------------------ CONTENT GRID ------------------ */}
           {/* ------------------------------------------------- */}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center pb-16 md:pb-24">
             {/* ========== LEFT SIDE CONTENT (Text & Button) ========== */}
             <div className="space-y-10">
               <div className="space-y-6">
@@ -160,24 +214,8 @@ export default function IntroSection({ data }: any) {
               </motion.div>
             </div>
 
-            {/* ========== RIGHT SIDE CONTENT (Updated Image) ========== */}
-            <div className="h-full w-full">
-              <motion.div
-                className="relative w-full h-full min-h-[400px] lg:min-h-[500px] rounded-3xl overflow-hidden shadow-lg"
-                initial={{ opacity: 0, y: 18, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <Image
-                  src="/rightimage2.jpg" // Using the local image from public folder
-                  alt={data?.title || "Intro section image"}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </motion.div>
-            </div>
+            {/* ========== RIGHT SIDE: large interactive image ========== */}
+            <IntroImage alt={data?.title || "Birthgiver Film Productions"} />
           </div>
         </div>
       </div>

@@ -1,11 +1,103 @@
 "use client";
 
-import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { FaArrowRight, FaPaperPlane, FaChevronDown } from "react-icons/fa";
+import { useEffect, useMemo, useState } from "react";
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaCheck,
+  FaChevronDown,
+  FaEnvelope,
+  FaGlobeEurope,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+} from "react-icons/fa";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 
+/* ---------- booking helpers ---------- */
+
+const TIMES = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
+
+const ZONES = [
+  { id: "Europe/London", label: "London (UK time)" },
+  { id: "Asia/Kolkata", label: "New Delhi (India time)" },
+];
+
+/** The next seven working days, starting tomorrow. */
+function nextWorkingDays(count = 7): Date[] {
+  const days: Date[] = [];
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  while (days.length < count) {
+    d.setDate(d.getDate() + 1);
+    const wd = d.getDay();
+    if (wd !== 0 && wd !== 6) days.push(new Date(d));
+  }
+  return days;
+}
+
+const fmt = (d: Date, o: Intl.DateTimeFormatOptions) =>
+  d.toLocaleDateString("en-GB", o);
+
+function to12h(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  const suffix = h >= 12 ? "PM" : "AM";
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/* ---------- contact cards ---------- */
+
+function InfoCard({
+  icon,
+  label,
+  children,
+  className = "",
+}: {
+  icon: React.ReactNode;
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.03] p-6 transition-colors duration-500 hover:border-white/20 md:p-8 ${className}`}
+    >
+      {/* tile grid texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-700 group-hover:opacity-70"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "linear-gradient(to left, black, transparent 85%)",
+          WebkitMaskImage: "linear-gradient(to left, black, transparent 85%)",
+        }}
+      />
+      <div className="relative">
+        <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white/80">
+          {icon}
+        </span>
+        <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+          {label}
+        </span>
+        <div className="text-base text-white md:text-lg">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- page ---------- */
+
+type Status = "idle" | "submitting" | "success" | "error" | "failed";
+
 export default function ContactPage() {
+  const [step, setStep] = useState<1 | 2>(1);
+  const [days, setDays] = useState<Date[]>([]);
+  const [day, setDay] = useState<number | null>(null);
+  const [time, setTime] = useState<string | null>(null);
+  const [zone, setZone] = useState(ZONES[0].id);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -13,348 +105,379 @@ export default function ContactPage() {
     inquiryType: "",
     message: "",
   });
+  const [status, setStatus] = useState<Status>("idle");
 
-  const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error" | "failed"
-  >("idle");
-  const [activeField, setActiveField] = useState<string | null>(null);
+  // Dates depend on "today", so build them in the browser only.
+  useEffect(() => {
+    setDays(nextWorkingDays());
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") setZone("Asia/Kolkata");
+  }, []);
+
+  const slotLabel = useMemo(() => {
+    if (day === null || !time || !days[day]) return "";
+    const zoneLabel = ZONES.find((z) => z.id === zone)?.label ?? zone;
+    return `${fmt(days[day], { weekday: "long", day: "numeric", month: "long" })} at ${to12h(time)} · ${zoneLabel}`;
+  }, [day, time, days, zone]);
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >,
-  ) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
+  ) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // 1. Basic Validation
     if (!form.name || !form.email || !form.message || !form.inquiryType) {
       setStatus("error");
       return;
     }
-
     try {
       setStatus("submitting");
-
-      await submitEnquiry(form);
-
-      // 4. Update UI Status and Reset Form
-      setStatus("success");
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        inquiryType: "",
-        message: "",
+      await submitEnquiry({
+        ...form,
+        preferredCall: slotLabel,
+        // Also in the message, so it reaches the sheet whatever columns it has.
+        message: `Preferred call: ${slotLabel}\n\n${form.message}`,
       });
-    } catch (error) {
-      console.error("Submission error:", error);
+      setStatus("success");
+    } catch (err) {
+      console.error("Submission error:", err);
       setStatus("failed");
     }
   };
 
+  const input =
+    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-white placeholder-white/30 outline-none transition-colors focus:border-red-500/70 focus:bg-white/[0.06]";
+  const fieldLabel =
+    "mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white/50";
+
   return (
-    <main className="bg-white min-h-screen text-black selection:bg-red-600 selection:text-white">
-      {/* Split Layout Container */}
-      <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-screen">
-        {/* LEFT COLUMN: Sticky Info & Branding */}
-        <div className="relative p-6 md:p-12 lg:p-24 flex flex-col justify-between h-fit lg:h-screen lg:sticky lg:top-0 border-r border-gray-100">
-          {/* Header */}
-          <div className="space-y-8">
-            <div className="w-12 h-1 bg-red-600"></div>
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9]">
-              Let's build <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">
+    <main className="min-h-screen bg-neutral-950 text-white selection:bg-red-600 selection:text-white">
+      <section className="relative overflow-hidden px-5 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-red-600/10 blur-[160px]"
+        />
+        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          {/* LEFT: intro + details */}
+          <div>
+            <span className="mb-6 block text-xs font-semibold uppercase tracking-[0.3em] text-white/50">
+              Contact
+            </span>
+            <h1 className="text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+              Let&apos;s build
+              <br />
+              <span className="bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">
                 something bold.
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-500 max-w-md font-medium leading-relaxed">
-              Ready to transform your digital presence? We are currently
-              accepting new partnerships across the UK and India.
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-white/60">
+              <strong className="font-semibold text-white">
+                Ready to transform your digital presence?
+              </strong>{" "}
+              We are currently accepting new partnerships across the UK and
+              India.
             </p>
-          </div>
 
-          {/* Contact Details */}
-          <div className="mt-16 lg:mt-0 space-y-12">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-4">
-                Direct Inquiry
-              </label>
-              <Link
-                href="mailto:bgfp@birthgiverfilmproduction.com"
-                className="block text-xl md:text-3xl font-bold hover:text-red-600 transition-colors duration-300 break-all leading-tight"
+            <div className="mt-12 grid gap-4 sm:grid-cols-2">
+              <InfoCard
+                icon={<FaEnvelope />}
+                label="Email"
+                className="sm:col-span-2"
               >
-                bgfp@birthgiverfilmproduction.com
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <address className="group not-italic">
-                <span className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
-                  United Kingdom
-                </span>
-                <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
-                  Seymour Road, London
-                  <br />
-                  N8 0BH, UK (Pan UK)
-                </p>
-              </address>
-              <div className="group">
-                <span className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
-                  India
-                </span>
-                <p className="text-lg font-medium text-gray-900 group-hover:translate-x-2 transition-transform duration-300">
-                  Rohini, New Delhi
-                  <br />
-                  India (Pan India)
-                </p>
-              </div>
-              <div className="group">
-                <label className="block text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
-                  Call Us
-                </label>
+                <Link
+                  href="mailto:bgfp@birthgiverfilmproduction.com"
+                  className="break-all transition-colors hover:text-red-400"
+                >
+                  bgfp@birthgiverfilmproduction.com
+                </Link>
+              </InfoCard>
+              <InfoCard icon={<FaPhoneAlt />} label="Call us">
                 <Link
                   href="tel:+447776842718"
-                  className="block text-lg font-medium text-gray-900 hover:text-red-600 transition-colors"
+                  className="block transition-colors hover:text-red-400"
                 >
                   UK / +44 7776 842718
                 </Link>
                 <Link
                   href="tel:+919999159950"
-                  className="block text-lg font-medium text-gray-900 hover:text-red-600 transition-colors"
+                  className="block transition-colors hover:text-red-400"
                 >
                   India / +91 99991 59950
                 </Link>
-              </div>
+              </InfoCard>
+              <InfoCard icon={<FaMapMarkerAlt />} label="Studios">
+                <address className="not-italic">
+                  Seymour Road, London N8 0BH
+                  <br />
+                  Rohini, New Delhi
+                </address>
+              </InfoCard>
             </div>
           </div>
-        </div>
 
-        {/* RIGHT COLUMN: The Interactive Form */}
-        <div className="p-6 md:p-12 lg:p-24 flex flex-col justify-center bg-white">
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-16 max-w-xl mx-auto w-full pt-12 lg:pt-0"
-          >
-            {/* 01 Name */}
-            <div
-              className={`relative border-b-2 transition-colors duration-500 ${
-                activeField === "name" ? "border-red-600" : "border-gray-200"
-              }`}
-            >
-              <label
-                className={`absolute left-0 transition-all duration-300 pointer-events-none font-bold uppercase text-xs tracking-widest ${
-                  activeField === "name" || form.name
-                    ? "-top-6 text-red-600"
-                    : "top-4 text-gray-400"
-                }`}
-              >
-                01 / Name
-              </label>
-              <input
-                type="text"
-                aria-label="Your name"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                onFocus={() => setActiveField("name")}
-                onBlur={() => setActiveField(null)}
-                className="w-full bg-transparent py-4 text-2xl md:text-4xl font-bold text-black focus:outline-none placeholder-transparent"
-                placeholder="Name"
-                required
-              />
-            </div>
-
-            {/* 02 Email */}
-            <div
-              className={`relative border-b-2 transition-colors duration-500 ${
-                activeField === "email" ? "border-red-600" : "border-gray-200"
-              }`}
-            >
-              <label
-                className={`absolute left-0 transition-all duration-300 pointer-events-none font-bold uppercase text-xs tracking-widest ${
-                  activeField === "email" || form.email
-                    ? "-top-6 text-red-600"
-                    : "top-4 text-gray-400"
-                }`}
-              >
-                02 / Email
-              </label>
-              <input
-                type="email"
-                aria-label="Email address"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                onFocus={() => setActiveField("email")}
-                onBlur={() => setActiveField(null)}
-                className="w-full bg-transparent py-4 text-2xl md:text-4xl font-bold text-black focus:outline-none placeholder-transparent"
-                placeholder="Email"
-                required
-              />
-            </div>
-
-            {/* 03 Phone */}
-            <div
-              className={`relative border-b-2 transition-colors duration-500 ${
-                activeField === "phone" ? "border-red-600" : "border-gray-200"
-              }`}
-            >
-              <label
-                className={`absolute left-0 transition-all duration-300 pointer-events-none font-bold uppercase text-xs tracking-widest ${
-                  activeField === "phone" || form.phone
-                    ? "-top-6 text-red-600"
-                    : "top-4 text-gray-400"
-                }`}
-              >
-                03 / Phone (Optional)
-              </label>
-              <input
-                type="tel"
-                aria-label="Phone number"
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                onFocus={() => setActiveField("phone")}
-                onBlur={() => setActiveField(null)}
-                className="w-full bg-transparent py-4 text-2xl md:text-4xl font-bold text-black focus:outline-none placeholder-transparent"
-                placeholder="Phone"
-              />
-            </div>
-
-            {/* 04 Inquiry Type */}
-            <div
-              className={`relative border-b-2 transition-colors duration-500 ${
-                activeField === "inquiryType"
-                  ? "border-red-600"
-                  : "border-gray-200"
-              }`}
-            >
-              <label
-                className={`absolute left-0 transition-all duration-300 pointer-events-none font-bold uppercase text-xs tracking-widest ${
-                  activeField === "inquiryType" || form.inquiryType
-                    ? "-top-6 text-red-600"
-                    : "top-4 text-gray-400"
-                }`}
-              >
-                04 / Inquiry Type
-              </label>
-              <div className="relative">
-                <select
-                  aria-label="Type of enquiry"
-                  name="inquiryType"
-                  value={form.inquiryType}
-                  onChange={handleChange}
-                  onFocus={() => setActiveField("inquiryType")}
-                  onBlur={() => setActiveField(null)}
-                  required
-                  className="w-full bg-transparent py-4 text-2xl md:text-4xl font-bold text-black focus:outline-none appearance-none cursor-pointer"
+          {/* RIGHT: two-step booking card */}
+          <div className="relative rounded-[28px] border border-white/10 bg-neutral-900/70 p-6 shadow-2xl shadow-black/40 backdrop-blur md:p-10">
+            <AnimatePresence mode="wait" initial={false}>
+              {status === "success" ? (
+                <motion.div
+                  key="done"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex min-h-[460px] flex-col items-start justify-center"
                 >
-                  <option value="" disabled></option>
-                  <option value="Software Development">
-                    Software Development
-                  </option>
-                  <option value="Film Production">Film Production</option>
-                  <option value="Marketing">Marketing</option>
-                </select>
-                <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-red-600">
-                  <FaChevronDown size={20} />
-                </div>
-              </div>
-            </div>
+                  <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white">
+                    <FaCheck />
+                  </span>
+                  <h2 className="text-3xl font-bold md:text-4xl">
+                    Thanks, {form.name.split(" ")[0]}.
+                  </h2>
+                  <p className="mt-4 max-w-md text-white/60">
+                    We&apos;ve got your message. We&apos;ll email you to confirm
+                    your call for {slotLabel}.
+                  </p>
+                </motion.div>
+              ) : step === 1 ? (
+                <motion.div
+                  key="step1"
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <span className="text-xs font-semibold uppercase tracking-[0.25em] text-white/50">
+                    Step 1 of 2
+                  </span>
+                  <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+                    When should we chat<span className="text-red-500">?</span>
+                  </h2>
+                  <p className="mt-3 text-white/60">
+                    Pick a time that suits you and we&apos;ll call to talk
+                    through your idea and plan.
+                  </p>
 
-            {/* 05 Message */}
-            <div
-              className={`relative border-b-2 transition-colors duration-500 ${
-                activeField === "message" ? "border-red-600" : "border-gray-200"
-              }`}
-            >
-              <label
-                className={`absolute left-0 transition-all duration-300 pointer-events-none font-bold uppercase text-xs tracking-widest ${
-                  activeField === "message" || form.message
-                    ? "-top-6 text-red-600"
-                    : "top-4 text-gray-400"
-                }`}
-              >
-                05 / Project Details
-              </label>
-              <textarea
-                aria-label="Your message"
-                name="message"
-                rows={3}
-                value={form.message}
-                onChange={handleChange}
-                onFocus={() => setActiveField("message")}
-                onBlur={() => setActiveField(null)}
-                className="w-full bg-transparent py-4 text-xl md:text-3xl font-bold text-black focus:outline-none placeholder-transparent resize-none leading-tight"
-                placeholder="Message"
-                required
-              />
-            </div>
+                  <span className={`${fieldLabel} mt-8`}>Select a day</span>
+                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+                    {days.map((d, i) => (
+                      <button
+                        key={d.toISOString()}
+                        type="button"
+                        onClick={() => setDay(i)}
+                        aria-pressed={day === i}
+                        className={`flex flex-col items-center rounded-xl border py-3 transition-all duration-300 ${
+                          day === i
+                            ? "border-white bg-white text-black"
+                            : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
+                        }`}
+                      >
+                        <span className="text-[0.7rem]">
+                          {fmt(d, { weekday: "short" })}
+                        </span>
+                        <span className="text-xl font-semibold leading-tight">
+                          {d.getDate()}
+                        </span>
+                        <span className="text-[0.6rem] uppercase tracking-wider opacity-60">
+                          {fmt(d, { month: "short" })}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
 
-            {/* Action Button */}
-            <div className="pt-8">
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="group relative inline-flex h-20 md:h-24 w-full items-center justify-between px-8 md:px-12 overflow-hidden bg-black text-white hover:bg-red-600 transition-colors duration-500 rounded-2xl"
-              >
-                <span className="relative z-10 text-xl md:text-2xl font-bold tracking-wide flex items-center gap-4">
-                  {status === "submitting" ? "Processing..." : "Send Message"}
-                </span>
+                  <span className={`${fieldLabel} mt-8`}>Available times</span>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {TIMES.map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        disabled={day === null}
+                        onClick={() => setTime(t)}
+                        aria-pressed={time === t}
+                        className={`rounded-full border py-2.5 text-sm transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-30 ${
+                          time === t
+                            ? "border-white bg-white font-semibold text-black"
+                            : "border-white/10 text-white/70 hover:border-white/30 hover:text-white"
+                        }`}
+                      >
+                        {to12h(t)}
+                      </button>
+                    ))}
+                  </div>
 
-                <div className="relative z-10 w-12 h-12 md:w-16 md:h-16 bg-white text-black rounded-full flex items-center justify-center transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110">
-                  {status === "success" ? (
-                    <FaPaperPlane className="w-5 h-5" />
-                  ) : (
-                    <FaArrowRight className="w-6 h-6" />
+                  <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <label className="relative flex items-center gap-2 rounded-full border border-white/10 py-2 pl-4 pr-9 text-sm text-white/70">
+                      <FaGlobeEurope className="shrink-0 text-white/40" />
+                      <span className="sr-only">Time zone</span>
+                      <select
+                        value={zone}
+                        onChange={(e) => setZone(e.target.value)}
+                        className="cursor-pointer appearance-none bg-transparent outline-none"
+                      >
+                        {ZONES.map((z) => (
+                          <option
+                            key={z.id}
+                            value={z.id}
+                            className="bg-neutral-900"
+                          >
+                            {z.label}
+                          </option>
+                        ))}
+                      </select>
+                      <FaChevronDown className="pointer-events-none absolute right-3.5 h-3 w-3 text-white/40" />
+                    </label>
+                    <button
+                      type="button"
+                      disabled={day === null || !time}
+                      onClick={() => setStep(2)}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-black transition-colors duration-300 hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-black"
+                    >
+                      Continue <FaArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="step2"
+                  onSubmit={handleSubmit}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 16 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/50 transition-colors hover:text-white"
+                  >
+                    <FaArrowLeft className="h-3 w-3" /> Step 2 of 2
+                  </button>
+                  <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+                    About you<span className="text-red-500">.</span>
+                  </h2>
+                  <p className="mt-2 text-sm text-white/50">{slotLabel}</p>
+
+                  <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                    <label>
+                      <span className={fieldLabel}>Full name</span>
+                      <input
+                        name="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        required
+                        autoComplete="name"
+                        className={input}
+                      />
+                    </label>
+                    <label>
+                      <span className={fieldLabel}>Phone number</span>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={form.phone}
+                        onChange={handleChange}
+                        autoComplete="tel"
+                        className={input}
+                      />
+                    </label>
+                    <label>
+                      <span className={fieldLabel}>Email address</span>
+                      <input
+                        type="email"
+                        name="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                        autoComplete="email"
+                        className={input}
+                      />
+                    </label>
+                    <label>
+                      <span className={fieldLabel}>What can we help with?</span>
+                      <span className="relative block">
+                        <select
+                          name="inquiryType"
+                          value={form.inquiryType}
+                          onChange={handleChange}
+                          required
+                          className={`${input} cursor-pointer appearance-none pr-10`}
+                        >
+                          <option value="" disabled className="bg-neutral-900">
+                            Select a service
+                          </option>
+                          <option
+                            value="Film Production"
+                            className="bg-neutral-900"
+                          >
+                            Film Production
+                          </option>
+                          <option
+                            value="Software Development"
+                            className="bg-neutral-900"
+                          >
+                            Software Development
+                          </option>
+                          <option value="Marketing" className="bg-neutral-900">
+                            Marketing
+                          </option>
+                        </select>
+                        <FaChevronDown className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-white/40" />
+                      </span>
+                    </label>
+                    <label className="sm:col-span-2">
+                      <span className={fieldLabel}>Message</span>
+                      <textarea
+                        name="message"
+                        rows={4}
+                        value={form.message}
+                        onChange={handleChange}
+                        required
+                        placeholder="Tell us about the project, your goals and your timeline"
+                        className={`${input} resize-none`}
+                      />
+                    </label>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="mt-8 w-full rounded-xl bg-gradient-to-r from-red-700 to-red-500 py-4 font-semibold text-white transition-opacity duration-300 hover:opacity-90 disabled:opacity-60"
+                  >
+                    {status === "submitting" ? "Sending…" : "Send Message"}
+                  </button>
+                  {status === "error" && (
+                    <p role="alert" className="mt-4 text-sm text-red-400">
+                      Please fill in your name, email, service and message.
+                    </p>
                   )}
-                </div>
-              </button>
-
-              {status === "error" && (
-                <p className="mt-6 text-red-600 font-bold text-sm tracking-widest uppercase">
-                  * Please fill out all required fields.
-                </p>
+                  {status === "failed" && (
+                    <p role="alert" className="mt-4 text-sm text-red-400">
+                      Sorry, your message didn&apos;t send. Please try again,
+                      or message us on WhatsApp.
+                    </p>
+                  )}
+                </motion.form>
               )}
-              {status === "failed" && (
-                <p
-                  role="alert"
-                  className="mt-6 text-red-600 font-bold text-sm tracking-widest uppercase"
-                >
-                  Sorry, your message didn't send. Please try again, or message
-                  us on WhatsApp.
-                </p>
-              )}
-              {status === "success" && (
-                <p className="mt-6 text-green-600 font-bold text-sm tracking-widest uppercase">
-                  * Message sent successfully.
-                </p>
-              )}
-            </div>
-          </form>
+            </AnimatePresence>
+          </div>
         </div>
-      </div>
-
-      {/* Map Section */}
-      <section className="w-full h-[50vh] min-h-[400px] relative bg-zinc-100 overflow-hidden group p-10 mt-10">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2479.231221193306!2d-0.12267682337651047!3d51.582315771832815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b947c49b085%3A0xc3f58a36916578a1!2sSeymour%20Rd%2C%20London%20N8%200BH%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen={true}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="w-full h-full object-cover transition-all duration-700 rounded-2xl"
-        ></iframe>
       </section>
 
-      {/* <CTASectionTwo /> */}
+      {/* Map */}
+      <section className="px-3 pb-3 md:px-4 md:pb-4">
+        <div className="h-[50vh] min-h-[360px] overflow-hidden rounded-[28px] md:rounded-[36px]">
+          <iframe
+            title="Birthgiver Film Productions, Seymour Road, London"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2479.231221193306!2d-0.12267682337651047!3d51.582315771832815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b947c49b085%3A0xc3f58a36916578a1!2sSeymour%20Rd%2C%20London%20N8%200BH%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full grayscale invert-[.9] contrast-[.9]"
+          />
+        </div>
+      </section>
     </main>
   );
 }
