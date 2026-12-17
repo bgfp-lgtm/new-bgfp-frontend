@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FaFilm } from "react-icons/fa";
 import FaqSection from "@/components/FaqSection";
 import FilmLinks from "@/components/film/FilmLinks";
-import ServiceCard from "@/components/film/ServiceCard";
-import ServicesPanel from "@/components/film/ServicesPanel";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import JsonLd from "@/components/JsonLd";
 import {
+  CategoryLinks,
   EnquiryCta,
   Intro,
   Process,
@@ -16,9 +14,14 @@ import {
   SubServiceGrid,
   WhyUs,
 } from "@/components/services/ServiceSections";
-import { getHomepageQuery, getPageBySlug, getProjectList } from "@/data/loader";
-import { cardImageFor, sortFilmCards } from "@/data/serviceCardImages";
-import { builtCategories, filmProcess, getCategory } from "@/data/services";
+import WorkShowcase from "@/components/work/WorkShowcase";
+import { getHomepageQuery, getProjectList } from "@/data/loader";
+import {
+  builtCategories,
+  filmProcess,
+  getCategory,
+  serviceCategories,
+} from "@/data/services";
 import { filmSubsForProject, type Project } from "@/lib/projects";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import { getStrapiMedia } from "@/lib/utils";
@@ -48,26 +51,18 @@ export default async function CategoryPage({ params }: Props) {
   const category = getCategory(slug);
   if (!category) notFound();
 
-  const projects = (await getProjectList()) as Project[];
-  const featured = projects
-    .filter((p) => filmSubsForProject(p).length > 0)
-    .slice(0, 5);
-
   const path = `/services/${category.slug}`;
   const isFilm = category.slug === "film-video-production";
+  const showcase = category.workKind === "showcase";
 
-  // Every production stage we cover (Strapi sub-services, with our card
-  // images) and the brands we've filmed for, carried over from the old
-  // /film-production page.
-  const [servicesRes, homeRes] = isFilm
-    ? await Promise.all([getPageBySlug("services"), getHomepageQuery()])
-    : [null, null];
-  const filmService = servicesRes?.data?.[0]?.blocks
-    // biome-ignore lint/suspicious/noExplicitAny: Strapi dynamic zone
-    ?.find((b: any) => b.__component === "blocks.service")
-    // biome-ignore lint/suspicious/noExplicitAny: Strapi dynamic zone
-    ?.services?.find((s: any) => s.href === "/film-production");
-  const stages = sortFilmCards(filmService?.subServices || []);
+  const projects = showcase
+    ? []
+    : ((await getProjectList()) as Project[])
+        .filter((p) => filmSubsForProject(p).length > 0)
+        .slice(0, isFilm ? 5 : 4);
+
+  // Brands we've filmed for, carried over from the old /film-production page.
+  const homeRes = isFilm ? await getHomepageQuery() : null;
   const logos =
     homeRes?.data?.blocks
       // biome-ignore lint/suspicious/noExplicitAny: Strapi dynamic zone
@@ -78,6 +73,26 @@ export default async function CategoryPage({ params }: Props) {
         alt: brand.name,
         title: brand.name,
       })) || [];
+
+  const toLink = (c: (typeof serviceCategories)[number]) => ({
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    href: c.href,
+    image: c.image,
+  });
+  // The film page links to every production stage; the others link to the
+  // rest of the studio.
+  const stageSlugs = [
+    "creative-development",
+    "production-services",
+    "post-production",
+  ];
+  const others = serviceCategories
+    .filter((c) =>
+      isFilm ? stageSlugs.includes(c.slug) : c.slug !== category.slug,
+    )
+    .map(toLink);
 
   return (
     <main className="bg-white">
@@ -111,39 +126,48 @@ export default async function CategoryPage({ params }: Props) {
           { name: category.title },
         ]}
         floating={{
-          label: "We make",
+          label: isFilm ? "We make" : "We offer",
           items: category.subs.slice(0, 5).map((s) => s.short),
         }}
       />
       <Intro
-        title="Every film starts with a reason."
+        title={category.introTitle ?? "Every film starts with a reason."}
         paragraphs={category.intro}
       />
-      <SubServiceGrid categorySlug={category.slug} subs={category.subs} />
-      <Process steps={filmProcess} />
-      {stages.length > 0 && (
-        <ServicesPanel
+      <SubServiceGrid
+        categorySlug={category.slug}
+        subs={category.subs}
+        eyebrow={category.gridEyebrow}
+        title={category.gridTitle}
+      />
+      <Process
+        steps={category.process ?? filmProcess}
+        heading={category.processHeading}
+      />
+      {isFilm && (
+        <CategoryLinks
+          categories={others}
           eyebrow="Every stage, in-house"
           title="From first idea to final frame"
-          subtitle="Pre-production, production and post-production, handled by one team. These are the stages we cover on every film."
-          badge={<FaFilm className="h-5 w-5" />}
-        >
-          {/* biome-ignore lint/suspicious/noExplicitAny: Strapi sub-service */}
-          {stages.map((service: any, index: number) => (
-            <ServiceCard
-              key={service.id || index}
-              service={service}
-              index={index}
-              imageUrl={
-                cardImageFor(service.title) ??
-                getStrapiMedia(service.image?.url)
-              }
-            />
-          ))}
-        </ServicesPanel>
+          text="Pre-production, production and post-production, handled by one team. Each stage is also available on its own."
+        />
       )}
-      {category.why && <WhyUs items={category.why} />}
-      <RelatedWork projects={featured} title="Featured productions" />
+      {category.why && (
+        <WhyUs items={category.why} heading={category.whyHeading} />
+      )}
+      {showcase ? (
+        <div id="work" className="scroll-mt-24">
+          <WorkShowcase
+            categories={category.showcase ?? []}
+            eyebrow={`${category.short} case studies`}
+          />
+        </div>
+      ) : (
+        <RelatedWork
+          projects={projects}
+          title={isFilm ? "Featured productions" : "Films we've made"}
+        />
+      )}
       {logos.length > 0 && (
         <section className="w-full bg-white py-12">
           <div className="mx-auto max-w-7xl px-6 text-center md:px-12">
@@ -170,7 +194,14 @@ export default async function CategoryPage({ params }: Props) {
         />
       )}
       {isFilm && <FilmLinks />}
-      <EnquiryCta topic="film" />
+      {!isFilm && (
+        <CategoryLinks
+          categories={others}
+          eyebrow="More from Birthgiver"
+          title="Explore our other services"
+        />
+      )}
+      <EnquiryCta topic={category.ctaTopic ?? "film"} />
     </main>
   );
 }

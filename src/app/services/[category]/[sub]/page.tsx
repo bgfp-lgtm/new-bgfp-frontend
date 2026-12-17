@@ -13,6 +13,7 @@ import {
   ServiceHero,
   WhyUs,
 } from "@/components/services/ServiceSections";
+import WorkShowcase from "@/components/work/WorkShowcase";
 import { getFilmPage } from "@/data/filmPages";
 import { getProjectList } from "@/data/loader";
 import {
@@ -52,10 +53,20 @@ export default async function SubServicePage({ params }: Props) {
   if (!found) notFound();
   const { category, sub } = found;
 
-  const projects = (await getProjectList()) as Project[];
-  const work = projects
-    .filter((p) => filmSubsForProject(p).includes(sub.slug))
-    .slice(0, 6);
+  const isFilm = category.slug === "film-video-production";
+  const showcase = category.workKind === "showcase";
+  const filmProjects = showcase
+    ? []
+    : ((await getProjectList()) as Project[]).filter(
+        (p) => filmSubsForProject(p).length > 0,
+      );
+  // Film pages show projects of that type; pre-production, production and
+  // post pages show the films those stages went into.
+  const work = isFilm
+    ? filmProjects
+        .filter((p) => filmSubsForProject(p).includes(sub.slug))
+        .slice(0, 6)
+    : filmProjects.slice(0, 4);
   const related = sub.related
     .map((slug) => category.subs.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -73,7 +84,7 @@ export default async function SubServicePage({ params }: Props) {
     .split(" ")
     .map((w) => (w === w.toUpperCase() ? w : w.toLowerCase()))
     .join(" ");
-  const topic = label.replace(/ies$/, "y").replace(/s$/, "");
+  const topic = sub.ctaTopic ?? label.replace(/ies$/, "y").replace(/s$/, "");
 
   return (
     <main className="bg-white">
@@ -112,9 +123,24 @@ export default async function SubServicePage({ params }: Props) {
       <Intro title={sub.summary} paragraphs={sub.intro} />
       <Capabilities items={sub.capabilities} deliverables={sub.deliverables} />
       {legacy && <InDepth answer={legacy.answer} sections={legacy.sections} />}
-      <RelatedWork projects={work} />
-      <Process steps={sub.process ?? filmProcess} />
-      <WhyUs items={studioWhy} />
+      {showcase ? (
+        <div id="work" className="scroll-mt-24">
+          <WorkShowcase
+            categories={sub.work ?? category.showcase ?? []}
+            eyebrow={`${sub.short} case studies`}
+          />
+        </div>
+      ) : (
+        <RelatedWork
+          projects={work}
+          title={isFilm ? "Related work" : "Films we've made"}
+        />
+      )}
+      <Process
+        steps={sub.process ?? category.process ?? filmProcess}
+        heading={category.processHeading}
+      />
+      <WhyUs items={category.why ?? studioWhy} heading={category.whyHeading} />
       <RelatedServices categorySlug={category.slug} subs={related} />
       <FaqSection faqs={faqs} intro={`Common questions about ${label}.`} />
       <EnquiryCta topic={topic} />
