@@ -17,7 +17,20 @@ export default function VideoComponent({ url, poster, lazy = false }: Props) {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    // Hold the background video until the page has finished loading, so the
+    // poster, text and scripts get the bandwidth first. Skip it on data saver.
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+    const ready = () => setIsMounted(true);
+    if (document.readyState === "complete") {
+      const id = setTimeout(ready, 200);
+      return () => clearTimeout(id);
+    }
+    window.addEventListener("load", ready, { once: true });
+    return () => window.removeEventListener("load", ready);
+  }, []);
+
+  useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };

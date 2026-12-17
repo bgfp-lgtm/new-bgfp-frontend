@@ -173,7 +173,6 @@ export default function IntroSection({ data }: any) {
                   src="/rightimage2.jpg" // Using the local image from public folder
                   alt={data?.title || "Intro section image"}
                   fill
-                  priority // Loads image faster since it's above the fold
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
