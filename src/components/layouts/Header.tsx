@@ -174,7 +174,7 @@ export default function Header({ data, services }: HeaderProps) {
                       transition={{ duration: 0.25, ease }}
                       className="absolute left-1/2 top-full w-[min(1040px,calc(100vw-2rem))] -translate-x-1/2 pt-4"
                     >
-                      <div className="grid grid-cols-[310px_1fr_220px] overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/95 shadow-2xl backdrop-blur-xl">
+                      <div className="grid grid-cols-[280px_1fr_220px] overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/95 shadow-2xl backdrop-blur-xl">
                         {/* Parent categories */}
                         <ul className="border-r border-white/10 p-3">
                           {services.map((cat, i) => (
@@ -235,24 +235,39 @@ export default function Header({ data, services }: HeaderProps) {
                             <p className="mt-2 max-w-md text-sm text-white/50">
                               {current.summary}
                             </p>
-                            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1">
-                              {current.links.map((l) => (
-                                <li key={l.name}>
-                                  <Link
-                                    href={l.href}
-                                    className={`group flex items-center gap-2 rounded-lg py-1.5 text-sm transition-colors ${
-                                      isActive(l.href) &&
-                                      l.href !== current.href
-                                        ? "text-red-400"
-                                        : "text-white/75 hover:text-white"
+                            <div className="mt-6 space-y-5">
+                              {current.groups.map((g) => (
+                                <div key={g.title}>
+                                  <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-red-500/90">
+                                    {g.title}
+                                  </p>
+                                  <ul
+                                    className={`grid gap-x-6 gap-y-0.5 ${
+                                      g.links.length === 3
+                                        ? "grid-cols-3"
+                                        : "grid-cols-2"
                                     }`}
                                   >
-                                    <span className="h-px w-3 bg-white/20 transition-all duration-300 group-hover:w-5 group-hover:bg-red-500" />
-                                    {l.name}
-                                  </Link>
-                                </li>
+                                    {g.links.map((l) => (
+                                      <li key={l.href}>
+                                        <Link
+                                          href={l.href}
+                                          className={`group flex items-center gap-2 rounded-lg py-1.5 text-sm transition-colors ${
+                                            isActive(l.href) &&
+                                            l.href !== current.href
+                                              ? "text-red-400"
+                                              : "text-white/75 hover:text-white"
+                                          }`}
+                                        >
+                                          <span className="h-px w-3 shrink-0 bg-white/20 transition-all duration-300 group-hover:w-5 group-hover:bg-red-500" />
+                                          {l.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
                               ))}
-                            </ul>
+                            </div>
                           </motion.div>
                         </AnimatePresence>
 
@@ -424,15 +439,28 @@ export default function Header({ data, services }: HeaderProps) {
                                           transition={{ duration: 0.3, ease }}
                                           className="overflow-hidden pb-3 pl-4"
                                         >
-                                          {cat.links.map((l) => (
-                                            <li key={l.name}>
-                                              <Link
-                                                href={l.href}
-                                                onClick={closeMenu}
-                                                className="block py-2 text-sm text-white/60 hover:text-white"
-                                              >
-                                                {l.name}
-                                              </Link>
+                                          {cat.groups.map((g) => (
+                                            <li key={g.title} className="pt-2">
+                                              <p className="pb-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-red-500/90">
+                                                {g.title}
+                                              </p>
+                                              <ul>
+                                                {g.links.map((l) => (
+                                                  <li key={l.href}>
+                                                    <Link
+                                                      href={l.href}
+                                                      onClick={closeMenu}
+                                                      className={`block py-2 text-sm ${
+                                                        isActive(l.href)
+                                                          ? "text-red-400"
+                                                          : "text-white/60 hover:text-white"
+                                                      }`}
+                                                    >
+                                                      {l.name}
+                                                    </Link>
+                                                  </li>
+                                                ))}
+                                              </ul>
                                             </li>
                                           ))}
                                         </motion.ul>

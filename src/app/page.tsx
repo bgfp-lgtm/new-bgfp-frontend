@@ -1,6 +1,7 @@
 import HeroSection from "@/components/homepage/HeroSection";
 import IntroSection from "@/components/homepage/IntroSection";
 import Services from "@/components/homepage/Services";
+import ScenesStrip from "@/components/homepage/ScenesStrip";
 import CinematicCarousel from "@/components/film/CinematicCarousel";
 import { getGlobalData, getHomepageQuery, getProject } from "@/data/loader";
 import OurBrandsLogos from "@/components/OurBrandsLogos";
@@ -72,6 +73,7 @@ export default async function Home() {
       <IntroSection data={introSection} />
       <OurBrandsLogos data={collaborations} />
       <Services data={services} />
+      <ScenesStrip />
       <CinematicCarousel projects={projects} />
       <BelowTheFold
         otherServices={otherServices}

@@ -13,3 +13,23 @@ export function servicePath(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   return movedServicePaths[p] ?? p;
 }
+
+/** The three main service categories, named the same everywhere. */
+export const serviceTitles: Record<string, string> = {
+  "/film-production": "End-to-End Film Production",
+  "/marketing-strategy": "Marketing Strategy",
+  "/software-development": "Software, Websites & AI",
+};
+
+/** Plain-words outline of what sits inside each main category. */
+export const serviceHighlights: Record<string, string[]> = {
+  "/film-production": ["Commercials", "Brand films", "Pre to post"],
+  "/marketing-strategy": ["Brand strategy", "Social media", "Performance"],
+  "/software-development": ["Websites & apps", "Software", "AI & automation"],
+};
+
+/** Display name for a service path; falls back to the CMS name. */
+export function serviceTitle(path: string, fallback: string): string {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  return serviceTitles[p] ?? fallback;
+}

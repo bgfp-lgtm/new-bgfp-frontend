@@ -1,6 +1,7 @@
 import type { ProcessStep, SubService } from "@/data/services";
 
 const card = (n: string) => `/services/cards/${n}.jpg`;
+const still = (n: string) => `/services/stills/${n}.jpg`;
 
 export const digitalProcess: ProcessStep[] = [
   {
@@ -38,6 +39,7 @@ export const digitalProcess: ProcessStep[] = [
 export const digitalSubs: SubService[] = [
   {
     slug: "website-development",
+    group: "Software & Websites",
     title: "Website Development",
     short: "Website Development",
     ctaTopic: "website",
@@ -102,6 +104,7 @@ export const digitalSubs: SubService[] = [
   },
   {
     slug: "ecommerce",
+    group: "Software & Websites",
     title: "Ecommerce Development",
     short: "Ecommerce",
     ctaTopic: "online store",
@@ -165,6 +168,7 @@ export const digitalSubs: SubService[] = [
   },
   {
     slug: "custom-software",
+    group: "Software & Websites",
     title: "Custom Software Development",
     short: "Custom Software",
     ctaTopic: "software",
@@ -229,6 +233,7 @@ export const digitalSubs: SubService[] = [
   },
   {
     slug: "mobile-apps",
+    group: "Software & Websites",
     title: "Mobile App Development",
     short: "Mobile Apps",
     ctaTopic: "app",
@@ -291,6 +296,7 @@ export const digitalSubs: SubService[] = [
   },
   {
     slug: "ui-ux-design",
+    group: "Software & Websites",
     title: "UI/UX Design",
     short: "UI/UX Design",
     ctaTopic: "product",
@@ -355,6 +361,7 @@ export const digitalSubs: SubService[] = [
   },
   {
     slug: "web-applications",
+    group: "Software & Websites",
     title: "Web Application Development",
     short: "Web Applications",
     ctaTopic: "web app",
@@ -417,5 +424,200 @@ export const digitalSubs: SubService[] = [
     seoTitle: "Web Application Development UK & India | Birthgiver",
     seoDescription:
       "Web application development: customer portals, SaaS products, booking systems and dashboards, built secure and ready to scale.",
+  },
+  {
+    slug: "ai-solutions",
+    group: "AI & Automation",
+    title: "AI Solutions & Integration",
+    short: "AI Solutions",
+    ctaTopic: "AI project",
+    work: ["AI / ML"],
+    summary: "Practical AI built into your products and processes.",
+    heroHeading: "AI that does real work for your business.",
+    heroText:
+      "AI features, assistants and integrations built into your website, app or internal tools, designed around a clear business goal.",
+    intro: [
+      "AI is most useful when it solves a specific problem: answering customer questions, summarising documents, sorting enquiries or helping your team find information faster.",
+      "We start with the problem, choose the right AI models and tools, and build them into the software you already use, with privacy and accuracy checked along the way.",
+    ],
+    capabilities: [
+      {
+        title: "AI opportunity review",
+        text: "Where AI can save time or improve service in your business.",
+      },
+      {
+        title: "AI features in products",
+        text: "Search, recommendations, summaries and content tools.",
+      },
+      {
+        title: "Model integration",
+        text: "Leading AI models connected securely to your systems.",
+      },
+      {
+        title: "Knowledge assistants",
+        text: "Answers drawn from your own documents and data.",
+      },
+      {
+        title: "Data and privacy",
+        text: "Clear rules on what data is used and where it goes.",
+      },
+      {
+        title: "Testing and monitoring",
+        text: "Checks for accuracy, cost and reliability after launch.",
+      },
+    ],
+    deliverables: [
+      "AI opportunity plan",
+      "Working AI features",
+      "Integration with your systems",
+      "Monitoring and support",
+    ],
+    faqs: [
+      {
+        question: "Where should a business start with AI?",
+        answer:
+          "With one clear, repetitive task that costs time today. We help you pick it, test it with a small pilot and expand once it works.",
+      },
+      {
+        question: "Is our data safe when we use AI?",
+        answer:
+          "We design every integration so you control what data is shared, choose providers that don't train on your data, and keep sensitive information protected.",
+      },
+    ],
+    related: ["ai-agents", "automation", "custom-software"],
+    image: still("ai-solutions"),
+    seoTitle: "AI Solutions & Integration UK & India | Birthgiver",
+    seoDescription:
+      "AI solutions for businesses in the UK and India: AI features, knowledge assistants and model integration built into your software.",
+  },
+  {
+    slug: "ai-agents",
+    group: "AI & Automation",
+    title: "AI Agents & Chatbots",
+    short: "AI Agents & Chatbots",
+    ctaTopic: "AI assistant",
+    work: ["AI / ML", "Automation"],
+    summary: "Assistants that answer, qualify and help, day and night.",
+    heroHeading: "An assistant that never clocks off.",
+    heroText:
+      "AI chatbots and agents for websites, WhatsApp and internal teams that answer questions, qualify leads and complete simple tasks.",
+    intro: [
+      "A well-built AI assistant answers customers instantly, in your brand's voice, using information you control. It can book calls, qualify enquiries and hand over to a person when needed.",
+      "We build assistants for websites, messaging apps and internal teams, and connect them to your CRM, calendar and knowledge base.",
+    ],
+    capabilities: [
+      {
+        title: "Website chatbots",
+        text: "Instant answers and lead capture on your site.",
+      },
+      {
+        title: "Messaging assistants",
+        text: "AI on WhatsApp and other messaging channels.",
+      },
+      {
+        title: "Lead qualification",
+        text: "Questions that sort enquiries and book calls.",
+      },
+      {
+        title: "Internal agents",
+        text: "Assistants that help your team find and do things faster.",
+      },
+      {
+        title: "Human hand-over",
+        text: "Smooth transfer to a person when it matters.",
+      },
+      {
+        title: "Brand voice",
+        text: "Answers written in the way your brand speaks.",
+      },
+    ],
+    deliverables: [
+      "Conversation design",
+      "Trained assistant",
+      "CRM and calendar connections",
+      "Reporting dashboard",
+    ],
+    faqs: [
+      {
+        question: "Will an AI chatbot give wrong answers?",
+        answer:
+          "We limit the assistant to information you approve, test it thoroughly and set it to hand over to a person when it isn't sure.",
+      },
+      {
+        question: "Can the assistant book meetings?",
+        answer:
+          "Yes. It can connect to your calendar and CRM to book calls and record enquiries automatically.",
+      },
+    ],
+    related: ["ai-solutions", "automation", "web-applications"],
+    image: still("ai-agents"),
+    seoTitle: "AI Agents & Chatbots for Business | Birthgiver",
+    seoDescription:
+      "AI chatbots and agents for websites, WhatsApp and internal teams: instant answers, lead qualification and bookings, in the UK and India.",
+  },
+  {
+    slug: "automation",
+    group: "AI & Automation",
+    title: "Workflow Automation",
+    short: "Workflow Automation",
+    ctaTopic: "workflow",
+    work: ["Automation", "Enterprise & SaaS"],
+    summary: "Repetitive work handled automatically, so your team can focus.",
+    heroHeading: "Let the busywork run itself.",
+    heroText:
+      "Automated workflows that connect your tools, move data and handle routine tasks, with AI where it adds value.",
+    intro: [
+      "Many businesses lose hours each week copying data between tools, chasing approvals and sending the same messages. Automation handles that work reliably in the background.",
+      "We map how work flows today, find the steps worth automating and build workflows that connect your apps, with AI for tasks like reading documents or drafting replies.",
+    ],
+    capabilities: [
+      {
+        title: "Process mapping",
+        text: "Where time is lost and what's worth automating.",
+      },
+      {
+        title: "App integrations",
+        text: "CRM, email, forms, spreadsheets and accounting connected.",
+      },
+      {
+        title: "AI-powered steps",
+        text: "Reading documents, sorting emails and drafting replies.",
+      },
+      {
+        title: "Marketing automation",
+        text: "Lead nurturing and follow-ups that run on their own.",
+      },
+      {
+        title: "Reporting",
+        text: "Data gathered and reports produced automatically.",
+      },
+      {
+        title: "Reliability",
+        text: "Alerts and logs so nothing fails silently.",
+      },
+    ],
+    deliverables: [
+      "Process map",
+      "Automated workflows",
+      "Documentation",
+      "Support and monitoring",
+    ],
+    faqs: [
+      {
+        question: "What kind of tasks can be automated?",
+        answer:
+          "Anything repetitive and rule-based: moving data between tools, sending follow-ups, creating reports, processing forms and routing enquiries.",
+      },
+      {
+        question: "Do we need new software to automate?",
+        answer:
+          "Usually not. We connect the tools you already use, and only build custom software when it's the better option.",
+      },
+    ],
+    related: ["ai-agents", "ai-solutions", "custom-software"],
+    image: still("automation"),
+    seoTitle: "Workflow & Business Automation UK & India | Birthgiver",
+    seoDescription:
+      "Workflow automation for businesses in the UK and India: connected apps, AI-powered steps, marketing automation and reporting.",
   },
 ];

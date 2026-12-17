@@ -2,14 +2,15 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/layouts/Header";
-import { serviceNav } from "@/data/services";
-import Footer from "@/components/layouts/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import { getGlobalData } from "@/data/loader";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import Footer from "@/components/layouts/Footer";
+import Header from "@/components/layouts/Header";
 import ScrollProgress from "@/components/shell/ScrollProgress";
 import SmoothScroll from "@/components/shell/SmoothScroll";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { getGlobalData } from "@/data/loader";
+import { serviceNav } from "@/data/services";
 import {
   BUSINESS,
   organizationJsonLd,
@@ -17,12 +18,19 @@ import {
   SITE_URL,
   websiteJsonLd,
 } from "@/lib/seo";
-import { DM_Sans } from "next/font/google";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-dm-sans",
+});
+
+// Headlines: a sharper display face; body text stays in DM Sans.
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bricolage",
+  adjustFontFallback: true,
 });
 
 /**
@@ -56,7 +64,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`antialiased ${dmSans.className}`}>
+      <body className={`antialiased ${dmSans.className} ${display.variable}`}>
         {/* Site-wide entity graph: one Organization every page links to. */}
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SmoothScroll />

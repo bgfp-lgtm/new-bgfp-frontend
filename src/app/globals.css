@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -182,4 +183,18 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   [class*="heroZoom"],
   .line-up { animation: none !important; }
+}
+
+/* Headlines share one display face and balanced line breaks site-wide. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }

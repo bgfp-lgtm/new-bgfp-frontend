@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ServicesDirectory from "@/components/services/ServicesDirectory";
 import CTASection from "@/components/CTASection";
 import { FaArrowRight, FaArrowDown } from "react-icons/fa";
 import { getGlobalData, getPageBySlug, getHomepageQuery } from "@/data/loader";
@@ -108,85 +109,9 @@ export default async function Services() {
         </div>
       </section>
 
-      {/* --- 2. THE NEW LAYOUT: Editorial / Zig-Zag --- */}
-      <div className="w-full bg-white">
-        <div className="max-w-screen-2xl mx-auto px-6 md:px-12 py-32">
-          {services.map((service: any, index: number) => (
-            <div key={index} className="mb-48 last:mb-0">
-              {/* Category Header */}
-              <div className="text-center max-w-5xl mx-auto mb-24">
-                <span className="inline-block py-1 px-3 border border-zinc-200 rounded-full text-xs font-bold uppercase tracking-widest text-zinc-400 mb-6">
-                  0{index + 1} — {service.title}
-                </span>
-                <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-zinc-900 mb-6">
-                  {service.title} Solutions
-                </h2>
-                <p className="text-xl text-zinc-500 leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-
-              {/* Sub-Services: Alternating Rows */}
-              <div className="flex flex-col gap-32">
-                {(service.subServices || []).map(
-                  (subService: any, subIndex: number) => {
-                    // Logic to alternate layout: Even = Image Left, Odd = Image Right
-                    const isEven = subIndex % 2 === 0;
-
-                    return (
-                      <div
-                        key={subIndex}
-                        className={`group flex flex-col lg:flex-row items-center gap-12 lg:gap-24 ${
-                          !isEven ? "lg:flex-row-reverse" : ""
-                        }`}
-                      >
-                        {/* Image Side (Half Width) */}
-                        <div className="w-full lg:w-1/2">
-                          {/* UPDATED: Changed aspect-[4/3] to h-64 to reduce size */}
-                          <div className="relative w-full h-64 overflow-hidden rounded-lg bg-zinc-100">
-                            <Image
-                              src={
-                                subService.image?.url ||
-                                "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop"
-                              }
-                              alt={subService.title}
-                              fill
-                              className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                            />
-                            {/* Reveal Effect overlay */}
-                            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
-                          </div>
-                        </div>
-
-                        {/* Text Side (Half Width) */}
-                        <div className="w-full lg:w-1/2 flex flex-col justify-center">
-                          <span className="text-xs font-mono text-zinc-400 mb-4 block">
-                            0{index + 1}.0{subIndex + 1}
-                          </span>
-                          <h3 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6 leading-tight group-hover:text-zinc-600 transition-colors">
-                            {subService.title}
-                          </h3>
-                          <p className="text-lg text-zinc-500 leading-relaxed mb-8 max-w-md">
-                            {subService.description}
-                          </p>
-
-                          <div className="flex items-center gap-6">
-                            <Link
-                              href="/contact"
-                              className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest border-b border-black pb-1 hover:gap-5 transition-all duration-300"
-                            >
-                              Contact Us <FaArrowRight />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* --- 2. All services under the three main categories --- */}
+      <div className="w-full bg-zinc-50">
+        <ServicesDirectory />
       </div>
 
       {/* --- 3. NEWSLETTER SECTION (once, not once per service) --- */}

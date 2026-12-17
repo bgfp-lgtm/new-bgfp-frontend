@@ -67,6 +67,9 @@ export default async function SubServicePage({ params }: Props) {
         .filter((p) => filmSubsForProject(p).includes(sub.slug))
         .slice(0, 6)
     : filmProjects.slice(0, 4);
+  const parent = category.parent
+    ? builtCategories().find((c) => c.slug === category.parent)
+    : undefined;
   const related = sub.related
     .map((slug) => category.subs.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -102,6 +105,7 @@ export default async function SubServicePage({ params }: Props) {
           }),
           breadcrumbJsonLd([
             { name: "Services", path: "/services" },
+            ...(parent ? [{ name: parent.title, path: parent.href }] : []),
             { name: category.title, path: `/services/${category.slug}` },
             { name: sub.short, path },
           ]),
@@ -112,9 +116,11 @@ export default async function SubServicePage({ params }: Props) {
         heading={sub.heroHeading}
         text={sub.heroText}
         image={sub.image}
+        video={sub.heroVideo}
         crumbs={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },
+          ...(parent ? [{ name: parent.short, href: parent.href }] : []),
           { name: category.short, href: `/services/${category.slug}` },
           { name: sub.short },
         ]}
