@@ -76,7 +76,7 @@ ASCI (the Advertising Standards Council of India) applies to every promotional p
 
 ## Where production fits in
 
-Disclosure is easier when it's designed into the edit: a clean title-safe area for the label, the right duration for each cut, and versions for each platform. We build this into [social media and influencer video production](/film-production/social-media-video) for brands in the [UK](/film-production/uk) and [India](/film-production/india). [Talk to us](/contact) about your next campaign.
+Disclosure is easier when it's designed into the edit: a clean title-safe area for the label, the right duration for each cut, and versions for each platform. We build this into [social media and influencer video production](/services/film-video-production/social-media-video) for brands in the [UK](/film-production/uk) and [India](/film-production/india). [Talk to us](/contact) about your next campaign.
 
 ---
 
@@ -157,7 +157,7 @@ Write it, read it aloud, time it, and cut every sentence that doesn't move the v
 
 If you sell in both markets, plan the explainer once and localise it: different voice-over and on-screen text, sometimes different examples or currency, all from the same animation or footage. It's one of the cheapest ways to look local in two countries.
 
-Birthgiver produces explainer, product and [corporate videos](/film-production/corporate-video) for technology companies in [London](/film-production/london), [Bangalore](/film-production/bangalore) and across India. [Send us your product and we'll suggest the right format](/contact).
+Birthgiver produces explainer, product and [corporate videos](/services/film-video-production/corporate-films) for technology companies in [London](/film-production/london), [Bangalore](/film-production/bangalore) and across India. [Send us your product and we'll suggest the right format](/contact).
 
 ---
 
@@ -230,7 +230,7 @@ ChatGPT, Gemini, Perplexity and Google's AI Overviews mostly read text. To give 
 
 ## What we did on our own site
 
-Every film in our [portfolio](/projects) now has its own watch page with an embedded player, VideoObject markup and an entry in a video sitemap, and our service pages link to them. If you'd like your brand films to work as hard in search as they do on social, our [marketing strategy](/marketing-strategy) and [film production](/film-production) teams can plan both together. [Get in touch](/contact).
+Every film in our [portfolio](/projects) now has its own watch page with an embedded player, VideoObject markup and an entry in a video sitemap, and our service pages link to them. If you'd like your brand films to work as hard in search as they do on social, our [marketing strategy](/marketing-strategy) and [film production](/services/film-video-production) teams can plan both together. [Get in touch](/contact).
 
 ---
 
@@ -291,7 +291,7 @@ This is general guidance, not legal advice. Ask your lawyer to approve your rele
 
 ## What testimonial videos cost
 
-Published 2026 figures in India put a testimonial or interview video at about **₹20,000–₹60,000** for a single, simple shoot. In the UK, quotes vary widely with travel, crew size and edit length, so ask for a price per customer and per shoot day. The real saving comes from **filming several customers in one trip**, or capturing testimonials on the same day as a [corporate video](/film-production/corporate-video) or event.
+Published 2026 figures in India put a testimonial or interview video at about **₹20,000–₹60,000** for a single, simple shoot. In the UK, quotes vary widely with travel, crew size and edit length, so ask for a price per customer and per shoot day. The real saving comes from **filming several customers in one trip**, or capturing testimonials on the same day as a [corporate video](/services/film-video-production/corporate-films) or event.
 
 ## Using testimonials across the funnel
 
@@ -377,6 +377,6 @@ If you market in both countries, working with one company that produces in both 
 
 *Good productions are won in pre-production: the plan, the locations and the people.*
 
-Ready to compare? [Send us your brief](/contact) and we'll come back with questions, an approach and an itemised quote. Or browse our [film production services](/film-production) and [recent work](/projects).`,
+Ready to compare? [Send us your brief](/contact) and we'll come back with questions, an approach and an itemised quote. Or browse our [film production services](/services/film-video-production) and [recent work](/projects).`,
   },
 ];

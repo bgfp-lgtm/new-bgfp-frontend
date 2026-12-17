@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { serviceRedirects } from "./src/data/services";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -41,6 +42,12 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+  },
+
+  // Old service URLs moved under /services/...: permanent redirects keep
+  // links and search rankings.
+  async redirects() {
+    return serviceRedirects();
   },
 
   /* other config options here */

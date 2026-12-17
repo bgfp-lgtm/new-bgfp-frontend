@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { filmPages } from "@/data/filmPages";
+import { builtCategories, movedFilmService, subHref } from "@/data/services";
 import { getBlogs, getProject } from "@/data/loader";
 import {
   type Project as CmsProject,
@@ -54,11 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
     {
-      url: `${SITE_URL}/film-production`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
       url: `${SITE_URL}/marketing-strategy`,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -97,7 +93,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }),
     }));
 
-  const filmRoutes: MetadataRoute.Sitemap = filmPages.map((page) => ({
+  // New service architecture: category and sub-service pages.
+  const serviceRoutes: MetadataRoute.Sitemap = builtCategories().flatMap(
+    (c) => [
+      {
+        url: `${SITE_URL}/services/${c.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+      },
+      ...c.subs.map((s) => ({
+        url: `${SITE_URL}${subHref(c.slug, s.slug)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.85,
+      })),
+    ],
+  );
+
+  // Old film service pages now redirect, so only country and city pages.
+  const filmRoutes: MetadataRoute.Sitemap = filmPages
+    .filter((page) => !movedFilmService(page.slug))
+    .map((page) => ({
     url: `${SITE_URL}/film-production/${page.slug}`,
     changeFrequency: "monthly",
     priority: page.kind === "city" ? 0.8 : 0.85,
@@ -127,5 +142,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticRoutes, ...filmRoutes, ...projectRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...filmRoutes, ...projectRoutes, ...blogRoutes];
 }

@@ -126,10 +126,15 @@ export default function Services({ data }: any) {
         {/* Cards */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {data.cards.map((card: any, index: number) => {
-            const path: string = card.link?.path || "#";
-            const media = mediaByPath[path];
-            const description = descriptionByPath[path] || card.description;
-            const icon = iconByPath[path] || <BsCode className="w-5 h-5" />;
+            const rawPath: string = card.link?.path || "#";
+            // Film moved to /services/film-video-production (old URL redirects).
+            const path =
+              rawPath === "/film-production"
+                ? "/services/film-video-production"
+                : rawPath;
+            const media = mediaByPath[rawPath];
+            const description = descriptionByPath[rawPath] || card.description;
+            const icon = iconByPath[rawPath] || <BsCode className="w-5 h-5" />;
             const number = String(index + 1).padStart(2, "0");
 
             return (

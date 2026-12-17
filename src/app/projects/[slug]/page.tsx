@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { movedFilmService } from "@/data/services";
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -145,7 +146,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               <p className="text-zinc-400 leading-relaxed mt-4">
                 It is part of our{" "}
                 <Link
-                  href={`/film-production/${service.slug}`}
+                  href={
+                    movedFilmService(service.slug) ??
+                    `/film-production/${service.slug}`
+                  }
                   className="text-red-500 hover:text-red-400 underline underline-offset-4"
                 >
                   {service.h1}

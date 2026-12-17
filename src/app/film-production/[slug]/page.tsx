@@ -9,6 +9,7 @@ import FilmLinks from "@/components/film/FilmLinks";
 import ProjectGrid from "@/components/film/ProjectGrid";
 import JsonLd from "@/components/JsonLd";
 import { filmPages, getFilmPage } from "@/data/filmPages";
+import { movedFilmService } from "@/data/services";
 import { getProjectList } from "@/data/loader";
 import { type Project, projectImage, projectService } from "@/lib/projects";
 import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
@@ -20,7 +21,10 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return filmPages.map((page) => ({ slug: page.slug }));
+  // Service pages moved to /services/film-video-production/* (redirected).
+  return filmPages
+    .filter((page) => !movedFilmService(page.slug))
+    .map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -56,7 +60,7 @@ export default async function FilmSubPage({ params }: Props) {
       : "/bg.jpg";
 
   const crumbs = [
-    { name: "Film Production", path: "/film-production" },
+    { name: "Film & Video Production", path: "/services/film-video-production" },
     ...(parent
       ? [{ name: parent.h1, path: `/film-production/${parent.slug}` }]
       : []),
@@ -102,7 +106,10 @@ export default async function FilmSubPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/60">
               <li>
-                <Link href="/film-production" className="hover:text-white">
+                <Link
+                  href="/services/film-video-production"
+                  className="hover:text-white"
+                >
                   Film Production
                 </Link>
               </li>
