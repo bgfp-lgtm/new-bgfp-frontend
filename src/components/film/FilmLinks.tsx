@@ -6,6 +6,7 @@ import {
   filmServices,
   plannedCities,
 } from "@/data/filmPages";
+import { movedFilmService } from "@/data/services";
 
 /**
  * Internal-link block tying the film hub, services, country hubs and cities
@@ -17,7 +18,7 @@ export default function FilmLinks({ current }: { current?: string }) {
       <span className="text-red-600 font-semibold">{label}</span>
     ) : (
       <Link
-        href={`/film-production/${slug}`}
+        href={movedFilmService(slug) ?? `/film-production/${slug}`}
         className="group inline-flex items-center gap-2 text-zinc-700 hover:text-red-600 transition-colors"
       >
         {label}

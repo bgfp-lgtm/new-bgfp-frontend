@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
+import type { ServiceNavItem } from "@/data/services";
 import { getStrapiMedia } from "@/lib/utils";
 
 interface HeaderProps {
@@ -14,51 +15,33 @@ interface HeaderProps {
     link: { id: number; name: string; path: string }[];
     cta: { id: number; name: string; path: string };
   };
+  services: ServiceNavItem[];
 }
 
 type NavLink = {
   id: number;
   name: string;
   path: string;
-  children?: { name: string; path: string; image: string }[];
+  mega?: boolean;
 };
 
 const navLinks: NavLink[] = [
   { id: 1, name: "Home", path: "/" },
-  {
-    id: 2,
-    name: "Services",
-    path: "/services",
-    children: [
-      {
-        name: "Film Production",
-        path: "/film-production",
-        image: "/services/film-production.jpg",
-      },
-      {
-        name: "Software Development",
-        path: "/software-development",
-        image: "/services/software-development.jpg",
-      },
-      {
-        name: "Marketing Strategy",
-        path: "/marketing-strategy",
-        image: "/services/marketing-strategy.jpg",
-      },
-    ],
-  },
-  { id: 3, name: "About us", path: "/about-us" },
-  { id: 4, name: "Projects", path: "/projects" },
-  { id: 5, name: "Careers", path: "/careers" },
-  { id: 6, name: "Blog Posts", path: "/blog" },
+  { id: 2, name: "Services", path: "/services", mega: true },
+  { id: 3, name: "Our Work", path: "/projects" },
+  { id: 4, name: "About Us", path: "/about-us" },
+  { id: 5, name: "Journal", path: "/blog" },
+  { id: 6, name: "Careers", path: "/careers" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Header({ data }: HeaderProps) {
+export default function Header({ data, services }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState(false);
+  const [mobileCategory, setMobileCategory] = useState<string | null>(null);
+  const [activeCat, setActiveCat] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const pathname = usePathname();
@@ -87,6 +70,7 @@ export default function Header({ data }: HeaderProps) {
     setIsMenuOpen(false);
     setServicesOpen(false);
     setExpandedMobile(false);
+    setMobileCategory(null);
   }, [pathname]);
 
   const isActive = (path: string) =>
@@ -94,7 +78,11 @@ export default function Header({ data }: HeaderProps) {
       ? pathname === "/"
       : pathname === path || pathname.startsWith(`${path}/`);
   const isParentActive = (link: NavLink) =>
-    link.children?.some((child) => isActive(child.path)) ?? false;
+    link.mega
+      ? pathname.startsWith("/services") ||
+        services.some((c) => isActive(c.href))
+      : isActive(link.path);
+  const current = services[activeCat] ?? services[0];
 
   const closeMenu = () => {
     setIsMenuOpen(false);
@@ -133,10 +121,8 @@ export default function Header({ data }: HeaderProps) {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
         >
           {navLinks.map((link) => {
-            const active = link.children
-              ? isParentActive(link)
-              : isActive(link.path);
-            const pill = `relative flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
+            const active = isParentActive(link);
+            const pill = `relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm xl:px-4 transition-colors duration-300 ${
               active ? "text-white" : "text-white/70 hover:text-white"
             }`;
             const dot = active && (
@@ -146,7 +132,7 @@ export default function Header({ data }: HeaderProps) {
               />
             );
 
-            if (!link.children) {
+            if (!link.mega) {
               return (
                 <Link key={link.id} href={link.path} className={pill}>
                   {link.name}
@@ -159,7 +145,6 @@ export default function Header({ data }: HeaderProps) {
               // biome-ignore lint/a11y/noStaticElementInteractions: hover opens the menu; the button inside handles keyboard
               <div
                 key={link.id}
-                className="relative"
                 onMouseEnter={() => setServicesOpen(true)}
                 onMouseLeave={() => setServicesOpen(false)}
                 onKeyDown={(e) => e.key === "Escape" && setServicesOpen(false)}
@@ -181,43 +166,124 @@ export default function Header({ data }: HeaderProps) {
                 </button>
 
                 <AnimatePresence>
-                  {servicesOpen && (
+                  {servicesOpen && current && (
                     <motion.div
-                      initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.25, ease }}
-                      className="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4"
+                      className="absolute left-1/2 top-full w-[min(1040px,calc(100vw-2rem))] -translate-x-1/2 pt-4"
                     >
-                      <div className="grid grid-cols-3 gap-2 rounded-3xl border border-white/10 bg-neutral-950/95 p-2 shadow-2xl backdrop-blur-xl">
-                        {link.children.map((child) => (
-                          <Link
-                            key={child.path}
-                            href={child.path}
-                            className="group relative block aspect-[4/5] overflow-hidden rounded-2xl"
-                          >
-                            <Image
-                              src={child.image}
-                              alt=""
-                              fill
-                              sizes="180px"
-                              className="object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
-                              <span
-                                className={`text-sm font-semibold leading-tight ${
-                                  isActive(child.path)
-                                    ? "text-red-400"
-                                    : "text-white"
+                      <div className="grid grid-cols-[310px_1fr_220px] overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/95 shadow-2xl backdrop-blur-xl">
+                        {/* Parent categories */}
+                        <ul className="border-r border-white/10 p-3">
+                          {services.map((cat, i) => (
+                            <li key={cat.slug}>
+                              <Link
+                                href={cat.href}
+                                onMouseEnter={() => setActiveCat(i)}
+                                onFocus={() => setActiveCat(i)}
+                                className={`group flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+                                  i === activeCat
+                                    ? "bg-white/10 text-white"
+                                    : "text-white/60 hover:text-white"
                                 }`}
                               >
-                                {child.name}
-                              </span>
-                              <FiArrowUpRight className="h-4 w-4 shrink-0 text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                            </div>
-                          </Link>
-                        ))}
+                                <span className="flex items-center gap-3">
+                                  <span className="font-mono text-[0.65rem] text-red-500">
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  {cat.title}
+                                </span>
+                                <FiArrowUpRight
+                                  className={`h-4 w-4 shrink-0 transition-all duration-300 ${
+                                    i === activeCat
+                                      ? "translate-x-0 opacity-100"
+                                      : "-translate-x-1 opacity-0"
+                                  }`}
+                                />
+                              </Link>
+                            </li>
+                          ))}
+                          <li className="mt-2 border-t border-white/10 px-4 pt-3">
+                            <Link
+                              href="/services"
+                              className="text-xs font-semibold uppercase tracking-widest text-white/50 transition-colors hover:text-white"
+                            >
+                              All services
+                            </Link>
+                          </li>
+                        </ul>
+
+                        {/* Sub-services of the hovered category */}
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={current.slug}
+                            initial={{ opacity: 0, x: 8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -8 }}
+                            transition={{ duration: 0.2, ease }}
+                            className="p-7"
+                          >
+                            <Link
+                              href={current.href}
+                              className="group inline-flex items-center gap-2 text-xl font-semibold text-white"
+                            >
+                              {current.title}
+                              <FiArrowUpRight className="h-5 w-5 text-red-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </Link>
+                            <p className="mt-2 max-w-md text-sm text-white/50">
+                              {current.summary}
+                            </p>
+                            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1">
+                              {current.links.map((l) => (
+                                <li key={l.name}>
+                                  <Link
+                                    href={l.href}
+                                    className={`group flex items-center gap-2 rounded-lg py-1.5 text-sm transition-colors ${
+                                      isActive(l.href) &&
+                                      l.href !== current.href
+                                        ? "text-red-400"
+                                        : "text-white/75 hover:text-white"
+                                    }`}
+                                  >
+                                    <span className="h-px w-3 bg-white/20 transition-all duration-300 group-hover:w-5 group-hover:bg-red-500" />
+                                    {l.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        </AnimatePresence>
+
+                        {/* Picture */}
+                        <Link
+                          href={current.href}
+                          className="group relative m-3 block overflow-hidden rounded-2xl"
+                        >
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={current.image}
+                              initial={{ opacity: 0, scale: 1.04 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.35, ease }}
+                              className="absolute inset-0"
+                            >
+                              <Image
+                                src={current.image}
+                                alt=""
+                                fill
+                                sizes="220px"
+                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              />
+                            </motion.div>
+                          </AnimatePresence>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                          <span className="absolute inset-x-4 bottom-4 text-xs font-semibold uppercase tracking-widest text-white/80">
+                            Explore
+                          </span>
+                        </Link>
                       </div>
                     </motion.div>
                   )}
@@ -282,7 +348,7 @@ export default function Header({ data }: HeaderProps) {
                   transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease }}
                   className="border-b border-white/10"
                 >
-                  {link.children ? (
+                  {link.mega ? (
                     <>
                       <button
                         type="button"
@@ -308,28 +374,74 @@ export default function Header({ data }: HeaderProps) {
                             transition={{ duration: 0.35, ease }}
                             className="overflow-hidden"
                           >
-                            <div className="grid grid-cols-3 gap-2 pb-4">
-                              {link.children.map((child) => (
-                                <Link
-                                  key={child.path}
-                                  href={child.path}
-                                  onClick={closeMenu}
-                                  className="relative block aspect-[3/4] overflow-hidden rounded-xl"
-                                >
-                                  <Image
-                                    src={child.image}
-                                    alt=""
-                                    fill
-                                    sizes="33vw"
-                                    className="object-cover"
-                                  />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                                  <span className="absolute inset-x-2 bottom-2 text-xs font-semibold leading-tight text-white">
-                                    {child.name}
-                                  </span>
-                                </Link>
-                              ))}
-                            </div>
+                            <ul className="pb-4">
+                              {services.map((cat) => {
+                                const open = mobileCategory === cat.slug;
+                                return (
+                                  <li
+                                    key={cat.slug}
+                                    className="border-t border-white/5"
+                                  >
+                                    <div className="flex items-center justify-between">
+                                      <Link
+                                        href={cat.href}
+                                        onClick={closeMenu}
+                                        className={`flex-1 py-3 text-base font-medium ${
+                                          isActive(cat.href)
+                                            ? "text-red-400"
+                                            : "text-white/85"
+                                        }`}
+                                      >
+                                        {cat.title}
+                                      </Link>
+                                      <button
+                                        type="button"
+                                        aria-expanded={open}
+                                        aria-label={`Show ${cat.title} services`}
+                                        onClick={() =>
+                                          setMobileCategory(
+                                            open ? null : cat.slug,
+                                          )
+                                        }
+                                        className="flex h-11 w-11 items-center justify-center text-white/50"
+                                      >
+                                        <FiChevronDown
+                                          className={`h-5 w-5 transition-transform duration-300 ${
+                                            open ? "rotate-180" : ""
+                                          }`}
+                                        />
+                                      </button>
+                                    </div>
+                                    <AnimatePresence initial={false}>
+                                      {open && (
+                                        <motion.ul
+                                          initial={{ height: 0, opacity: 0 }}
+                                          animate={{
+                                            height: "auto",
+                                            opacity: 1,
+                                          }}
+                                          exit={{ height: 0, opacity: 0 }}
+                                          transition={{ duration: 0.3, ease }}
+                                          className="overflow-hidden pb-3 pl-4"
+                                        >
+                                          {cat.links.map((l) => (
+                                            <li key={l.name}>
+                                              <Link
+                                                href={l.href}
+                                                onClick={closeMenu}
+                                                className="block py-2 text-sm text-white/60 hover:text-white"
+                                              >
+                                                {l.name}
+                                              </Link>
+                                            </li>
+                                          ))}
+                                        </motion.ul>
+                                      )}
+                                    </AnimatePresence>
+                                  </li>
+                                );
+                              })}
+                            </ul>
                           </motion.div>
                         )}
                       </AnimatePresence>

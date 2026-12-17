@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layouts/Header";
+import { serviceNav } from "@/data/services";
 import Footer from "@/components/layouts/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getGlobalData } from "@/data/loader";
@@ -60,7 +61,7 @@ export default async function RootLayout({
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SmoothScroll />
         <ScrollProgress />
-        <Header data={headerData} />
+        <Header data={headerData} services={serviceNav()} />
         {children}
         <Footer />
         <WhatsAppButton />

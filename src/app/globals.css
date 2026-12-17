@@ -165,3 +165,21 @@ html.lenis body {
   background: rgb(220 38 38);
   color: white;
 }
+
+/* Slow push-in on still hero images (service pages). */
+@keyframes heroZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+/* Hero headline lines rise into place (service pages). */
+@keyframes lineUp {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+.line-up {
+  animation: lineUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="heroZoom"],
+  .line-up { animation: none !important; }
+}

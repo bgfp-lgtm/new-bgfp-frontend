@@ -1,0 +1,1072 @@
+/**
+ * Service architecture for the site: 6 parent categories, each with its own
+ * sub-service pages. The mega-menu, service pages, breadcrumbs, sitemap and
+ * related-service links are all built from this file, so adding a category or
+ * sub-service here adds its page and its menu entry.
+ *
+ * Copy rules: describe what we do, never invent clients, awards, numbers or
+ * results. Portfolio links come from the real projects in Strapi.
+ */
+
+import type { Faq } from "@/lib/seo";
+
+export type Capability = { title: string; text: string };
+export type ProcessStep = { title: string; text: string };
+
+export type SubService = {
+  slug: string;
+  title: string;
+  /** Short label for menus and cards. */
+  short: string;
+  /** One line for cards and meta descriptions. */
+  summary: string;
+  heroHeading: string;
+  heroText: string;
+  intro: string[];
+  capabilities: Capability[];
+  deliverables: string[];
+  process?: ProcessStep[];
+  faqs: Faq[];
+  related: string[];
+  /** Hero still, 16:9, in /public. */
+  image: string;
+  /** Slug of the old /film-production/<slug> page this page replaced. Its
+   * long-form copy and FAQs are shown here and the old URL 301-redirects. */
+  legacy?: string;
+  seoTitle: string;
+  seoDescription: string;
+};
+
+export type ServiceCategory = {
+  slug: string;
+  title: string;
+  short: string;
+  summary: string;
+  heroHeading: string;
+  heroText: string;
+  intro: string[];
+  /** Live page for this category. Until a category's own pages are built,
+   * this points at the existing page that covers it, so menus never dead-end. */
+  href: string;
+  built: boolean;
+  image: string;
+  heroVideo?: string;
+  subs: SubService[];
+  /** Sub-service names shown in the menu while the category is not built. */
+  plannedSubs?: string[];
+  why?: Capability[];
+  faqs?: Faq[];
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+/* ------------------------------------------------------------------ */
+/* Shared pieces                                                       */
+/* ------------------------------------------------------------------ */
+
+export const filmProcess: ProcessStep[] = [
+  {
+    title: "Discovery",
+    text: "We learn your business, audience and goal, and agree what the film has to achieve.",
+  },
+  {
+    title: "Creative strategy",
+    text: "We decide where the film will live, who it speaks to and the single idea it must land.",
+  },
+  {
+    title: "Concept",
+    text: "Treatments, scripts and references, refined with you until the idea is right.",
+  },
+  {
+    title: "Pre-production",
+    text: "Storyboards, casting, locations, crew, schedule and budget, all locked before the shoot.",
+  },
+  {
+    title: "Production",
+    text: "Our director and crew film it, in a studio or on location in the UK, India or wherever the story is.",
+  },
+  {
+    title: "Post-production",
+    text: "Edit, colour grade, sound design, music, graphics and VFX.",
+  },
+  {
+    title: "Delivery",
+    text: "Final masters and cut-downs in every format you need, ready for broadcast, web and social.",
+  },
+];
+
+export const studioWhy: Capability[] = [
+  {
+    title: "One team, start to finish",
+    text: "Idea, script, shoot, edit and delivery stay with one team, so nothing is lost between suppliers.",
+  },
+  {
+    title: "UK and India",
+    text: "Studios in London and New Delhi let us produce in both markets and bring the right crew to each shoot.",
+  },
+  {
+    title: "Film that works for marketing",
+    text: "Our marketing and digital teams sit alongside production, so every film is planned for where it will run.",
+  },
+  {
+    title: "Proven with known brands",
+    text: "Our directors and crew have made commercials and brand films for household names. See the work for yourself.",
+  },
+];
+
+const img = (n: string) => `/services/film-video/${n}.jpg`;
+
+/* ------------------------------------------------------------------ */
+/* Film & Video Production                                             */
+/* ------------------------------------------------------------------ */
+
+const filmVideoSubs: SubService[] = [
+  {
+    slug: "tv-commercials",
+    title: "TV Commercial Production",
+    short: "TV Commercials",
+    summary:
+      "Broadcast commercials built around one strong idea and made to cut through.",
+    heroHeading: "Commercials that make brands impossible to ignore.",
+    heroText:
+      "From the first idea to the final broadcast master, we write, shoot and finish TV commercials for brands in the UK and India.",
+    intro: [
+      "A TV commercial has seconds to earn attention and a single chance to be remembered. We build every spot around one clear idea, then cast, shoot and finish it to broadcast standard.",
+      "We handle the whole job: concept and script, storyboards, casting, locations, the shoot itself, editing, colour, sound and clearance-ready delivery for each channel.",
+    ],
+    capabilities: [
+      {
+        title: "Concept and scripting",
+        text: "Ideas and scripts written for 10, 20, 30 and 60-second formats.",
+      },
+      {
+        title: "Direction",
+        text: "Directors who know how to tell a story fast and make products look their best.",
+      },
+      {
+        title: "Casting and talent",
+        text: "Actors, presenters and real people, cast for the role and the market.",
+      },
+      {
+        title: "Studio and location shoots",
+        text: "Crewed shoots in studio or on location, with cinema cameras and lighting.",
+      },
+      {
+        title: "Finishing",
+        text: "Editing, colour grading, sound mix, music and on-screen graphics.",
+      },
+      {
+        title: "Broadcast delivery",
+        text: "Masters to broadcaster specification, plus versions for online and social.",
+      },
+    ],
+    deliverables: [
+      "Broadcast master in the lengths you need",
+      "Cut-downs for 6, 10, 15 and 20-second slots",
+      "Online and social versions in 16:9, 1:1 and 9:16",
+      "Subtitled and clean versions",
+      "Stills and behind-the-scenes content on request",
+    ],
+    faqs: [
+      {
+        question: "How long does a TV commercial take to make?",
+        answer:
+          "Most commercials take four to eight weeks from brief to delivery: about two weeks for concept and pre-production, one to three shoot days, and two to three weeks for post-production. Faster turnarounds are possible when the idea is agreed early.",
+      },
+      {
+        question: "Do you handle broadcast clearance and delivery?",
+        answer:
+          "We deliver masters to the technical specification of each broadcaster and prepare the scripts and supporting material needed for clearance. We'll tell you early if anything in the script may need changes.",
+      },
+      {
+        question: "Can one shoot give us both a TV ad and social content?",
+        answer:
+          "Yes. We plan the shoot so the same days produce the commercial, its cut-downs and vertical versions for social, which saves budget.",
+      },
+      {
+        question: "Do you produce commercials in both the UK and India?",
+        answer:
+          "Yes. We have studios in London and New Delhi and produce commercials in both markets.",
+      },
+    ],
+    related: ["digital-commercials", "brand-films", "product-films"],
+    image: img("tv-commercials"),
+    legacy: "tv-commercials",
+    seoTitle: "TV Commercial Production UK & India | Birthgiver",
+    seoDescription:
+      "TV commercial production in the UK and India: concept, script, casting, shoot, edit, colour and broadcast delivery from one team.",
+  },
+  {
+    slug: "digital-commercials",
+    title: "Digital Commercial Production",
+    short: "Digital Commercials",
+    summary:
+      "Ads made for YouTube, social and streaming, built to stop the scroll.",
+    heroHeading: "Ads made for the screens people actually watch.",
+    heroText:
+      "Digital commercials for YouTube, social, streaming and the web, planned for each platform from the first frame.",
+    intro: [
+      "Online, people decide in the first second whether to keep watching. We write and cut digital commercials so the hook comes first, the brand is clear early and the message works with or without sound.",
+      "We plan every shoot for the platforms it will run on, so you get a hero film and a full set of formats from the same production.",
+    ],
+    capabilities: [
+      {
+        title: "Platform-first scripts",
+        text: "Hooks, pacing and structure written for YouTube, Instagram, TikTok and LinkedIn.",
+      },
+      {
+        title: "Multi-format shooting",
+        text: "Framed so every scene works in 16:9, 1:1, 4:5 and 9:16.",
+      },
+      {
+        title: "Performance variations",
+        text: "Alternative hooks, lengths and calls to action, ready for testing.",
+      },
+      {
+        title: "Motion graphics",
+        text: "Animated text, product callouts and captions for sound-off viewing.",
+      },
+      {
+        title: "Fast turnaround",
+        text: "Lean crews and quick edits when a campaign can't wait.",
+      },
+      {
+        title: "Campaign support",
+        text: "Our marketing team can plan where and how the ads run.",
+      },
+    ],
+    deliverables: [
+      "Hero digital ad",
+      "6, 15 and 30-second versions",
+      "16:9, 1:1, 4:5 and 9:16 formats",
+      "Captioned versions for sound-off viewing",
+      "Alternative hooks and end cards for testing",
+    ],
+    faqs: [
+      {
+        question:
+          "What's the difference between a TV and a digital commercial?",
+        answer:
+          "A digital commercial is written and edited for how people watch online: a faster hook, brand early, captions for sound-off viewing and versions for each platform's shape. TV ads follow broadcast lengths and technical specifications.",
+      },
+      {
+        question: "Can you make several versions for A/B testing?",
+        answer:
+          "Yes. We plan alternative openings, lengths and calls to action into the shoot so you can test which performs best.",
+      },
+      {
+        question: "Do you also run the ads?",
+        answer:
+          "Our marketing team can plan and manage the campaign, or we can deliver files ready for your media agency.",
+      },
+    ],
+    related: ["social-media-video", "tv-commercials", "product-films"],
+    image: img("digital-commercials"),
+    seoTitle: "Digital Commercial & Online Ad Production | Birthgiver",
+    seoDescription:
+      "Digital commercials for YouTube, social and streaming, shot once and delivered in every format, from Birthgiver's UK and India studios.",
+  },
+  {
+    slug: "brand-films",
+    title: "Brand Film Production",
+    short: "Brand Films",
+    summary: "Films that show who a brand is and why people should care.",
+    heroHeading: "Films that give your brand a story worth sharing.",
+    heroText:
+      "Brand films that capture what you stand for, made with the craft of a feature and the focus of a campaign.",
+    intro: [
+      "A brand film isn't an advert for one product. It shows what your company believes, how it works and why it matters, so customers, partners and future staff feel it.",
+      "We find the story in your business, then film it with real people, real places and cinematic care.",
+    ],
+    capabilities: [
+      {
+        title: "Story development",
+        text: "Workshops and interviews to find the story only your brand can tell.",
+      },
+      {
+        title: "Documentary-style filming",
+        text: "Real people and real moments, shot with a cinematic eye.",
+      },
+      {
+        title: "Scripted brand stories",
+        text: "Written, cast and directed narratives when the idea needs it.",
+      },
+      {
+        title: "Interviews",
+        text: "Founders, teams and customers, lit and framed to look their best.",
+      },
+      {
+        title: "Music and sound",
+        text: "Licensed or original music, mixed to carry the emotion.",
+      },
+      {
+        title: "Cut-downs",
+        text: "Shorter edits for your website, events, recruitment and social.",
+      },
+    ],
+    deliverables: [
+      "Hero brand film",
+      "Short versions for web and social",
+      "Interview and b-roll selects",
+      "Stills from the shoot",
+      "Subtitled versions",
+    ],
+    faqs: [
+      {
+        question: "How long should a brand film be?",
+        answer:
+          "Usually one to three minutes for the hero film, with 15 to 60-second versions for social. We'll recommend a length based on where it will be shown.",
+      },
+      {
+        question: "Do we need a script?",
+        answer:
+          "Not always. Many brand films are built from interviews and real moments. We plan the questions and the shots so the story comes together in the edit.",
+      },
+      {
+        question: "Can a brand film be used for recruitment?",
+        answer:
+          "Yes. We often cut a separate version focused on culture and people for careers pages and recruitment campaigns.",
+      },
+    ],
+    related: ["corporate-films", "documentaries", "social-media-video"],
+    image: img("brand-films"),
+    legacy: "brand-films",
+    seoTitle: "Brand Film Production UK & India | Birthgiver",
+    seoDescription:
+      "Brand films that show what your company stands for: story development, filming, interviews, music and edits for web, events and social.",
+  },
+  {
+    slug: "corporate-films",
+    title: "Corporate Film Production",
+    short: "Corporate Films",
+    summary:
+      "Clear, professional films for training, internal comms, safety and investors.",
+    heroHeading: "Corporate films people actually watch to the end.",
+    heroText:
+      "Training, safety, internal communications and investor films that explain clearly and look professional.",
+    intro: [
+      "Corporate films have a job to do: explain a process, keep people safe, share news or win support. We make them clear, accurate and engaging enough that people pay attention.",
+      "We work with your subject experts to get the facts right, then script, film and edit to a standard that reflects well on your organisation.",
+    ],
+    capabilities: [
+      {
+        title: "Training and how-to",
+        text: "Step-by-step films that make processes easy to follow.",
+      },
+      {
+        title: "Health and safety",
+        text: "Safety films that are memorable and clear about the risks.",
+      },
+      {
+        title: "Internal communications",
+        text: "Leadership messages, change programmes and company updates.",
+      },
+      {
+        title: "Investor and annual films",
+        text: "Results, strategy and milestones told with confidence.",
+      },
+      {
+        title: "Vox pops and interviews",
+        text: "Staff and customer voices filmed quickly and naturally.",
+      },
+      {
+        title: "Graphics and animation",
+        text: "Data, diagrams and processes made visual.",
+      },
+    ],
+    deliverables: [
+      "Final film and chaptered versions",
+      "Subtitles and translated versions",
+      "Formats for intranet, LMS and events",
+      "Short clips for internal channels",
+    ],
+    faqs: [
+      {
+        question: "Can you film at our offices or sites?",
+        answer:
+          "Yes. We regularly film at offices, factories and other working sites, and we follow your site safety rules.",
+      },
+      {
+        question: "Can you make versions in different languages?",
+        answer:
+          "Yes. We can add subtitles or voice-overs in other languages, including English and Hindi.",
+      },
+      {
+        question:
+          "We need a film approved by several teams. How do you handle reviews?",
+        answer:
+          "We agree the review stages up front and share drafts online for comments, so legal, HR and leadership can sign off without delays.",
+      },
+    ],
+    related: ["brand-films", "event-films", "documentaries"],
+    image: img("corporate-films"),
+    legacy: "corporate-video",
+    seoTitle: "Corporate Video Production UK & India | Birthgiver",
+    seoDescription:
+      "Corporate films for training, safety, internal comms and investors, scripted, filmed and edited by Birthgiver in the UK and India.",
+  },
+  {
+    slug: "product-films",
+    title: "Product Film Production",
+    short: "Product Films",
+    summary: "Products filmed so people can see, feel and want them.",
+    heroHeading: "Make your product the hero of every frame.",
+    heroText:
+      "Product films, demos and launch videos that show off design, detail and what the product does for people.",
+    intro: [
+      "A great product film makes people want to hold the thing. We use lighting, macro detail, motion and real-life use to show how a product looks and why it's better.",
+      "We film in studio for controlled hero shots and on location to show the product in real life.",
+    ],
+    capabilities: [
+      {
+        title: "Studio hero shots",
+        text: "Controlled lighting, macro detail and motion-control style moves.",
+      },
+      {
+        title: "Lifestyle filming",
+        text: "The product in use, with real people in real settings.",
+      },
+      {
+        title: "Demos and explainers",
+        text: "Features and benefits shown clearly, step by step.",
+      },
+      {
+        title: "Launch films",
+        text: "Reveal films for launches, events and pre-orders.",
+      },
+      {
+        title: "3D and motion graphics",
+        text: "Animated callouts and visuals for features cameras can't show.",
+      },
+      {
+        title: "Ecommerce video",
+        text: "Short loops and clips for product pages and marketplaces.",
+      },
+    ],
+    deliverables: [
+      "Hero product film",
+      "Feature and demo clips",
+      "Product-page loops",
+      "Social versions in every shape",
+      "Stills from the shoot",
+    ],
+    faqs: [
+      {
+        question: "Do you need the final product to film it?",
+        answer:
+          "Ideally yes, for close-ups. If it isn't ready, we can film prototypes and use 3D or motion graphics for details.",
+      },
+      {
+        question: "Can you make videos for our ecommerce listings?",
+        answer:
+          "Yes. We deliver short clips and loops sized for your own site and for marketplace product pages.",
+      },
+    ],
+    related: ["tv-commercials", "digital-commercials", "social-media-video"],
+    image: img("product-films"),
+    seoTitle: "Product Video Production UK & India | Birthgiver",
+    seoDescription:
+      "Product films, demos and launch videos with studio hero shots and lifestyle filming, from Birthgiver's UK and India studios.",
+  },
+  {
+    slug: "documentaries",
+    title: "Documentary Production",
+    short: "Documentaries",
+    summary: "True stories told with patience, access and cinematic craft.",
+    heroHeading: "True stories, told with care.",
+    heroText:
+      "Documentaries and branded documentary series, from research and access to filming, edit and delivery.",
+    intro: [
+      "Documentary is about earning trust and finding the story as it happens. We research carefully, build relationships with contributors and film with patience.",
+      "We make documentaries for brands, organisations and broadcasters, from short web films to longer pieces.",
+    ],
+    capabilities: [
+      {
+        title: "Research and development",
+        text: "Finding the story, the contributors and the angle.",
+      },
+      {
+        title: "Access and contributors",
+        text: "Building trust with the people at the heart of the film.",
+      },
+      {
+        title: "Observational filming",
+        text: "Small, unobtrusive crews that capture real moments.",
+      },
+      {
+        title: "Interviews",
+        text: "Thoughtful, well-lit interviews that let people speak openly.",
+      },
+      {
+        title: "Archive and graphics",
+        text: "Archive footage, maps and data woven into the story.",
+      },
+      {
+        title: "Story-led editing",
+        text: "Editors who shape hours of footage into a gripping film.",
+      },
+    ],
+    deliverables: [
+      "Finished documentary or series",
+      "Trailer and teasers",
+      "Social clips",
+      "Subtitled versions",
+    ],
+    faqs: [
+      {
+        question: "How long does a documentary take?",
+        answer:
+          "It depends on the story. A short branded documentary can take six to ten weeks; longer projects are planned in stages.",
+      },
+      {
+        question: "Do you make branded documentaries?",
+        answer:
+          "Yes. A branded documentary tells a true story connected to your brand without feeling like an advert.",
+      },
+    ],
+    related: ["brand-films", "short-films", "corporate-films"],
+    image: img("documentaries"),
+    legacy: "documentaries",
+    seoTitle: "Documentary Production UK & India | Birthgiver",
+    seoDescription:
+      "Documentary and branded documentary production: research, access, filming, interviews and story-led editing from Birthgiver.",
+  },
+  {
+    slug: "music-videos",
+    title: "Music Video Production",
+    short: "Music Videos",
+    summary: "Music videos with a strong visual idea and the craft to match.",
+    heroHeading: "Visuals as bold as the track.",
+    heroText:
+      "Music videos for artists and labels, from treatment and styling to performance shoots, narrative and finishing.",
+    intro: [
+      "A music video lives or dies on its idea. We start with the track and the artist, write a treatment with a clear look, then shoot and grade it to stand out.",
+      "We cover performance, narrative and concept videos, plus the vertical edits artists need for release.",
+    ],
+    capabilities: [
+      {
+        title: "Treatments",
+        text: "A clear visual idea, references and look before anything is booked.",
+      },
+      {
+        title: "Performance shoots",
+        text: "Artists and bands filmed with energy and rhythm.",
+      },
+      {
+        title: "Narrative videos",
+        text: "Short stories cast, directed and shot to the track.",
+      },
+      {
+        title: "Styling and art direction",
+        text: "Wardrobe, sets and colour that build the look.",
+      },
+      {
+        title: "Grading and effects",
+        text: "A distinctive grade and VFX where the idea needs it.",
+      },
+      {
+        title: "Release content",
+        text: "Vertical edits, teasers and lyric clips for launch.",
+      },
+    ],
+    deliverables: [
+      "Final music video",
+      "Teasers and trailers",
+      "Vertical edits for social",
+      "Stills and behind-the-scenes",
+    ],
+    faqs: [
+      {
+        question: "Can you work to a small budget?",
+        answer:
+          "Yes. A strong idea matters more than a big budget. We'll shape the treatment to what's achievable.",
+      },
+      {
+        question: "Do you shoot release content too?",
+        answer:
+          "Yes. We plan vertical edits, teasers and behind-the-scenes clips into the same shoot.",
+      },
+    ],
+    related: ["short-films", "social-media-video", "event-films"],
+    image: img("music-videos"),
+    seoTitle: "Music Video Production UK & India | Birthgiver",
+    seoDescription:
+      "Music video production for artists and labels: treatments, performance and narrative shoots, grading and release content.",
+  },
+  {
+    slug: "short-films",
+    title: "Short Film Production",
+    short: "Short Films",
+    summary: "Short films with big ambition, from script to festival.",
+    heroHeading: "Short films with something to say.",
+    heroText:
+      "We develop and produce short films, from script and casting to shoot, post-production and festival delivery.",
+    intro: [
+      "Short films are where new voices and ideas get noticed. We help writers, directors and brands turn a strong script into a finished film that's ready for festivals and audiences.",
+      "Our team covers development, production and post, and our marketing team can help with festival strategy and release.",
+    ],
+    capabilities: [
+      {
+        title: "Script development",
+        text: "Notes, rewrites and polish until the story is tight.",
+      },
+      {
+        title: "Producing",
+        text: "Budgets, schedules, crew and locations handled for you.",
+      },
+      {
+        title: "Casting",
+        text: "Actors cast for the role, with auditions and chemistry reads.",
+      },
+      {
+        title: "Production",
+        text: "Cinema cameras, lighting and an experienced crew.",
+      },
+      {
+        title: "Post-production",
+        text: "Edit, colour, sound design, mix and music.",
+      },
+      {
+        title: "Festival delivery",
+        text: "Festival masters, subtitles, trailers and posters.",
+      },
+    ],
+    deliverables: [
+      "Finished short film",
+      "Festival DCP and screener files",
+      "Trailer and teaser",
+      "Poster and key art",
+      "Subtitled versions",
+    ],
+    faqs: [
+      {
+        question: "Do you produce other people's scripts?",
+        answer:
+          "Yes. We work with writers and directors to produce their films, as well as developing our own.",
+      },
+      {
+        question: "Can you help with festivals?",
+        answer:
+          "Yes. We prepare festival deliverables and our marketing team can help plan your festival strategy.",
+      },
+    ],
+    related: ["feature-films", "music-videos", "documentaries"],
+    image: img("short-films"),
+    seoTitle: "Short Film Production UK & India | Birthgiver",
+    seoDescription:
+      "Short film production from script development and casting to shoot, post and festival delivery, with Birthgiver in the UK and India.",
+  },
+  {
+    slug: "feature-films",
+    title: "Feature Film Production",
+    short: "Feature Films",
+    summary: "Feature film development and production support.",
+    heroHeading: "Stories big enough for the big screen.",
+    heroText:
+      "Development, production and post-production support for feature films in the UK and India.",
+    intro: [
+      "Feature films need careful development, solid planning and a team that can hold a long production together. We support projects from development through to post.",
+      "Whether you need a full production partner or specific services such as crew, post or VFX, we'll shape our involvement around your film.",
+    ],
+    capabilities: [
+      {
+        title: "Development",
+        text: "Script development, lookbooks and pitch materials.",
+      },
+      {
+        title: "Production planning",
+        text: "Breakdowns, schedules and budgets.",
+      },
+      {
+        title: "Crew and equipment",
+        text: "Experienced crews and cinema camera packages.",
+      },
+      {
+        title: "Locations in the UK and India",
+        text: "Scouting and permits in both countries.",
+      },
+      {
+        title: "Post-production",
+        text: "Edit, grade, sound and VFX.",
+      },
+      {
+        title: "Marketing materials",
+        text: "Trailers, key art and festival strategy.",
+      },
+    ],
+    deliverables: [
+      "Development materials",
+      "Production services",
+      "Post-production and VFX",
+      "Trailers and key art",
+    ],
+    faqs: [
+      {
+        question: "Do you co-produce or provide services?",
+        answer:
+          "Both. Tell us about your film and we'll suggest the right way to work together.",
+      },
+      {
+        question: "Can you help with shooting in India?",
+        answer:
+          "Yes. With a studio in New Delhi, we can help with locations, crew and logistics in India.",
+      },
+    ],
+    related: ["short-films", "documentaries", "music-videos"],
+    image: img("feature-films"),
+    seoTitle: "Feature Film Production Support UK & India | Birthgiver",
+    seoDescription:
+      "Feature film development, production and post-production support in the UK and India from Birthgiver Film Productions.",
+  },
+  {
+    slug: "event-films",
+    title: "Event Film Production",
+    short: "Event Films",
+    summary: "Events captured so the people who missed them wish they hadn't.",
+    heroHeading: "Make your event last longer than the night.",
+    heroText:
+      "Event films, highlight reels and live content for launches, conferences, screenings and brand experiences.",
+    intro: [
+      "An event is over in hours, but a great film keeps it working for months. We capture the atmosphere, the speakers and the people, then cut films for sponsors, social and next year's ticket sales.",
+      "We can also turn around same-day clips so you can post while the event is still happening.",
+    ],
+    capabilities: [
+      {
+        title: "Highlight films",
+        text: "The energy of the day in a short, shareable film.",
+      },
+      {
+        title: "Multi-camera coverage",
+        text: "Talks, panels and performances filmed from several angles.",
+      },
+      {
+        title: "Interviews on the day",
+        text: "Guests, speakers and partners on camera.",
+      },
+      {
+        title: "Same-day edits",
+        text: "Quick clips for social while the event is live.",
+      },
+      {
+        title: "Photography",
+        text: "Event stills alongside the film.",
+      },
+      {
+        title: "Sponsor content",
+        text: "Cuts that show partners what they got.",
+      },
+    ],
+    deliverables: [
+      "Highlight film",
+      "Full talk and session recordings",
+      "Same-day social clips",
+      "Interview clips",
+      "Event photography",
+    ],
+    faqs: [
+      {
+        question: "Can you deliver clips during the event?",
+        answer:
+          "Yes. With an editor on site we can deliver short clips for social within hours.",
+      },
+      {
+        question: "Do you film events outside London and Delhi?",
+        answer:
+          "Yes. We travel across the UK and India, and further when needed.",
+      },
+    ],
+    related: ["corporate-films", "social-media-video", "brand-films"],
+    image: img("event-films"),
+    seoTitle: "Event Videography & Event Films UK & India | Birthgiver",
+    seoDescription:
+      "Event films, highlight reels, multi-camera coverage and same-day social clips for launches, conferences and brand experiences.",
+  },
+  {
+    slug: "social-media-video",
+    title: "Social Media Video Production",
+    short: "Social Media Video",
+    summary: "Vertical-first content made for how people scroll.",
+    heroHeading: "Content made for the scroll.",
+    heroText:
+      "Vertical-first video for Instagram, TikTok, YouTube Shorts and LinkedIn: series, creator content and campaign assets.",
+    intro: [
+      "Social video has its own rules: vertical, fast, native to each platform and made in volume. We plan content series and shoot days that produce weeks of posts.",
+      "Our marketing team can plan the calendar and track what works, so each round of content gets better.",
+    ],
+    capabilities: [
+      {
+        title: "Content series",
+        text: "Repeatable formats your audience comes back for.",
+      },
+      {
+        title: "Batch shoot days",
+        text: "Many posts filmed in one efficient day.",
+      },
+      {
+        title: "Creator and influencer content",
+        text: "Shot with creators, or in a natural creator style.",
+      },
+      {
+        title: "Vertical editing",
+        text: "Hooks, captions, sound and pacing for each platform.",
+      },
+      {
+        title: "Vox pops and street interviews",
+        text: "Quick, real reactions that feel native to social.",
+      },
+      {
+        title: "Strategy and reporting",
+        text: "Planning and analysis with our marketing team.",
+      },
+    ],
+    deliverables: [
+      "Reels, Shorts and TikToks",
+      "Captioned versions",
+      "Thumbnails and covers",
+      "Content calendar on request",
+    ],
+    faqs: [
+      {
+        question: "How many videos can you make in a shoot day?",
+        answer:
+          "It depends on the formats, but a well-planned day usually produces several weeks of posts.",
+      },
+      {
+        question: "Can you manage our social channels?",
+        answer:
+          "Our marketing team can plan, post and report on your channels. See Marketing & Brand Growth.",
+      },
+    ],
+    related: ["digital-commercials", "event-films", "product-films"],
+    image: img("social-media-video"),
+    legacy: "social-media-video",
+    seoTitle: "Social Media Video Production UK & India | Birthgiver",
+    seoDescription:
+      "Vertical-first social video for Instagram, TikTok, YouTube Shorts and LinkedIn: series, creator content, vox pops and campaign assets.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Categories                                                          */
+/* ------------------------------------------------------------------ */
+
+export const serviceCategories: ServiceCategory[] = [
+  {
+    slug: "film-video-production",
+    title: "Film & Video Production",
+    short: "Film & Video",
+    summary:
+      "Commercials, brand films, documentaries and social video, made from idea to final cut.",
+    heroHeading: "Films that move people and grow brands.",
+    heroText:
+      "Commercials, brand and corporate films, documentaries, music videos and social content, produced end to end from our studios in London and New Delhi.",
+    intro: [
+      "Every film starts with a reason to exist: something to sell, explain or make people feel. We find that reason first, then bring the craft to tell it well.",
+      "Choose the kind of film you need below, or talk to us and we'll recommend the right approach.",
+    ],
+    href: "/services/film-video-production",
+    built: true,
+    image: img("category"),
+    heroVideo: "/services/film-production-hero.mp4",
+    subs: filmVideoSubs,
+    why: studioWhy,
+    faqs: [
+      {
+        question: "What kinds of films do you make?",
+        answer:
+          "TV and digital commercials, brand and corporate films, product films, documentaries, music videos, short and feature films, event films and social media content.",
+      },
+      {
+        question: "Where do you film?",
+        answer:
+          "We have studios in London and New Delhi and film on location across the UK, India and beyond.",
+      },
+      {
+        question: "How much does a film cost?",
+        answer:
+          "It depends on length, crew, locations, cast and post-production. Tell us your goal and budget and we'll show you what's possible.",
+      },
+    ],
+    seoTitle: "Film & Video Production Company UK & India | Birthgiver",
+    seoDescription:
+      "Film and video production in the UK and India: TV and digital commercials, brand, corporate and product films, documentaries and social video.",
+  },
+  {
+    slug: "creative-development",
+    title: "Creative Development & Pre-Production",
+    short: "Creative & Pre-Production",
+    summary: "Concepts, scripts, storyboards, casting and planning.",
+    heroHeading: "",
+    heroText: "",
+    intro: [],
+    href: "/film-production",
+    built: false,
+    image: "",
+    subs: [],
+    plannedSubs: [
+      "Concept Development",
+      "Scriptwriting",
+      "Storyboarding",
+      "Casting",
+      "Location Scouting",
+      "Budgeting & Scheduling",
+    ],
+  },
+  {
+    slug: "production-services",
+    title: "Production Services",
+    short: "Production Services",
+    summary: "Direction, cinematography, crew, studio and location filming.",
+    heroHeading: "",
+    heroText: "",
+    intro: [],
+    href: "/film-production",
+    built: false,
+    image: "",
+    subs: [],
+    plannedSubs: [
+      "Film Direction",
+      "Cinematography",
+      "Camera & Lighting",
+      "Studio Production",
+      "Location Filming",
+    ],
+  },
+  {
+    slug: "post-production",
+    title: "Post-Production & VFX",
+    short: "Post-Production & VFX",
+    summary: "Editing, colour, sound, VFX, motion graphics and animation.",
+    heroHeading: "",
+    heroText: "",
+    intro: [],
+    href: "/film-production",
+    built: false,
+    image: "",
+    subs: [],
+    plannedSubs: [
+      "Editing",
+      "Colour Grading",
+      "Sound Design",
+      "Visual Effects",
+      "Motion Graphics",
+      "Animation",
+    ],
+  },
+  {
+    slug: "digital-solutions",
+    title: "Digital & Technology Solutions",
+    short: "Digital & Technology",
+    summary: "Websites, ecommerce, apps, custom software and UI/UX.",
+    heroHeading: "",
+    heroText: "",
+    intro: [],
+    href: "/software-development",
+    built: false,
+    image: "",
+    subs: [],
+    plannedSubs: [
+      "Website Development",
+      "Ecommerce",
+      "Custom Software",
+      "Mobile Apps",
+      "UI/UX Design",
+    ],
+  },
+  {
+    slug: "marketing-strategy",
+    title: "Marketing & Brand Growth",
+    short: "Marketing & Growth",
+    summary: "Brand strategy, social, content, performance and campaigns.",
+    heroHeading: "",
+    heroText: "",
+    intro: [],
+    href: "/marketing-strategy",
+    built: false,
+    image: "",
+    subs: [],
+    plannedSubs: [
+      "Brand Strategy",
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Influencer Campaigns",
+      "Content Marketing",
+    ],
+  },
+];
+
+export const builtCategories = () => serviceCategories.filter((c) => c.built);
+
+export function getCategory(slug: string) {
+  return serviceCategories.find((c) => c.slug === slug && c.built);
+}
+
+export function getSub(categorySlug: string, subSlug: string) {
+  const category = getCategory(categorySlug);
+  const sub = category?.subs.find((s) => s.slug === subSlug);
+  return category && sub ? { category, sub } : null;
+}
+
+export const subHref = (categorySlug: string, subSlug: string) =>
+  `/services/${categorySlug}/${subSlug}`;
+
+/** New URL for an old /film-production/<slug> service page, if it moved. */
+export function movedFilmService(oldSlug: string): string | null {
+  for (const c of builtCategories()) {
+    const sub = c.subs.find((s) => s.legacy === oldSlug);
+    if (sub) return subHref(c.slug, sub.slug);
+  }
+  return null;
+}
+
+/** All permanent redirects from the old service URLs (used by next.config). */
+export function serviceRedirects() {
+  const out = [
+    {
+      source: "/film-production",
+      destination: "/services/film-video-production",
+      permanent: true,
+    },
+  ];
+  for (const c of builtCategories())
+    for (const s of c.subs)
+      if (s.legacy)
+        out.push({
+          source: `/film-production/${s.legacy}`,
+          destination: subHref(c.slug, s.slug),
+          permanent: true,
+        });
+  return out;
+}
+
+/** Lightweight menu data for the header (keeps page copy out of the bundle). */
+export type ServiceNavItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  href: string;
+  image: string;
+  links: { name: string; href: string }[];
+};
+
+const navImages: Record<string, string> = {
+  "film-video-production": img("category"),
+  "creative-development": "/services/cards/storyboarding.jpg",
+  "production-services": "/services/cards/cinematography.jpg",
+  "post-production": "/services/cards/post-production-vfx.jpg",
+  "digital-solutions": "/services/software-development.jpg",
+  "marketing-strategy": "/services/marketing-strategy.jpg",
+};
+
+export function serviceNav(): ServiceNavItem[] {
+  return serviceCategories.map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    href: c.href,
+    image: navImages[c.slug] || c.image,
+    links: c.built
+      ? c.subs.map((s) => ({ name: s.short, href: subHref(c.slug, s.slug) }))
+      : (c.plannedSubs ?? []).map((name) => ({ name, href: c.href })),
+  }));
+}

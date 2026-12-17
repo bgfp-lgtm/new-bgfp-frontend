@@ -150,3 +150,31 @@ export function projectSummary(project: Project) {
   const kind = (category || projectKind(project)).toLowerCase();
   return `${name}: ${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind} from the portfolio of Birthgiver Film Productions, the UK and India film production studio.`;
 }
+
+/**
+ * Which Film & Video sub-services a project belongs to, from its Strapi title.
+ * Labelled titles ("| TV Commercial", "| Digital Commercial") are trusted as
+ * they are; unlabelled brand commercials follow `projectService` above.
+ * Used for "Related work" on service pages and for the Work filters.
+ */
+export function filmSubsForProject(project: Project): string[] {
+  const t = project.title.toLowerCase();
+  const { category } = parseTitle(project.title);
+  const c = (category || "").toLowerCase();
+  const subs = new Set<string>();
+  if (c.includes("tv commercial")) subs.add("tv-commercials");
+  if (c.includes("digital commercial") || /harappa digital/.test(t))
+    subs.add("digital-commercials");
+  if (/influencer/.test(t)) subs.add("social-media-video");
+  if (/vox pop/.test(t)) {
+    subs.add("corporate-films");
+    subs.add("social-media-video");
+  }
+  if (/safety film/.test(t)) subs.add("corporate-films");
+  if (/trailer|en passant/.test(t)) subs.add("short-films");
+  if (/metaverse|marketing/.test(t)) subs.add("brand-films");
+  if (/toothpaste|tooth paste/.test(t)) subs.add("product-films");
+  if (subs.size === 0 && projectService(project) === "tv-commercials")
+    subs.add("tv-commercials");
+  return [...subs];
+}

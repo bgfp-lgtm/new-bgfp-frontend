@@ -94,7 +94,7 @@ Ask each quote to separate **pre-production, shoot, post-production, talent and 
 
 ## Producing for India and the UK at the same time
 
-Birthgiver Film Productions works across the UK and India. If your brand is launching in both markets, one production can deliver both: the same campaign idea, shot once, with versions adapted for each audience, language and platform. See our [ad film production in India](/film-production/india) and [TV commercial production](/film-production/tv-commercials) pages, or [send us a brief](/contact) for a quote.
+Birthgiver Film Productions works across the UK and India. If your brand is launching in both markets, one production can deliver both: the same campaign idea, shot once, with versions adapted for each audience, language and platform. See our [ad film production in India](/film-production/india) and [TV commercial production](/services/film-video-production/tv-commercials) pages, or [send us a brief](/contact) for a quote.
 
 ---
 
@@ -323,7 +323,7 @@ Track **3-second and 50% view rates**, **average watch time**, **profile visits 
 
 ## UK and India, one plan
 
-We run these content days for brands in [London](/film-production/london) and across [India](/film-production/india), often filming the same question set in both countries with local presenters and languages. See our [social media video production](/film-production/social-media-video) service, or [book a content day](/contact).
+We run these content days for brands in [London](/film-production/london) and across [India](/film-production/india), often filming the same question set in both countries with local presenters and languages. See our [social media video production](/services/film-video-production/social-media-video) service, or [book a content day](/contact).
 
 ---
 
@@ -381,7 +381,7 @@ In India, published 2026 rates put a 30-second AI ad film at roughly â‚¹75,000â€
 3. **Finish with AI where it helps.** Clean-ups, extended backgrounds, versions, captions and translations.
 4. **Be honest.** Don't present generated scenes as real events, places or customers.
 
-This keeps budgets lean without paying the trust penalty. It's how we approach [TV commercials](/film-production/tv-commercials) and [brand films](/film-production/brand-films) for clients in the UK and India.
+This keeps budgets lean without paying the trust penalty. It's how we approach [TV commercials](/services/film-video-production/tv-commercials) and [brand films](/services/film-video-production/brand-films) for clients in the UK and India.
 
 ## Questions to ask any production company
 
