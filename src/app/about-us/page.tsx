@@ -1,8 +1,8 @@
-import { getGlobalData, getPageBySlug } from "@/data/loader";
-import AboutUs from "@/components/aboutpage/AboutUs";
 import type { Metadata } from "next";
-import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
+import AboutUs from "@/components/aboutpage/AboutUs";
 import JsonLd from "@/components/JsonLd";
+import { getGlobalData, getPageBySlug } from "@/data/loader";
+import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("about");
@@ -24,7 +24,7 @@ export default async function About() {
   const response = await getPageBySlug("about");
 
   const aboutBlock = response?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.about-us"
+    (block: any) => block.__component === "blocks.about-us",
   );
 
   const globalresponse = await getGlobalData();
@@ -36,7 +36,13 @@ export default async function About() {
   const ourStory = aboutBlock?.ourStory;
   const highlights = aboutBlock?.highlights;
   const features = aboutBlock?.features;
-  const members = aboutBlock?.members;
+  // Bhaway Mehta founded the studio: show that in his title, whatever the CMS says.
+  const members = aboutBlock?.members?.map(
+    (m: { name?: string; title?: string }) =>
+      m?.name?.trim().toLowerCase() === "bhaway mehta"
+        ? { ...m, title: "Founder & Creative Producer" }
+        : m,
+  );
 
   return (
     <div>
