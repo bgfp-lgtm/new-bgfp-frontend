@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Send } from "lucide-react";
 import Link from "next/link";
-import { servicePath } from "@/data/servicePaths";
+import { servicePath, serviceTitle } from "@/data/servicePaths";
 import { motion } from "framer-motion";
 import { BsInstagram, BsLinkedin, BsTiktok } from "react-icons/bs";
 import Image from "next/image";
@@ -119,7 +119,7 @@ export default function FooterComponent({ data }: any) {
                     className="text-neutral-400 hover:text-red-500 transition-colors duration-300 flex items-center group"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-300">
-                      {service.name}
+                      {serviceTitle(service.path ?? "", service.name)}
                     </span>
                   </Link>
                 </li>

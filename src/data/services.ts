@@ -44,6 +44,10 @@ export type SubService = {
   /** Slug of the old /film-production/<slug> page this page replaced. Its
    * long-form copy and FAQs are shown here and the old URL 301-redirects. */
   legacy?: string;
+  /** Short looping clip of our own footage behind the page hero. */
+  heroVideo?: string;
+  /** Menu group within the category, e.g. "AI & Automation". */
+  group?: string;
   /** Ends the page CTA: "Let's talk about your <ctaTopic>." */
   ctaTopic?: string;
   /** Sister-studio case studies to show (digital and marketing pages). */
@@ -71,6 +75,8 @@ export type ServiceCategory = {
   plannedSubs?: string[];
   why?: Capability[];
   faqs?: Faq[];
+  /** Set for sections that live inside another category (e.g. Production inside Film). */
+  parent?: string;
   /** Page wording; film wording is the default. */
   introTitle?: string;
   gridEyebrow?: string;
@@ -881,10 +887,10 @@ const filmVideoSubs: SubService[] = [
 export const serviceCategories: ServiceCategory[] = [
   {
     slug: "film-video-production",
-    title: "Film & Video Production",
-    short: "Film & Video",
+    title: "End-to-End Film Production",
+    short: "Film Production",
     summary:
-      "Commercials, brand films, documentaries and social video, made from idea to final cut.",
+      "Commercials, brand films and social video, from first idea and pre-production to shoot, post and delivery.",
     heroHeading: "Films that move people and grow brands.",
     heroText:
       "Commercials, brand and corporate films, documentaries, music videos and social content, produced end to end from our studios in London and New Delhi.",
@@ -933,6 +939,8 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     href: "/services/creative-development",
     built: true,
+    heroVideo: "/services/video/creative-development.mp4",
+    parent: "film-video-production",
     image: card("principal-photography"),
     subs: creativeSubs,
     why: studioWhy,
@@ -977,6 +985,8 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     href: "/services/production-services",
     built: true,
+    heroVideo: "/services/video/production-services.mp4",
+    parent: "film-video-production",
     image: still("production-parent"),
     subs: productionSubs,
     why: studioWhy,
@@ -1022,6 +1032,8 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     href: "/services/post-production",
     built: true,
+    heroVideo: "/services/video/post-production.mp4",
+    parent: "film-video-production",
     image: card("festival-strategy"),
     subs: postSubs,
     why: studioWhy,
@@ -1055,9 +1067,9 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "digital-solutions",
-    title: "Digital & Technology Solutions",
-    short: "Digital & Technology",
-    summary: "Websites, ecommerce, apps, custom software and UI/UX.",
+    title: "Software, Websites & AI",
+    short: "Software & AI",
+    summary: "Websites, ecommerce, apps, custom software, AI and automation.",
     heroHeading: "Websites, apps and software that work as hard as you do.",
     heroText:
       "Websites, ecommerce, mobile apps, web applications and custom software, designed and built for performance, security and growth.",
@@ -1090,7 +1102,7 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     introTitle: "Digital products built around your business.",
     gridEyebrow: "What we build",
-    gridTitle: "Digital services",
+    gridTitle: "Software, websites & AI",
     process: digitalProcess,
     processHeading: ["From idea to", "launch and beyond."],
     whyHeading: "A technology partner, not a supplier.",
@@ -1111,8 +1123,8 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "marketing-strategy",
-    title: "Marketing & Brand Growth",
-    short: "Marketing & Growth",
+    title: "Marketing Strategy",
+    short: "Marketing Strategy",
     summary: "Brand strategy, social, content, performance and campaigns.",
     heroHeading: "Marketing that turns attention into growth.",
     heroText:
@@ -1222,24 +1234,67 @@ export function serviceRedirects() {
 }
 
 /** Lightweight menu data for the header (keeps page copy out of the bundle). */
+export type ServiceNavLink = { name: string; href: string };
 export type ServiceNavItem = {
   slug: string;
   title: string;
   summary: string;
   href: string;
   image: string;
-  links: { name: string; href: string }[];
+  groups: { title: string; href?: string; links: ServiceNavLink[] }[];
 };
 
+/** The three main categories, the way the menu shows them. */
+export const topCategories = () =>
+  serviceCategories.filter((c) => c.built && !c.parent);
+
+/** Sections that sit inside a main category (Film's pre-production etc.). */
+export const childCategories = (slug: string) =>
+  serviceCategories.filter((c) => c.built && c.parent === slug);
+
 export function serviceNav(): ServiceNavItem[] {
-  return serviceCategories.map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    summary: c.summary,
-    href: c.href,
-    image: c.image,
-    links: c.built
-      ? c.subs.map((s) => ({ name: s.short, href: subHref(c.slug, s.slug) }))
-      : (c.plannedSubs ?? []).map((name) => ({ name, href: c.href })),
-  }));
+  return topCategories().map((c) => {
+    const subLinks = (subs: SubService[]) =>
+      subs.map((s) => ({ name: s.short, href: subHref(c.slug, s.slug) }));
+    const byGroup = new Map<string, SubService[]>();
+    for (const s of c.subs) {
+      const g = s.group ?? c.gridTitle ?? "Films we make";
+      byGroup.set(g, [...(byGroup.get(g) ?? []), s]);
+    }
+    const groups = [...byGroup].map(([title, subs]) => ({
+      title,
+      links: subLinks(subs),
+    }));
+    const children = childCategories(c.slug);
+    if (children.length)
+      groups.push({
+        title: "Every stage, in-house",
+        links: children.map((k) => ({ name: k.short, href: k.href })),
+      });
+    return {
+      slug: c.slug,
+      title: c.title,
+      summary: c.summary,
+      href: c.href,
+      image: c.image,
+      groups,
+    };
+  });
 }
+
+/** Sub-pages with a hero clip cut from our own films (public/services/video). */
+const subVideos = new Set([
+  "tv-commercials",
+  "digital-commercials",
+  "brand-films",
+  "product-films",
+  "music-videos",
+  "social-media-video",
+  "animation",
+  "motion-graphics",
+  "visual-effects",
+]);
+for (const c of serviceCategories)
+  for (const s of c.subs)
+    if (!s.heroVideo && subVideos.has(s.slug))
+      s.heroVideo = `/services/video/${s.slug}.mp4`;

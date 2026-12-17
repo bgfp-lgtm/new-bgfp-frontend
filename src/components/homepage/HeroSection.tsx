@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion, Variants } from "framer-motion";
-import VideoComponent from "../VideoComponent";
+import { motion, type Variants } from "framer-motion";
+import HomeReel from "./HomeReel";
 
 export default function HeroSection({ data }: any) {
   // FIX: Only animate transform (y), never opacity.
@@ -30,14 +29,15 @@ export default function HeroSection({ data }: any) {
   };
 
   return (
-    <div className="h-[90vh] lg:h-screen w-full relative overflow-hidden bg-black">
+    <div className="h-[100svh] w-full relative overflow-hidden bg-black">
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
-        <VideoComponent url={data?.video?.url} poster={data?.poster?.url || data?.video?.previewUrl || "/bg.jpg"} />
+        <HomeReel />
       </div>
 
       {/* Cinematic Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black z-10" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35),transparent_70%)] z-10" />
 
       {/* Content Container — always opacity:1 for instant LCP */}
       <div className="absolute inset-0 flex items-center justify-center z-20">
@@ -60,7 +60,7 @@ export default function HeroSection({ data }: any) {
           {/* Main Title — visible in initial HTML, only y offset animates */}
           <motion.h1
             variants={itemVariants}
-            className="text-white text-5xl sm:text-7xl md:text-9xl font-black mb-6 tracking-tighter drop-shadow-xl"
+            className="font-display text-white text-5xl sm:text-7xl md:text-9xl font-bold mb-6 tracking-tight drop-shadow-xl"
           >
             {data?.title || "Limitless"}
           </motion.h1>
@@ -76,15 +76,11 @@ export default function HeroSection({ data }: any) {
       </div>
 
       {/* Scroll Indicator — CSS-only infinite animation */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-[fade-in_1s_1.5s_both]"
-      >
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-[fade-in_1s_1.5s_both]">
         <span className="text-white/50 text-[10px] uppercase tracking-[0.2em]">
           Scroll
         </span>
-        <div
-          className="w-[1px] h-16 bg-gradient-to-b from-white to-transparent animate-[scroll-bounce_2s_ease-in-out_infinite]"
-        />
+        <div className="w-[1px] h-16 bg-gradient-to-b from-white to-transparent animate-[scroll-bounce_2s_ease-in-out_infinite]" />
       </div>
 
       <style jsx>{`

@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { servicePath } from "@/data/servicePaths";
-import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import {
   BsArrowUpRight,
   BsCameraReels,
@@ -11,6 +11,11 @@ import {
   BsCodeSlash,
   BsMegaphone,
 } from "react-icons/bs";
+import {
+  serviceHighlights,
+  servicePath,
+  serviceTitle,
+} from "@/data/servicePaths";
 
 // Background clips cut from Birthgiver's own edits ("BGFP Edits"):
 // film  = behind the scenes on the BGFP London studio shoot,
@@ -39,7 +44,7 @@ const descriptionByPath: { [path: string]: string } = {
   "/marketing-strategy":
     "Grow your business with data-driven marketing and branding solutions. From brand identity and digital campaigns to content marketing, we help businesses replicate the success of leading brands.",
   "/software-development":
-    "Build a powerful digital presence with custom websites, apps, and software solutions tailored to your business needs. Our focus on UX, scalability, and performance ensures your brand stands out online.",
+    "Build a powerful digital presence with custom websites, apps, software and AI solutions tailored to your business needs, from AI assistants to automated workflows. Our focus on UX, scalability and performance helps your brand stand out online.",
 };
 
 const iconByPath: { [path: string]: React.ReactNode } = {
@@ -134,6 +139,8 @@ export default function Services({ data }: any) {
             const description = descriptionByPath[rawPath] || card.description;
             const icon = iconByPath[rawPath] || <BsCode className="w-5 h-5" />;
             const number = String(index + 1).padStart(2, "0");
+            const title = serviceTitle(rawPath, card.title);
+            const highlights = serviceHighlights[rawPath] ?? [];
 
             return (
               <motion.article
@@ -174,9 +181,21 @@ export default function Services({ data }: any) {
 
                 {/* Text */}
                 <div className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-8">
-                  <h3 className="text-2xl font-bold leading-tight text-white md:text-3xl">
-                    {card.title}
+                  <h3 className="font-display text-2xl font-bold leading-tight text-white md:text-3xl">
+                    {title}
                   </h3>
+                  {highlights.length > 0 && (
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/85 backdrop-blur-sm"
+                        >
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="mt-3 text-sm leading-relaxed text-gray-200/90 md:text-[15px]">
                     {description}
                   </p>
@@ -185,7 +204,7 @@ export default function Services({ data }: any) {
                     className="mt-6 inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors duration-300 hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {card.link?.name || "Learn More"}
-                    <span className="sr-only"> about {card.title}</span>
+                    <span className="sr-only"> about {title}</span>
                     <BsArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>

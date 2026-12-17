@@ -88,10 +88,16 @@ export default async function CategoryPage({ params }: Props) {
     "production-services",
     "post-production",
   ];
+  // Film links to its stages; a stage links back to Film and its sibling
+  // stages; Marketing and Software link to the other two main categories.
+  const parent = category.parent ? getCategory(category.parent) : undefined;
   const others = serviceCategories
-    .filter((c) =>
-      isFilm ? stageSlugs.includes(c.slug) : c.slug !== category.slug,
-    )
+    .filter((c) => {
+      if (c.slug === category.slug || !c.built) return false;
+      if (isFilm) return stageSlugs.includes(c.slug);
+      if (parent) return c.slug === parent.slug || c.parent === parent.slug;
+      return !c.parent;
+    })
     .map(toLink);
 
   return (
@@ -110,6 +116,7 @@ export default async function CategoryPage({ params }: Props) {
           }),
           breadcrumbJsonLd([
             { name: "Services", path: "/services" },
+            ...(parent ? [{ name: parent.title, path: parent.href }] : []),
             { name: category.title, path },
           ]),
         ]}
@@ -123,6 +130,7 @@ export default async function CategoryPage({ params }: Props) {
         crumbs={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },
+          ...(parent ? [{ name: parent.short, href: parent.href }] : []),
           { name: category.title },
         ]}
         floating={{
@@ -197,8 +205,10 @@ export default async function CategoryPage({ params }: Props) {
       {!isFilm && (
         <CategoryLinks
           categories={others}
-          eyebrow="More from Birthgiver"
-          title="Explore our other services"
+          eyebrow={parent ? parent.title : "More from Birthgiver"}
+          title={
+            parent ? "Every stage, in-house" : "Explore our other services"
+          }
         />
       )}
       <EnquiryCta topic={category.ctaTopic ?? "film"} />

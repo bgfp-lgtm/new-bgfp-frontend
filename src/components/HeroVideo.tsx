@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 
 /**
  * Hero background: the poster paints first (and is the LCP image), the
- * video only loads once the page has finished loading, on screens 768px and
- * up, and never for people on data saver or reduced motion.
+ * video only loads once the page has finished loading, and never for people
+ * on data saver or reduced motion. Clips are short and compressed, so phones
+ * get them too.
  */
 export default function HeroVideo({
   src,
@@ -25,7 +26,6 @@ export default function HeroVideo({
       connection?: { saveData?: boolean };
     };
     if (
-      window.innerWidth < 768 ||
       nav.connection?.saveData ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
