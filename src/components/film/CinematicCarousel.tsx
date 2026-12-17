@@ -112,7 +112,6 @@ export default function CinematicCarousel({ projects }: { projects: any[] }) {
                         alt={projectDisplayTitle(project)}
                         fill
                         className="object-cover"
-                        priority={index < 3}
                         sizes="(max-width: 768px) 90vw, 80vw"
                       />
                     ) : (
