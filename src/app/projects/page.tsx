@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
-import ProjectPage from "@/components/projectpage/ProjectPage";
-import { getGlobalData, getPageBySlug, getProject } from "@/data/loader";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import Link from "next/link";
+import CTASectionTwo from "@/components/CTASectionTwo";
+import CinemaHero from "@/components/cinema/CinemaHero";
+import type { Poster } from "@/components/cinema/PosterCylinder";
+import WorkCinema from "@/components/cinema/WorkCinema";
 import JsonLd from "@/components/JsonLd";
+import { getPageBySlug, getProject } from "@/data/loader";
+import {
+  type Project,
+  parseTitle,
+  projectKind,
+  projectSlug,
+} from "@/lib/projects";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("projects");
@@ -21,14 +31,50 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Projects() {
-  const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta?.[0];
-
   const { data } = await getProject();
+  const posters: Poster[] = ((data ?? []) as Project[])
+    .filter((p) => p.image?.url)
+    .map((p) => ({
+      title: parseTitle(p.title).name,
+      kind: projectKind(p),
+      href: `/projects/${projectSlug(p)}`,
+      image: p.image?.url as string,
+      link: p.link?.trim() || null,
+    }));
+
   return (
-    <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Projects", path: "/projects" }])} />
-      <ProjectPage cta={cta} projects={data} />
-    </div>
+    <main className="bg-black">
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Projects", path: "/projects" }])}
+      />
+      <CinemaHero
+        eyebrow="Our work"
+        title="Films that move."
+        text="Commercials, brand films and trailers, made by one team across the UK and India."
+        video="/home/work-desktop.mp4"
+        poster="/home/work-desktop.jpg"
+        mobileVideo="/home/work-mobile.mp4"
+        mobilePoster="/home/work-mobile.jpg"
+        crumbs={[{ name: "Home", href: "/" }, { name: "Our work" }]}
+        meta={[`${posters.length} films`, "London", "New Delhi"]}
+      >
+        <a
+          href="#reel"
+          className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-black transition-colors hover:bg-red-600 hover:text-white"
+        >
+          Enter the reel
+        </a>
+        <Link
+          href="/contact"
+          className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white"
+        >
+          Start a project
+        </Link>
+      </CinemaHero>
+      <div id="reel" className="scroll-mt-0">
+        <WorkCinema posters={posters} />
+      </div>
+      <CTASectionTwo />
+    </main>
   );
 }

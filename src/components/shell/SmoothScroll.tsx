@@ -17,7 +17,7 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       // Short, responsive glide: the page follows the wheel closely instead
       // of drifting on for a second after you stop (which felt like lag).
-      lerp: 0.16,
+      lerp: 0.12,
       smoothWheel: true,
       anchors: true,
     });
