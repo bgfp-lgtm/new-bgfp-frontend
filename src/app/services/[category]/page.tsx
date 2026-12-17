@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import CinemaHero from "@/components/cinema/CinemaHero";
+import FilmTypeIndex from "@/components/cinema/FilmTypeIndex";
+import StageSequence from "@/components/cinema/StageSequence";
 import FaqSection from "@/components/FaqSection";
 import FilmLinks from "@/components/film/FilmLinks";
 import LogoLoop from "@/components/homepage/LogoLoop";
@@ -100,8 +104,44 @@ export default async function CategoryPage({ params }: Props) {
     })
     .map(toLink);
 
+  const stage = (slug: string) => getCategory(slug);
+  const filmStages = [
+    {
+      title: "Idea & pre-production",
+      text: "Concept, script, storyboards, casting and locations: every decision made before a camera rolls.",
+      href: "/services/creative-development",
+      cta: `Explore ${stage("creative-development")?.short ?? "pre-production"}`,
+      video: "/services/video/creative-development.mp4",
+      poster: "/services/video/creative-development.jpg",
+    },
+    {
+      title: "Production",
+      text: "Direction, cinematography and crew, in our studios, on location or on green screen, in the UK and India.",
+      href: "/services/production-services",
+      cta: `Explore ${stage("production-services")?.short ?? "production"}`,
+      video: "/services/video/production-services.mp4",
+      poster: "/services/video/production-services.jpg",
+    },
+    {
+      title: "Post-production & VFX",
+      text: "Editing, colour, sound, visual effects, motion graphics and animation, finished in-house.",
+      href: "/services/post-production",
+      cta: `Explore ${stage("post-production")?.short ?? "post-production"}`,
+      video: "/services/video/post-production.mp4",
+      poster: "/services/video/post-production.jpg",
+    },
+    {
+      title: "Release",
+      text: "Cut-downs for every platform, then the marketing to get the film seen by the right people.",
+      href: "/services/marketing-strategy",
+      cta: "Explore marketing strategy",
+      video: "/services/video/social-media-video.mp4",
+      poster: "/services/video/social-media-video.jpg",
+    },
+  ];
+
   return (
-    <main className="bg-white">
+    <main className={isFilm ? "bg-black" : "bg-white"}>
       <JsonLd
         data={[
           serviceJsonLd({
@@ -121,44 +161,89 @@ export default async function CategoryPage({ params }: Props) {
           ]),
         ]}
       />
-      <ServiceHero
-        eyebrow={category.title}
-        heading={category.heroHeading}
-        text={category.heroText}
-        image={category.image}
-        video={category.heroVideo}
-        crumbs={[
-          { name: "Home", href: "/" },
-          { name: "Services", href: "/services" },
-          ...(parent ? [{ name: parent.short, href: parent.href }] : []),
-          { name: category.title },
-        ]}
-        floating={{
-          label: isFilm ? "We make" : "We offer",
-          items: category.subs.slice(0, 5).map((s) => s.short),
-        }}
-      />
+      {isFilm ? (
+        <>
+          <CinemaHero
+            eyebrow="End-to-end film production"
+            title="From first idea to final frame."
+            text={category.heroText}
+            video="/home/film-desktop.mp4"
+            poster="/home/film-desktop.jpg"
+            mobileVideo="/home/film-mobile.mp4"
+            mobilePoster="/home/film-mobile.jpg"
+            crumbs={[
+              { name: "Home", href: "/" },
+              { name: "Services", href: "/services" },
+              { name: category.short },
+            ]}
+            meta={["Concept", "Shoot", "Post", "Release"]}
+          >
+            <Link
+              href="/contact?topic=film"
+              className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-black transition-colors hover:bg-red-600 hover:text-white"
+            >
+              Start a project
+            </Link>
+            <Link
+              href="/projects"
+              className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white"
+            >
+              Watch our work
+            </Link>
+          </CinemaHero>
+          <StageSequence
+            eyebrow="Every stage, in-house"
+            title="Idea to screen."
+            stages={filmStages}
+          />
+          <FilmTypeIndex
+            eyebrow="What we make"
+            title="Every kind of film."
+            items={category.subs.map((s) => ({
+              title: s.short,
+              summary: s.summary,
+              href: `/services/${category.slug}/${s.slug}`,
+              image: s.image,
+              video: s.heroVideo,
+            }))}
+          />
+        </>
+      ) : (
+        <ServiceHero
+          eyebrow={category.title}
+          heading={category.heroHeading}
+          text={category.heroText}
+          image={category.image}
+          video={category.heroVideo}
+          crumbs={[
+            { name: "Home", href: "/" },
+            { name: "Services", href: "/services" },
+            ...(parent ? [{ name: parent.short, href: parent.href }] : []),
+            { name: category.title },
+          ]}
+          floating={{
+            label: isFilm ? "We make" : "We offer",
+            items: category.subs.slice(0, 5).map((s) => s.short),
+          }}
+        />
+      )}
       <Intro
         title={category.introTitle ?? "Every film starts with a reason."}
         paragraphs={category.intro}
       />
-      <SubServiceGrid
-        categorySlug={category.slug}
-        subs={category.subs}
-        eyebrow={category.gridEyebrow}
-        title={category.gridTitle}
-      />
-      <Process
-        steps={category.process ?? filmProcess}
-        heading={category.processHeading}
-      />
-      {isFilm && (
-        <CategoryLinks
-          categories={others}
-          eyebrow="Every stage, in-house"
-          title="From first idea to final frame"
-          text="Pre-production, production and post-production, handled by one team. Each stage is also available on its own."
-        />
+      {!isFilm && (
+        <>
+          <SubServiceGrid
+            categorySlug={category.slug}
+            subs={category.subs}
+            eyebrow={category.gridEyebrow}
+            title={category.gridTitle}
+          />
+          <Process
+            steps={category.process ?? filmProcess}
+            heading={category.processHeading}
+          />
+        </>
       )}
       {category.why && (
         <WhyUs items={category.why} heading={category.whyHeading} />
