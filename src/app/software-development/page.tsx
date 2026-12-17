@@ -17,6 +17,8 @@ import type { Metadata } from "next";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import WorkShowcase from "@/components/work/WorkShowcase";
+import { softwareCategories } from "@/data/workShowcase";
 import { softwareFaqs } from "@/data/faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -182,6 +184,8 @@ export default async function SoftwareDevelopmentPage() {
           </div>
         </div>
       </section>
+
+      <WorkShowcase categories={softwareCategories} eyebrow="Software & Web Case Studies" />
 
       {/* --- 4. Our Latest Projects --- */}
       <CinematicCarousel projects={projects} />
