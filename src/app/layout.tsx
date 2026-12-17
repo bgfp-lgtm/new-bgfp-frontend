@@ -7,6 +7,9 @@ import Footer from "@/components/layouts/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getGlobalData } from "@/data/loader";
 import JsonLd from "@/components/JsonLd";
+import FilmGrain from "@/components/shell/FilmGrain";
+import ScrollProgress from "@/components/shell/ScrollProgress";
+import SmoothScroll from "@/components/shell/SmoothScroll";
 import {
   BUSINESS,
   organizationJsonLd,
@@ -56,12 +59,13 @@ export default async function RootLayout({
       <body className={`antialiased ${dmSans.className}`}>
         {/* Site-wide entity graph: one Organization every page links to. */}
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <div className="overflow-x-hidden lg:overflow-x-visible">
-          <Header data={headerData} />
-        </div>
+        <SmoothScroll />
+        <ScrollProgress />
+        <Header data={headerData} />
         {children}
         <Footer />
         <WhatsAppButton />
+        <FilmGrain />
       </body>
     </html>
   );
