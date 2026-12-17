@@ -149,24 +149,16 @@ html.lenis body {
 .film-grain {
   pointer-events: none;
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 60;
   background-image: url("/noise.svg");
   background-size: 180px 180px;
-  opacity: 0.06;
+  opacity: 0.05;
   mix-blend-mode: overlay;
-  animation: film-grain 1.2s steps(6) infinite;
 }
-@keyframes film-grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, 3%); }
-  80% { transform: translate(3%, -1%); }
-  100% { transform: translate(0, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .film-grain { animation: none; }
+/* Static grain, desktop only: a moving full-screen overlay costs frames. */
+@media (max-width: 767px) {
+  .film-grain { display: none; }
 }
 
 ::selection {

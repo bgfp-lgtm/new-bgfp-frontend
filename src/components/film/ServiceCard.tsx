@@ -8,9 +8,11 @@ import { submitEnquiry } from "@/lib/submitEnquiry";
 export default function ServiceCard({
   service,
   imageUrl,
+  index,
 }: {
   service: any;
-  imageUrl: string | null;
+  imageUrl: string | null | undefined;
+  index?: number;
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -81,45 +83,48 @@ export default function ServiceCard({
   return (
     <>
       {/* --- SERVICE CARD UI --- */}
-      <div className="group relative bg-white h-full flex flex-col p-8 md:p-10 transition-all duration-500 hover:z-10 shadow-sm hover:shadow-md border border-zinc-100/50">
-        {/* 1. IMAGE */}
-        <div className="relative w-full mb-6 overflow-hidden bg-zinc-50 rounded-lg aspect-video">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] transition-colors duration-500 hover:border-white/20 hover:bg-white/[0.05]">
+        <div className="relative h-[240px] w-full overflow-hidden md:h-[300px]">
           {imageUrl ? (
             <Image
               src={imageUrl}
               alt={service.title}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-zinc-300 text-sm font-mono border border-zinc-100">
-              IMAGE NOT FOUND
-            </div>
+            <div className="h-full w-full bg-neutral-900" />
           )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-30 transition-opacity duration-700 group-hover:opacity-60" />
+          {typeof index === "number" && (
+            <span className="absolute left-6 top-6 rounded-md border border-white/20 bg-black/30 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-white/80 backdrop-blur-md">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          )}
+          <h3 className="absolute inset-x-6 bottom-5 text-2xl font-bold tracking-tight text-white transition-transform duration-700 ease-out group-hover:-translate-y-1 md:inset-x-8 md:text-3xl">
+            {service.title}
+          </h3>
         </div>
 
-        {/* 2. TITLE */}
-        <h3 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-6 tracking-tight">
-          {service.title}
-        </h3>
-
-        {/* 3. DESCRIPTION */}
-        <p className="text-zinc-500 text-base leading-relaxed mb-8 flex-grow">
-          {service.description}
-        </p>
-
-        {/* 4. BUTTON (Main Card) */}
-        <div className="mt-auto w-full">
+        <div className="flex flex-1 flex-col p-6 md:p-8">
+          <p className="mb-8 flex-grow text-base leading-relaxed text-white/60">
+            {service.description}
+          </p>
           <button
+            type="button"
             onClick={() => toggleModal(true)}
-            className="group/btn flex items-center justify-center gap-3 w-full py-5 rounded-2xl font-bold uppercase tracking-widest text-md transition-all duration-300 cursor-pointer bg-transparent border border-red-600 text-red-600 hover:bg-red-600 hover:text-white hover:shadow-lg hover:-translate-y-1"
+            className="group/btn inline-flex w-full items-center justify-between rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-semibold text-black transition-colors duration-300 hover:bg-red-600 hover:text-white"
           >
             <span>Start Project</span>
-            <FaArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:bg-white group-hover/btn:text-black">
+              <FaArrowRight className="h-3.5 w-3.5" />
+            </span>
           </button>
         </div>
-      </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
+      </article>
 
       {/* --- MODAL / POPUP --- */}
       {isModalOpen && (

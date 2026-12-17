@@ -29,14 +29,14 @@ export const serviceCardImages: Record<string, string> = {
   "SEO for Films & Video": c("seo-video"),
   "Social Media Campaigns & Community Engagement": c("social-media"),
   // Software & development
-  "Web Development": c("web-development"),
-  "Mobile App Development": c("mobile-app"),
-  "ERP & CRM Solutions": c("erp-crm"),
-  "API Development & Integration": c("api-integration"),
-  "Cloud Solutions & Deployment": c("cloud-deployment"),
-  "E-Commerce Platforms": c("ecommerce"),
-  "Automation & Workflow Tools": c("automation"),
-  "UI/UX Design & Prototyping": c("ui-ux"),
+  "Web Development": c("sw-web-development"),
+  "Mobile App Development": c("sw-mobile-app"),
+  "ERP & CRM Solutions": c("sw-erp-crm"),
+  "API Development & Integration": c("sw-api-integration"),
+  "Cloud Solutions & Deployment": c("sw-cloud-deployment"),
+  "E-Commerce Platforms": c("sw-ecommerce"),
+  "Automation & Workflow Tools": c("sw-automation"),
+  "UI/UX Design & Prototyping": c("sw-ui-ux"),
 };
 
 export function cardImageFor(title: string | undefined): string | undefined {

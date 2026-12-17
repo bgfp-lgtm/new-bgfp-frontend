@@ -63,7 +63,6 @@ export default function VideoComponent({ url, poster, lazy = false }: Props) {
           fill
           priority
           sizes="100vw"
-          unoptimized
           className={`object-cover z-0 transition-opacity duration-700 ${isMounted && !isMobile && isVisible ? "opacity-0" : "opacity-100"
             }`}
         />

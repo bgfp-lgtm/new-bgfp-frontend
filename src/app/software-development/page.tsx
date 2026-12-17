@@ -1,22 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  getPageBySlug,
-  getGlobalData,
-  getHomepageQuery,
-  getProject,
-} from "@/data/loader";
+import { getPageBySlug, getGlobalData, getHomepageQuery } from "@/data/loader";
 import { getStrapiMedia } from "@/lib/utils";
 import { cardImageFor } from "@/data/serviceCardImages";
 import { FaCode } from "react-icons/fa";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
-import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
+import ServicesPanel from "@/components/film/ServicesPanel";
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import HeroVideo from "@/components/HeroVideo";
 import WorkShowcase from "@/components/work/WorkShowcase";
 import { softwareCategories } from "@/data/workShowcase";
 import { softwareFaqs } from "@/data/faqs";
@@ -42,25 +38,25 @@ export default async function SoftwareDevelopmentPage() {
   // 2. Fetch Data for Hero
   const pageResponse = await getPageBySlug("software-development");
   const pageBlock = pageResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.software"
+    (block: any) => block.__component === "blocks.software",
   );
   const herosection = pageBlock?.herosection;
 
   // 3. Fetch Data for Services Grid
   const servicesResponse = await getPageBySlug("services");
   const serviceBlock = servicesResponse?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.service"
+    (block: any) => block.__component === "blocks.service",
   );
 
   const softwareServiceData = serviceBlock?.services?.find(
-    (service: any) => service.href === "/software-development"
+    (service: any) => service.href === "/software-development",
   );
   const subServices = softwareServiceData?.subServices || [];
 
   // 4. Fetch Homepage Data for Brands
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
-    (block: any) => block.__component === "homepage.collaborations"
+    (block: any) => block.__component === "homepage.collaborations",
   );
 
   const logos =
@@ -69,9 +65,6 @@ export default async function SoftwareDevelopmentPage() {
       alt: brand.name,
       title: brand.name,
     })) || [];
-
-  // 5. Fetch Projects Data
-  const { data: projects } = await getProject();
 
   // Fallback values
   const heroTitle = herosection?.title || "Software & Development";
@@ -106,17 +99,7 @@ export default async function SoftwareDevelopmentPage() {
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={heroPoster}
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-90"
-          >
-            {heroVideo && <source src={heroVideo} type="video/mp4" />}
-          </video>
+          <HeroVideo src={heroVideo} poster={heroPoster} className="opacity-90" />
           {/* Gradient for text readability */}
           <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
@@ -142,53 +125,37 @@ export default async function SoftwareDevelopmentPage() {
         </div>
       </section>
 
-      {/* --- 2. Engineering Services --- */}
-      {/* UPDATED: py-24 -> py-10 to match Film Page */}
-      <section className="relative w-full py-10 bg-white">
-        <div className="max-w-screen-2xl mx-auto">
-          {/* Section Header */}
-          {/* UPDATED: mb-16 -> mb-12 and pb-8 -> pb-10 */}
-          <div className="flex flex-col px-6 md:flex-row justify-between items-end mb-12 border-b border-zinc-200 pb-10">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-2">
-                {softwareServiceData?.title || "Core Competencies"}
-              </h2>
-              <p className="text-zinc-500 font-medium">
-                Agnostic stack focus on performance, security, and scalability.
-              </p>
-            </div>
-            <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-zinc-100 rounded-full">
-              <FaCode className="text-zinc-400" />
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">
-                Full Stack
-              </span>
-            </div>
-          </div>
+      <WorkShowcase
+        categories={softwareCategories}
+        eyebrow="Software & Web Case Studies"
+      />
 
-          {/* The Grid: 2 Columns with Gap */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-gray-100 p-5 w-full items-stretch">
-            {subServices.map((service: any, index: number) => {
-              const imageUrl =
-                cardImageFor(service.title) ??
-                getStrapiMedia(service.image?.url);
-
-              // 2. USE THE POPUP COMPONENT HERE
-              return (
-                <ServiceCard
-                  key={service.id || index}
-                  service={service}
-                  imageUrl={imageUrl}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <WorkShowcase categories={softwareCategories} eyebrow="Software & Web Case Studies" />
-
-      {/* --- 4. Our Latest Projects --- */}
-      <CinematicCarousel projects={projects} />
+      {/* --- What we offer (dark panel, matches Featured Projects) --- */}
+      <ServicesPanel
+        title={softwareServiceData?.title || "Core Competencies"}
+        subtitle={
+          "Agnostic stack focus on performance, security, and scalability."
+        }
+        badge={
+          <>
+            <FaCode className="h-3.5 w-3.5" />
+            <span className="text-xs font-bold uppercase tracking-widest">
+              Full Stack
+            </span>
+          </>
+        }
+      >
+        {subServices.map((service: any, index: number) => (
+          <ServiceCard
+            key={service.id || index}
+            service={service}
+            index={index}
+            imageUrl={
+              cardImageFor(service.title) ?? getStrapiMedia(service.image?.url)
+            }
+          />
+        ))}
+      </ServicesPanel>
 
       {/* --- 3. Our Brands (Collaborative Partners) --- */}
       {logos.length > 0 && (
