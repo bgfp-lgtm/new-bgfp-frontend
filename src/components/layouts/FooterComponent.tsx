@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { BsInstagram, BsLinkedin, BsTiktok } from "react-icons/bs";
 import Image from "next/image";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import CityClocks from "@/components/shell/CityClocks";
 
 export default function FooterComponent({ data }: any) {
   // Map social icons to the component array
@@ -219,6 +220,22 @@ export default function FooterComponent({ data }: any) {
           </div>
 
           <div className="text-right">{data?.rights}</div>
+        </div>
+
+        {/* Giant wordmark and studio clocks */}
+        <div className="mt-16 overflow-hidden" aria-hidden="true">
+          <motion.div
+            initial={{ y: "60%", opacity: 0 }}
+            whileInView={{ y: "0%", opacity: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="select-none whitespace-nowrap bg-gradient-to-b from-white to-white/30 bg-clip-text text-center text-[17.5vw] font-bold leading-[0.85] tracking-tighter text-transparent lg:text-[15.5vw] 2xl:text-[250px]"
+          >
+            Birthgiver
+          </motion.div>
+        </div>
+        <div className="mt-10 border-t border-white/5 pt-8">
+          <CityClocks />
         </div>
       </div>
     </motion.footer>
