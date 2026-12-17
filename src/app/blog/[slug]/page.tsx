@@ -6,14 +6,14 @@ import {
   FaArrowLeft,
   FaCalendar,
   FaImage,
-  FaShare,
   FaTag,
   FaUser,
 } from "react-icons/fa";
 import Markdown, { type Components } from "react-markdown";
+import ShareButton from "@/components/blog/ShareButton";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import JsonLd from "@/components/JsonLd";
-import { getBlogBySlug, getGlobalData } from "@/data/loader";
+import { getBlogBySlug } from "@/data/loader";
 import {
   blogPostingJsonLd,
   breadcrumbJsonLd,
@@ -104,9 +104,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
 
-  const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta?.[0];
-
   const { data } = await getBlogBySlug(slug);
   const post = data?.[0];
   if (!post) return notFound();
@@ -157,7 +154,7 @@ export default async function BlogDetailPage({ params }: Props) {
           <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
             {/* Featured Image */}
             <div className="relative aspect-video max-h-[640px] w-full overflow-hidden bg-zinc-200">
-              {post.image && post.image.url ? (
+              {post.image?.url ? (
                 <>
                   <Image
                     width={1200}
@@ -193,7 +190,10 @@ export default async function BlogDetailPage({ params }: Props) {
                 <div className="flex items-center gap-2 text-gray-500">
                   <FaUser className="w-4 h-4" />
                   <span>
-                    By {post.by || "bgfp@birthgiverfilmproduction.com"}
+                    By{" "}
+                    {post.by && post.by !== "BGFP"
+                      ? post.by
+                      : "Birthgiver Film Productions"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-gray-500">
@@ -210,10 +210,10 @@ export default async function BlogDetailPage({ params }: Props) {
                   <FaTag className="w-4 h-4" />
                   <span>{post.category || "Insights"}</span>
                 </div>
-                <button className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors duration-200 ml-auto">
-                  <FaShare className="w-4 h-4" />
-                  <span>Share</span>
-                </button>
+                <ShareButton
+                  title={post.title}
+                  className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors duration-200 ml-auto"
+                />
               </div>
 
               {/* Post Content */}
@@ -234,10 +234,11 @@ export default async function BlogDetailPage({ params }: Props) {
                     <span>Back to All Posts</span>
                   </Link>
 
-                  <button className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors duration-200 font-medium">
-                    <FaShare className="w-4 h-4" />
-                    <span>Share Article</span>
-                  </button>
+                  <ShareButton
+                    title={post.title}
+                    label="Share Article"
+                    className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors duration-200 font-medium"
+                  />
                 </div>
               </div>
             </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { movedFilmService } from "@/data/services";
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -8,6 +7,7 @@ import ProjectGrid from "@/components/film/ProjectGrid";
 import JsonLd from "@/components/JsonLd";
 import { getFilmPage } from "@/data/filmPages";
 import { getProjectList } from "@/data/loader";
+import { movedFilmService } from "@/data/services";
 import {
   type Project,
   parseTitle,
@@ -192,6 +192,61 @@ export default async function ProjectDetailPage({ params }: Props) {
           </dl>
         </div>
       </div>
+
+      <section
+        aria-labelledby="how-we-make"
+        className="max-w-6xl mx-auto px-4 md:px-8 pb-16"
+      >
+        <h2 id="how-we-make" className="text-2xl font-bold text-white mb-3">
+          How we make a {kind.toLowerCase()}
+        </h2>
+        <p className="text-zinc-400 leading-relaxed max-w-3xl mb-8">
+          Every film we make runs through the same four stages, handled by one
+          team across the UK and India, so the idea that was approved is the
+          film that is delivered.
+        </p>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              n: "01",
+              href: "/services/creative-development",
+              t: "Idea & pre-production",
+              d: "Concept, script, storyboards, casting and locations.",
+            },
+            {
+              n: "02",
+              href: "/services/production-services",
+              t: "Production",
+              d: "Direction, cinematography and crew, on location or in studio.",
+            },
+            {
+              n: "03",
+              href: "/services/post-production",
+              t: "Post-production & VFX",
+              d: "Editing, colour, sound, visual effects and motion graphics.",
+            },
+            {
+              n: "04",
+              href: "/services/marketing-strategy",
+              t: "Release",
+              d: "Cut-downs for every channel and a plan to get it seen.",
+            },
+          ].map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="block h-full rounded-xl border border-white/10 p-5 transition-colors hover:border-red-600"
+              >
+                <span className="font-mono text-xs text-red-500">{s.n}</span>
+                <span className="mt-2 block font-semibold text-white">
+                  {s.t}
+                </span>
+                <span className="mt-1 block text-sm text-zinc-400">{s.d}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <ProjectGrid projects={related} heading="More of our work" />
       <CTASectionTwo />

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { filmPages } from "@/data/filmPages";
-import { builtCategories, movedFilmService, subHref } from "@/data/services";
 import { getBlogs, getProject } from "@/data/loader";
+import { builtCategories, movedFilmService, subHref } from "@/data/services";
 import {
   type Project as CmsProject,
   projectDisplayTitle,

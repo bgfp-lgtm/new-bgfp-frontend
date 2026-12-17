@@ -53,6 +53,25 @@ export const BUSINESS = {
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const FOUNDER_ID = `${SITE_URL}/about-us#bhaway-mehta`;
+
+/** The studio's founder, as named on the About page. */
+export function founderJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: "Bhaway Mehta",
+    jobTitle: "Founder & Creative Producer",
+    url: `${SITE_URL}/about-us`,
+    worksFor: { "@id": ORG_ID },
+    knowsAbout: [
+      "Film production",
+      "TV commercial production",
+      "Creative producing",
+    ],
+  };
+}
 
 const AREA_SERVED = BUSINESS.markets.map((m) => ({
   "@type": "Country",
@@ -235,14 +254,28 @@ export function organizationJsonLd() {
     },
     openingHours: BUSINESS.openingHours,
     areaServed: AREA_SERVED,
+    founder: { "@id": FOUNDER_ID },
     knowsAbout: [
+      "End-to-end film production",
       "Film production",
       "Video production",
+      "TV commercial production",
+      "Digital commercials",
+      "Brand films",
       "Corporate video",
-      "Commercials",
+      "Feature films",
       "Documentaries",
+      "Music videos",
+      "Visual effects",
+      "Animation",
+      "AI video production",
+      "AI solutions",
+      "AI agents",
+      "Business automation",
       "Video marketing",
       "Marketing strategy",
+      "Digital advertising",
+      "Social media marketing",
       "Website development",
       "Software development",
     ],

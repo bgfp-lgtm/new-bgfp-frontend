@@ -43,15 +43,87 @@ const strapiCoverOverrides: Record<string, string> = {
     "/blog/corporate-interview-shoot.jpg",
 };
 
+/** Drops everything up to and including the nth "---" rule. */
+const afterRule = (content: string, n: number) => {
+  const parts = content.split(/\n\s*---\s*\n/);
+  return parts.length > n ? parts.slice(n).join("\n\n---\n\n") : content;
+};
+
+/**
+ * Older Strapi posts with weak or over-long titles, short descriptions, or a
+ * body that repeats the title and intro. Fixed here because the CMS is not
+ * edited from this codebase. Keyed by slug.
+ */
+const strapiPostOverrides: Record<
+  string,
+  {
+    title?: string;
+    metaTitle?: string;
+    subtitle?: string;
+    content?: (content: string) => string;
+  }
+> = {
+  "marketing-strategy": {
+    title: "5 Ways a Smart Video Strategy Can Boost Your UK Business Revenue",
+    metaTitle: "5 Ways Video Strategy Boosts UK Business Revenue",
+    subtitle:
+      "See how a tailored video marketing strategy can help your UK business grow, with five practical ways to turn video content into measurable income.",
+    content: (c) => afterRule(c, 2),
+  },
+  "software-and-website-development": {
+    title:
+      "How Software & Website Development Can Transform Your Business Growth",
+    metaTitle: "How Software & Websites Transform Business Growth",
+    subtitle:
+      "How custom software, websites, automation and video integration help UK businesses reach the right audience and turn visitors into customers.",
+    content: (c) => afterRule(c, 2),
+  },
+  "why-your-uk-brand-needs-a-full-service-film-production-partner": {
+    title: "Why Your UK Brand Needs a Full-Service Film Production Partner",
+    metaTitle: "Why UK Brands Need a Full-Service Film Production Partner",
+    content: (c) => afterRule(c, 1),
+  },
+  "what-s-the-real-cost-of-a-corporate-video-in-the-uk-2025-insights": {
+    metaTitle: "Corporate Video Cost in the UK: Real Price Ranges",
+    // The CMS body is plain text: restore its section headings.
+    content: (c) =>
+      c
+        .split("\n")
+        .slice(3)
+        .map((line) =>
+          [
+            "Why Your Business Can't Afford to Ignore Video",
+            "What Can You Expect to Pay? A Realistic Price Range",
+            "What Actually Drives the Price Up or Down?",
+            "Remember, the Lowest Price Can Be the Biggest Risk",
+            "A Glimpse at a Project in Action",
+            "The Takeaway",
+          ].includes(line.trim())
+            ? `## ${line.trim()}`
+            : line,
+        )
+        // Single line breaks would merge every paragraph into one.
+        .join("\n\n"),
+  },
+};
+
 // biome-ignore lint/suspicious/noExplicitAny: Strapi entry shape
 const withCoverOverride = (post: any) => {
   const url = post?.slug && strapiCoverOverrides[post.slug];
-  return url
-    ? {
-        ...post,
-        image: { ...post.image, url, absoluteUrl: `${SITE_URL}${url}` },
-      }
-    : post;
+  const fix = post?.slug ? strapiPostOverrides[post.slug] : undefined;
+  return {
+    ...post,
+    ...(url && {
+      image: { ...post.image, url, absoluteUrl: `${SITE_URL}${url}` },
+    }),
+    ...(fix?.title && { title: fix.title }),
+    ...(fix?.metaTitle && { metaTitle: fix.metaTitle }),
+    ...(fix?.subtitle && { subtitle: fix.subtitle }),
+    ...(fix?.content &&
+      typeof post?.content === "string" && {
+        content: fix.content(post.content),
+      }),
+  };
 };
 
 const byNewest = (a: { date?: string }, b: { date?: string }) =>

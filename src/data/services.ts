@@ -967,7 +967,7 @@ export const serviceCategories: ServiceCategory[] = [
           "For a commercial it's often two to four weeks. Longer films need more time. We'll give you a schedule at the start.",
       },
     ],
-    seoTitle: "Creative Development & Pre-Production UK & India | Birthgiver",
+    seoTitle: "Creative & Pre-Production Services UK & India | Birthgiver",
     seoDescription:
       "Creative development and pre-production for film and video: concepts, scripts, storyboards, casting, locations and production planning.",
   },
@@ -1206,6 +1206,24 @@ export function movedFilmService(oldSlug: string): string | null {
 /** All permanent redirects from the old service URLs (used by next.config). */
 export function serviceRedirects() {
   const out = [
+    // Common guesses at page addresses, so visitors and old links land well.
+    ...[
+      ["/about", "/about-us"],
+      ["/team", "/about-us"],
+      ["/our-story", "/about-us"],
+      ["/portfolio", "/projects"],
+      ["/work", "/projects"],
+      ["/our-work", "/projects"],
+      ["/showreel", "/projects"],
+      ["/contact-us", "/contact"],
+      ["/journal", "/blog"],
+      ["/career", "/careers"],
+      ["/jobs", "/careers"],
+    ].map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    })),
     {
       source: "/film-production",
       destination: "/services/film-video-production",

@@ -12,7 +12,7 @@ import {
   projectKind,
   projectSlug,
 } from "@/lib/projects";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("projects");
@@ -45,7 +45,27 @@ export default async function Projects() {
   return (
     <main className="bg-black">
       <JsonLd
-        data={breadcrumbJsonLd([{ name: "Projects", path: "/projects" }])}
+        data={[
+          breadcrumbJsonLd([{ name: "Projects", path: "/projects" }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${SITE_URL}/projects#page`,
+            url: `${SITE_URL}/projects`,
+            name: "Our work: films by Birthgiver Film Productions",
+            about: { "@id": ORG_ID },
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: posters.length,
+              itemListElement: posters.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `${SITE_URL}${p.href}`,
+                name: `${p.title}, ${p.kind}`,
+              })),
+            },
+          },
+        ]}
       />
       <CinemaHero
         eyebrow="Our work"

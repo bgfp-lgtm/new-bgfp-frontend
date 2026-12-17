@@ -9,8 +9,8 @@ import FilmLinks from "@/components/film/FilmLinks";
 import ProjectGrid from "@/components/film/ProjectGrid";
 import JsonLd from "@/components/JsonLd";
 import { filmPages, getFilmPage } from "@/data/filmPages";
-import { movedFilmService } from "@/data/services";
 import { getProjectList } from "@/data/loader";
+import { movedFilmService } from "@/data/services";
 import { type Project, projectImage, projectService } from "@/lib/projects";
 import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
@@ -60,7 +60,10 @@ export default async function FilmSubPage({ params }: Props) {
       : "/bg.jpg";
 
   const crumbs = [
-    { name: "Film & Video Production", path: "/services/film-video-production" },
+    {
+      name: "Film & Video Production",
+      path: "/services/film-video-production",
+    },
     ...(parent
       ? [{ name: parent.h1, path: `/film-production/${parent.slug}` }]
       : []),

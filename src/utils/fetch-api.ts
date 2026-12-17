@@ -33,7 +33,7 @@ export async function fetchAPI(url: string, options: FetchAPIOptions) {
       throw new Error(errorMessage);
     }
 
-    if (contentType && contentType.includes("application/json")) {
+    if (contentType?.includes("application/json")) {
       return await response.json();
     } else {
       return { status: response.status, statusText: response.statusText };
@@ -44,7 +44,7 @@ export async function fetchAPI(url: string, options: FetchAPIOptions) {
     // Provide more specific error messages
     if (error instanceof TypeError && error.message.includes("fetch")) {
       throw new Error(
-        "Network error: Unable to connect to the server. Please check your internet connection."
+        "Network error: Unable to connect to the server. Please check your internet connection.",
       );
     }
 
@@ -53,7 +53,7 @@ export async function fetchAPI(url: string, options: FetchAPIOptions) {
     }
 
     throw new Error(
-      `An unexpected error occurred while making ${method} request.`
+      `An unexpected error occurred while making ${method} request.`,
     );
   }
 }

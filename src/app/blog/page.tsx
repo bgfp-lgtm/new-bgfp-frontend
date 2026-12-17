@@ -1,19 +1,18 @@
-import React from "react";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { getBlogs, getGlobalData } from "@/data/loader";
+import Link from "next/link";
 
 import {
-  FaUser,
-  FaCalendar,
-  FaTag,
-  FaImage,
   FaArrowRight,
+  FaCalendar,
+  FaImage,
+  FaTag,
+  FaUser,
 } from "react-icons/fa";
 import CTASectionTwo from "@/components/CTASectionTwo";
-import type { Metadata } from "next";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import { getBlogs } from "@/data/loader";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   // The `blog` content type has no Strapi `seo` component.
@@ -27,9 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogPage() {
   const posts: any[] = (await getBlogs())?.data ?? [];
-
-  const globalresponse = await getGlobalData();
-  const cta = globalresponse?.data?.cta?.[0];
 
   // Separate featured post (first post) from regular posts
   const featuredPost = posts[0];
@@ -81,7 +77,7 @@ export default async function BlogPage() {
               >
                 {/* Featured Post Image */}
                 <div className="relative aspect-video w-full overflow-hidden bg-zinc-200 lg:aspect-auto lg:min-h-[460px]">
-                  {featuredPost.image && featuredPost.image.url ? (
+                  {featuredPost.image?.url ? (
                     <Image
                       fill
                       priority
@@ -115,7 +111,7 @@ export default async function BlogPage() {
                       <span>
                         {new Date(featuredPost.date).toLocaleDateString(
                           "en-GB",
-                          { month: "long", day: "numeric", year: "numeric" }
+                          { month: "long", day: "numeric", year: "numeric" },
                         )}
                       </span>
                     </div>
@@ -134,14 +130,14 @@ export default async function BlogPage() {
 
                   {/* Read More Button (UPDATED) */}
                   {/* Changed rounded-md to rounded-lg to match consistent card styling */}
-                  <button
+                  <span
                     className="cursor-pointer group/btn inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold uppercase tracking-widest text-xs transition-all duration-300 
                     bg-transparent border border-red-600 text-red-600 
                     hover:bg-red-600 hover:text-white hover:shadow-lg hover:-translate-y-1"
                   >
                     <span>Read More</span>
                     <FaArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-1" />
-                  </button>
+                  </span>
                 </div>
               </Link>
             </div>
@@ -171,7 +167,7 @@ export default async function BlogPage() {
                   >
                     {/* Post Image */}
                     <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-zinc-200">
-                      {post.image && post.image.url ? (
+                      {post.image?.url ? (
                         <Image
                           fill
                           sizes="(min-width: 768px) 50vw, 100vw"
@@ -200,14 +196,14 @@ export default async function BlogPage() {
                       {/* Read More Button (UPDATED) */}
                       {/* Changed rounded-md to rounded-lg */}
                       <div className="mt-auto mb-6">
-                        <button
+                        <span
                           className="cursor-pointer group/btn inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold uppercase tracking-widest text-xs transition-all duration-300 
                           bg-transparent border border-red-600 text-red-600 
                           hover:bg-red-600 hover:text-white hover:shadow-lg hover:-translate-y-1"
                         >
                           <span>Read More</span>
                           <FaArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-1" />
-                        </button>
+                        </span>
                       </div>
 
                       {/* Post Metadata */}

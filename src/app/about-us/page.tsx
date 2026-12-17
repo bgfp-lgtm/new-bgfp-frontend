@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import AboutUs from "@/components/aboutpage/AboutUs";
 import JsonLd from "@/components/JsonLd";
 import { getGlobalData, getPageBySlug } from "@/data/loader";
-import { breadcrumbJsonLd, buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildMetadata,
+  FOUNDER_ID,
+  founderJsonLd,
+  ORG_ID,
+  SITE_URL,
+} from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("about");
@@ -53,7 +60,9 @@ export default async function About() {
             "@type": "AboutPage",
             url: `${SITE_URL}/about-us`,
             about: { "@id": ORG_ID },
+            mentions: { "@id": FOUNDER_ID },
           },
+          founderJsonLd(),
           breadcrumbJsonLd([{ name: "About Us", path: "/about-us" }]),
         ]}
       />

@@ -1,17 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ServicesDirectory from "@/components/services/ServicesDirectory";
+import { FaArrowDown, FaArrowRight } from "react-icons/fa";
 import CTASection from "@/components/CTASection";
-import { FaArrowRight, FaArrowDown } from "react-icons/fa";
-import { getGlobalData, getPageBySlug, getHomepageQuery } from "@/data/loader";
-import LogoLoop from "@/components/homepage/LogoLoop";
-import { getStrapiMedia } from "@/lib/utils";
-import NewsletterSection from "@/components/NewsletterSection";
-import type { Metadata } from "next";
-import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
-import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import LogoLoop from "@/components/homepage/LogoLoop";
+import JsonLd from "@/components/JsonLd";
+import NewsletterSection from "@/components/NewsletterSection";
+import ServicesDirectory from "@/components/services/ServicesDirectory";
 import { homeFaqs } from "@/data/faqs";
+import { getGlobalData, getHomepageQuery, getPageBySlug } from "@/data/loader";
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import { getStrapiMedia } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getPageBySlug("services");
@@ -33,7 +33,7 @@ export default async function Services() {
   // --- Data Fetching ---
   const response = await getPageBySlug("services");
   const serviceBlock = response?.data?.[0]?.blocks?.find(
-    (block: any) => block.__component === "blocks.service"
+    (block: any) => block.__component === "blocks.service",
   );
   const herosection = serviceBlock?.herosection;
   const services = serviceBlock?.services || [];
@@ -43,7 +43,7 @@ export default async function Services() {
 
   const homepageResponse = await getHomepageQuery();
   const collaborations = homepageResponse?.data?.blocks?.find(
-    (block: any) => block.__component === "homepage.collaborations"
+    (block: any) => block.__component === "homepage.collaborations",
   );
 
   const logos =
