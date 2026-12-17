@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { servicePath } from "@/data/servicePaths";
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
@@ -127,11 +128,8 @@ export default function Services({ data }: any) {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {data.cards.map((card: any, index: number) => {
             const rawPath: string = card.link?.path || "#";
-            // Film moved to /services/film-video-production (old URL redirects).
-            const path =
-              rawPath === "/film-production"
-                ? "/services/film-video-production"
-                : rawPath;
+            // Services moved under /services (old URLs redirect).
+            const path = rawPath === "#" ? rawPath : servicePath(rawPath);
             const media = mediaByPath[rawPath];
             const description = descriptionByPath[rawPath] || card.description;
             const icon = iconByPath[rawPath] || <BsCode className="w-5 h-5" />;

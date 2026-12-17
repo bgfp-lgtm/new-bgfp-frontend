@@ -230,7 +230,7 @@ ChatGPT, Gemini, Perplexity and Google's AI Overviews mostly read text. To give 
 
 ## What we did on our own site
 
-Every film in our [portfolio](/projects) now has its own watch page with an embedded player, VideoObject markup and an entry in a video sitemap, and our service pages link to them. If you'd like your brand films to work as hard in search as they do on social, our [marketing strategy](/marketing-strategy) and [film production](/services/film-video-production) teams can plan both together. [Get in touch](/contact).
+Every film in our [portfolio](/projects) now has its own watch page with an embedded player, VideoObject markup and an entry in a video sitemap, and our service pages link to them. If you'd like your brand films to work as hard in search as they do on social, our [marketing strategy](/services/marketing-strategy) and [film production](/services/film-video-production) teams can plan both together. [Get in touch](/contact).
 
 ---
 

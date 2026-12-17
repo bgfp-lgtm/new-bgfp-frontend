@@ -55,16 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
     {
-      url: `${SITE_URL}/marketing-strategy`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/software-development`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: `${SITE_URL}/projects`,
       lastModified: latestProject,
       changeFrequency: "weekly",
@@ -113,10 +103,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const filmRoutes: MetadataRoute.Sitemap = filmPages
     .filter((page) => !movedFilmService(page.slug))
     .map((page) => ({
-    url: `${SITE_URL}/film-production/${page.slug}`,
-    changeFrequency: "monthly",
-    priority: page.kind === "city" ? 0.8 : 0.85,
-  }));
+      url: `${SITE_URL}/film-production/${page.slug}`,
+      changeFrequency: "monthly",
+      priority: page.kind === "city" ? 0.8 : 0.85,
+    }));
 
   // Project watch pages, with video entries for Google's video index.
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => {
@@ -145,5 +135,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...serviceRoutes,
-    ...filmRoutes, ...projectRoutes, ...blogRoutes];
+    ...filmRoutes,
+    ...projectRoutes,
+    ...blogRoutes,
+  ];
 }

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Send } from "lucide-react";
 import Link from "next/link";
+import { servicePath } from "@/data/servicePaths";
 import { motion } from "framer-motion";
 import { BsInstagram, BsLinkedin, BsTiktok } from "react-icons/bs";
 import Image from "next/image";
@@ -113,12 +114,8 @@ export default function FooterComponent({ data }: any) {
               {data?.services?.map((service: any) => (
                 <li key={service.id}>
                   <Link
-                    href={
-                      // Film moved under /services (old URL redirects).
-                      service.path?.replace(/^\//, "") === "film-production"
-                        ? "/services/film-video-production"
-                        : `/${service.path}`
-                    }
+                    // Services moved under /services (old URLs redirect).
+                    href={servicePath(service.path ?? "")}
                     className="text-neutral-400 hover:text-red-500 transition-colors duration-300 flex items-center group"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-300">

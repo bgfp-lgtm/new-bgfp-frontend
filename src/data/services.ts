@@ -9,6 +9,17 @@
  */
 
 import type { Faq } from "@/lib/seo";
+import { marketingFaqs, softwareFaqs } from "./faqs";
+import { creativeSubs } from "./serviceContent/creative";
+import { digitalProcess, digitalSubs } from "./serviceContent/digital";
+import { marketingProcess, marketingSubs } from "./serviceContent/marketing";
+import { postProcess, postSubs } from "./serviceContent/post";
+import { productionSubs } from "./serviceContent/production";
+import {
+  marketingCategories,
+  softwareCategories,
+  type WorkCategory,
+} from "./workShowcase";
 
 export type Capability = { title: string; text: string };
 export type ProcessStep = { title: string; text: string };
@@ -33,6 +44,10 @@ export type SubService = {
   /** Slug of the old /film-production/<slug> page this page replaced. Its
    * long-form copy and FAQs are shown here and the old URL 301-redirects. */
   legacy?: string;
+  /** Ends the page CTA: "Let's talk about your <ctaTopic>." */
+  ctaTopic?: string;
+  /** Sister-studio case studies to show (digital and marketing pages). */
+  work?: WorkCategory[];
   seoTitle: string;
   seoDescription: string;
 };
@@ -56,6 +71,17 @@ export type ServiceCategory = {
   plannedSubs?: string[];
   why?: Capability[];
   faqs?: Faq[];
+  /** Page wording; film wording is the default. */
+  introTitle?: string;
+  gridEyebrow?: string;
+  gridTitle?: string;
+  process?: ProcessStep[];
+  processHeading?: [string, string];
+  whyHeading?: string;
+  ctaTopic?: string;
+  /** "film": our Strapi film projects. "showcase": sister-studio case studies. */
+  workKind?: "film" | "showcase";
+  showcase?: WorkCategory[];
   seoTitle?: string;
   seoDescription?: string;
 };
@@ -115,6 +141,8 @@ export const studioWhy: Capability[] = [
 ];
 
 const img = (n: string) => `/services/film-video/${n}.jpg`;
+const card = (n: string) => `/services/cards/${n}.jpg`;
+const still = (n: string) => `/services/stills/${n}.jpg`;
 
 /* ------------------------------------------------------------------ */
 /* Film & Video Production                                             */
@@ -896,102 +924,246 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Creative Development & Pre-Production",
     short: "Creative & Pre-Production",
     summary: "Concepts, scripts, storyboards, casting and planning.",
-    heroHeading: "",
-    heroText: "",
-    intro: [],
-    href: "/film-production",
-    built: false,
-    image: "",
-    subs: [],
-    plannedSubs: [
-      "Concept Development",
-      "Scriptwriting",
-      "Storyboarding",
-      "Casting",
-      "Location Scouting",
-      "Budgeting & Scheduling",
+    heroHeading: "Great films are made before the cameras roll.",
+    heroText:
+      "Concepts, scripts, storyboards, casting, locations and production planning, so every shoot day is ready to go.",
+    intro: [
+      "Most of a film's quality is decided in pre-production. A clear idea, a tight script and a solid plan are what make the shoot run well and the final film land.",
+      "We can take on the whole of pre-production for a film we're making, or help with one stage, such as a script or a casting, for your own production.",
     ],
+    href: "/services/creative-development",
+    built: true,
+    image: card("principal-photography"),
+    subs: creativeSubs,
+    why: studioWhy,
+    introTitle: "Get the idea and the plan right first.",
+    gridEyebrow: "What we do",
+    gridTitle: "Pre-production services",
+    process: filmProcess,
+    ctaTopic: "next film",
+    workKind: "film",
+    faqs: [
+      {
+        question: "What does pre-production include?",
+        answer:
+          "Concept development, scriptwriting, storyboards, casting, location scouting, budgets, schedules and crew planning: everything that happens before the shoot.",
+      },
+      {
+        question: "Can you help with just one part of pre-production?",
+        answer:
+          "Yes. We can write a script, run a casting or scout locations for your own production, without making the whole film.",
+      },
+      {
+        question: "How long does pre-production take?",
+        answer:
+          "For a commercial it's often two to four weeks. Longer films need more time. We'll give you a schedule at the start.",
+      },
+    ],
+    seoTitle: "Creative Development & Pre-Production UK & India | Birthgiver",
+    seoDescription:
+      "Creative development and pre-production for film and video: concepts, scripts, storyboards, casting, locations and production planning.",
   },
   {
     slug: "production-services",
     title: "Production Services",
     short: "Production Services",
     summary: "Direction, cinematography, crew, studio and location filming.",
-    heroHeading: "",
-    heroText: "",
-    intro: [],
-    href: "/film-production",
-    built: false,
-    image: "",
-    subs: [],
-    plannedSubs: [
-      "Film Direction",
-      "Cinematography",
-      "Camera & Lighting",
-      "Studio Production",
-      "Location Filming",
+    heroHeading: "Everything you need on the shoot day.",
+    heroText:
+      "Directors, cinematographers, crews, studios and location shoots across the UK and India, for our films or yours.",
+    intro: [
+      "Production is where the plan becomes footage. We bring the director, camera, lighting, sound, art and production teams, and run the shoot so it stays on time and on budget.",
+      "We produce our own films end to end, and we also provide crew and production services to agencies and production companies filming in the UK and India.",
     ],
+    href: "/services/production-services",
+    built: true,
+    image: still("production-parent"),
+    subs: productionSubs,
+    why: studioWhy,
+    introTitle: "The right team, in the right place.",
+    gridEyebrow: "What we do",
+    gridTitle: "Production services",
+    process: filmProcess,
+    ctaTopic: "shoot",
+    workKind: "film",
+    faqs: [
+      {
+        question: "Do you provide production services for other companies?",
+        answer:
+          "Yes. We provide crew, studios, locations and full production management for agencies and production companies in the UK and India.",
+      },
+      {
+        question: "Where do you film?",
+        answer:
+          "We have studios in London and New Delhi and film on location across the UK and India, and further afield when a project needs it.",
+      },
+      {
+        question:
+          "Can you film in a studio and on location in the same project?",
+        answer:
+          "Yes. Many projects combine both, and we plan the schedule so the crew moves efficiently between them.",
+      },
+    ],
+    seoTitle: "Film Production Services & Crew UK & India | Birthgiver",
+    seoDescription:
+      "Production services in the UK and India: directors, cinematography, camera and lighting, crews, studio, green screen and location filming.",
   },
   {
     slug: "post-production",
     title: "Post-Production & VFX",
     short: "Post-Production & VFX",
     summary: "Editing, colour, sound, VFX, motion graphics and animation.",
-    heroHeading: "",
-    heroText: "",
-    intro: [],
-    href: "/film-production",
-    built: false,
-    image: "",
-    subs: [],
-    plannedSubs: [
-      "Editing",
-      "Colour Grading",
-      "Sound Design",
-      "Visual Effects",
-      "Motion Graphics",
-      "Animation",
+    heroHeading: "Where footage becomes a finished film.",
+    heroText:
+      "Editing, colour grading, sound, visual effects, motion graphics, animation and delivery, all under one roof.",
+    intro: [
+      "Post-production shapes how a film feels. The edit sets the rhythm, colour sets the mood, sound brings it to life and graphics and effects add what couldn't be filmed.",
+      "We finish films we've shot and footage you bring to us, and deliver every version you need for broadcast, cinema, web and social.",
     ],
+    href: "/services/post-production",
+    built: true,
+    image: card("festival-strategy"),
+    subs: postSubs,
+    why: studioWhy,
+    introTitle: "The finishing touches that make the film.",
+    gridEyebrow: "What we do",
+    gridTitle: "Post-production services",
+    process: postProcess,
+    processHeading: ["From footage to", "final master."],
+    ctaTopic: "edit",
+    workKind: "film",
+    faqs: [
+      {
+        question: "Can you finish footage shot by another team?",
+        answer:
+          "Yes. Send us the footage and we can edit, grade, mix and deliver it, or just handle one stage such as the grade or the sound.",
+      },
+      {
+        question: "How long does post-production take?",
+        answer:
+          "A short commercial can take one to three weeks; longer films take more. It depends on the edit, effects and number of versions.",
+      },
+      {
+        question: "Do you create versions for social media?",
+        answer:
+          "Yes. We deliver cut-downs in vertical, square and widescreen formats, with subtitles for sound-off viewing.",
+      },
+    ],
+    seoTitle: "Post-Production & VFX Studio UK & India | Birthgiver",
+    seoDescription:
+      "Post-production in the UK and India: editing, colour grading, sound design, visual effects, motion graphics, animation and delivery.",
   },
   {
     slug: "digital-solutions",
     title: "Digital & Technology Solutions",
     short: "Digital & Technology",
     summary: "Websites, ecommerce, apps, custom software and UI/UX.",
-    heroHeading: "",
-    heroText: "",
-    intro: [],
-    href: "/software-development",
-    built: false,
-    image: "",
-    subs: [],
-    plannedSubs: [
-      "Website Development",
-      "Ecommerce",
-      "Custom Software",
-      "Mobile Apps",
-      "UI/UX Design",
+    heroHeading: "Websites, apps and software that work as hard as you do.",
+    heroText:
+      "Websites, ecommerce, mobile apps, web applications and custom software, designed and built for performance, security and growth.",
+    intro: [
+      "We design and build digital products that help businesses sell, serve customers and run more smoothly, from brand websites to complex web applications.",
+      "Working alongside our film and marketing teams, we can launch your product with the video, content and campaigns to match.",
     ],
+    href: "/services/digital-solutions",
+    built: true,
+    image: "/services/software-development-hero.jpg",
+    heroVideo: "/services/software-development-hero.mp4",
+    subs: digitalSubs,
+    why: [
+      {
+        title: "Design and build in one team",
+        text: "Designers and developers work together from the first sketch to launch, so nothing gets lost in hand-over.",
+      },
+      {
+        title: "Built for performance",
+        text: "Fast, secure and accessible by default, with search and analytics set up from day one.",
+      },
+      {
+        title: "Content ready for launch",
+        text: "Our film and marketing teams can make the video, photography and campaigns your launch needs.",
+      },
+      {
+        title: "UK and India",
+        text: "Teams in London and New Delhi, working with businesses in both markets.",
+      },
+    ],
+    introTitle: "Digital products built around your business.",
+    gridEyebrow: "What we build",
+    gridTitle: "Digital services",
+    process: digitalProcess,
+    processHeading: ["From idea to", "launch and beyond."],
+    whyHeading: "A technology partner, not a supplier.",
+    ctaTopic: "project",
+    workKind: "showcase",
+    showcase: softwareCategories,
+    faqs: [
+      ...softwareFaqs,
+      {
+        question: "Do you provide support after launch?",
+        answer:
+          "Yes. We offer maintenance, updates and improvements after launch, on a plan that suits you.",
+      },
+    ],
+    seoTitle: "Website, App & Software Development UK & India | Birthgiver",
+    seoDescription:
+      "Websites, ecommerce, mobile apps, web applications, custom software and UI/UX design for businesses in the UK and India.",
   },
   {
     slug: "marketing-strategy",
     title: "Marketing & Brand Growth",
     short: "Marketing & Growth",
     summary: "Brand strategy, social, content, performance and campaigns.",
-    heroHeading: "",
-    heroText: "",
-    intro: [],
-    href: "/marketing-strategy",
-    built: false,
-    image: "",
-    subs: [],
-    plannedSubs: [
-      "Brand Strategy",
-      "Social Media Marketing",
-      "Performance Marketing",
-      "Influencer Campaigns",
-      "Content Marketing",
+    heroHeading: "Marketing that turns attention into growth.",
+    heroText:
+      "Brand strategy, digital and social marketing, content, performance campaigns and influencer marketing, powered by our own film studio.",
+    intro: [
+      "Good marketing needs a clear strategy and content people want to watch. We have both under one roof: strategists and marketers working next to directors, editors and designers.",
+      "We plan where your brand should show up, make the content and run the campaigns, then measure what works and improve it.",
     ],
+    href: "/services/marketing-strategy",
+    built: true,
+    image: "/services/marketing-strategy-hero.jpg",
+    heroVideo: "/services/marketing-strategy-hero.mp4",
+    subs: marketingSubs,
+    why: [
+      {
+        title: "Strategy and production together",
+        text: "The people who plan your marketing sit next to the people who make the content, so ideas move fast.",
+      },
+      {
+        title: "Video-led",
+        text: "Our own film studio makes the ads, social video and content that campaigns run on.",
+      },
+      {
+        title: "Measured",
+        text: "Clear goals and honest reports, so you know what your budget is doing.",
+      },
+      {
+        title: "UK and India",
+        text: "Campaigns for audiences in both markets, planned by teams who know them.",
+      },
+    ],
+    introTitle: "Strategy and content, under one roof.",
+    gridEyebrow: "What we do",
+    gridTitle: "Marketing services",
+    process: marketingProcess,
+    processHeading: ["From strategy to", "results."],
+    whyHeading: "A growth partner, not a supplier.",
+    ctaTopic: "brand",
+    workKind: "showcase",
+    showcase: marketingCategories,
+    faqs: [
+      ...marketingFaqs,
+      {
+        question: "Do you make the content for campaigns?",
+        answer:
+          "Yes. Our film studio, designers and writers make the videos, visuals and copy, so strategy and content stay connected.",
+      },
+    ],
+    seoTitle: "Marketing & Brand Growth Agency UK & India | Birthgiver",
+    seoDescription:
+      "Brand strategy, digital marketing, social media, content, performance marketing and influencer campaigns in the UK and India.",
   },
 ];
 
@@ -1027,6 +1199,16 @@ export function serviceRedirects() {
       destination: "/services/film-video-production",
       permanent: true,
     },
+    {
+      source: "/software-development",
+      destination: "/services/digital-solutions",
+      permanent: true,
+    },
+    {
+      source: "/marketing-strategy",
+      destination: "/services/marketing-strategy",
+      permanent: true,
+    },
   ];
   for (const c of builtCategories())
     for (const s of c.subs)
@@ -1049,22 +1231,13 @@ export type ServiceNavItem = {
   links: { name: string; href: string }[];
 };
 
-const navImages: Record<string, string> = {
-  "film-video-production": img("category"),
-  "creative-development": "/services/cards/storyboarding.jpg",
-  "production-services": "/services/cards/cinematography.jpg",
-  "post-production": "/services/cards/post-production-vfx.jpg",
-  "digital-solutions": "/services/software-development.jpg",
-  "marketing-strategy": "/services/marketing-strategy.jpg",
-};
-
 export function serviceNav(): ServiceNavItem[] {
   return serviceCategories.map((c) => ({
     slug: c.slug,
     title: c.title,
     summary: c.summary,
     href: c.href,
-    image: navImages[c.slug] || c.image,
+    image: c.image,
     links: c.built
       ? c.subs.map((s) => ({ name: s.short, href: subHref(c.slug, s.slug) }))
       : (c.plannedSubs ?? []).map((name) => ({ name, href: c.href })),

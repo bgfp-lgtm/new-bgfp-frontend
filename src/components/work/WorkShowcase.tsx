@@ -71,37 +71,39 @@ export default function WorkShowcase({
             </motion.p>
           </div>
 
-          {/* Filter chips */}
-          <div
-            role="tablist"
-            aria-label="Filter projects"
-            className="no-scrollbar -mx-5 mt-12 flex snap-x gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
-          >
-            {(["All", ...categories] as const).map((cat) => {
-              const selected = active === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActive(cat)}
-                  className={`relative shrink-0 snap-start whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
-                    selected ? "text-white" : "text-white/60 hover:text-white"
-                  }`}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId="work-chip"
-                      transition={{ duration: 0.4, ease }}
-                      className="absolute inset-0 rounded-full border border-red-500/40 bg-red-600/20"
-                    />
-                  )}
-                  <span className="relative">{cat}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Filter chips (only when there is more than one category) */}
+          {categories.length > 1 && (
+            <div
+              role="tablist"
+              aria-label="Filter projects"
+              className="no-scrollbar -mx-5 mt-12 flex snap-x gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
+            >
+              {(["All", ...categories] as const).map((cat) => {
+                const selected = active === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActive(cat)}
+                    className={`relative shrink-0 snap-start whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+                      selected ? "text-white" : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="work-chip"
+                        transition={{ duration: 0.4, ease }}
+                        className="absolute inset-0 rounded-full border border-red-500/40 bg-red-600/20"
+                      />
+                    )}
+                    <span className="relative">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Cards */}
           <motion.div
