@@ -156,7 +156,7 @@ export default async function BlogDetailPage({ params }: Props) {
           {/* Blog Post Card */}
           <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
             {/* Featured Image */}
-            <div className="relative w-full h-96 md:h-[500px] overflow-hidden">
+            <div className="relative aspect-video max-h-[640px] w-full overflow-hidden bg-zinc-200">
               {post.image && post.image.url ? (
                 <>
                   <Image

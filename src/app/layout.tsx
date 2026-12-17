@@ -7,7 +7,6 @@ import Footer from "@/components/layouts/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getGlobalData } from "@/data/loader";
 import JsonLd from "@/components/JsonLd";
-import FilmGrain from "@/components/shell/FilmGrain";
 import ScrollProgress from "@/components/shell/ScrollProgress";
 import SmoothScroll from "@/components/shell/SmoothScroll";
 import {
@@ -65,7 +64,6 @@ export default async function RootLayout({
         {children}
         <Footer />
         <WhatsAppButton />
-        <FilmGrain />
       </body>
     </html>
   );

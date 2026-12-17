@@ -21,6 +21,7 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 import CTASectionTwo from "../CTASectionTwo";
+import { internshipIntro, openRoles } from "@/data/openRoles";
 
 // Pictures for the careers page, set here rather than in Strapi. Matched by
 // card title, falling back to the card's position.
@@ -89,7 +90,6 @@ export default function CareersPage({ careersBlock, cta }: any) {
   const cultureCards = careersBlock?.culture?.cards || [];
   const perkCards = careersBlock?.gain?.cards || [];
   const processSteps = careersBlock?.apply?.cards || [];
-  const jobs = careersBlock?.internship?.jobs || [];
 
   return (
     <div className="bg-white min-h-screen text-zinc-900 selection:bg-red-600 selection:text-white">
@@ -238,120 +238,134 @@ export default function CareersPage({ careersBlock, cta }: any) {
                 Join the Team
               </span>
               <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
-                {careersBlock?.internship?.title || "Open Positions"}
+                {internshipIntro.title}
               </h2>
               <p className="text-lg text-zinc-200 max-w-2xl mx-auto">
-                {careersBlock?.internship?.description}
+                {internshipIntro.description}
               </p>
             </div>
           </div>
 
           <div className="flex flex-col gap-6">
-            {jobs.map((job: any) => (
-              <motion.div
+            {openRoles.map((job) => (
+              <motion.article
                 key={job.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="group bg-zinc-50 rounded-3xl border border-zinc-200 p-8 md:p-12 hover:border-red-600 hover:shadow-lg transition-all duration-300 relative overflow-hidden"
+                className="group relative overflow-hidden rounded-[28px] bg-neutral-950 p-6 text-white md:p-12"
               >
-                <div className="absolute top-0 left-0 w-1 h-full bg-red-600 transform -translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-
-                <div className="flex flex-col lg:flex-row gap-12">
-                  {/* Left: Title & Meta */}
-                  <div className="lg:w-1/3">
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {job?.tags?.map((tag: any) => (
-                        <span
-                          key={tag.id}
-                          className="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-mono uppercase tracking-widest rounded-full"
-                        >
-                          {tag.title}
-                        </span>
-                      ))}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-red-600/15 blur-[120px]"
+                />
+                <div className="relative">
+                  <span className="text-xs font-semibold uppercase tracking-[0.3em] text-red-500">
+                    Job opening · {job.team}
+                  </span>
+                  <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <div>
+                      <h3 className="text-3xl font-bold leading-tight md:text-5xl">
+                        {job.title}
+                      </h3>
+                      <p className="mt-3 flex items-center text-sm text-white/50">
+                        <FaBriefcase className="mr-2" />
+                        {job.place}
+                      </p>
                     </div>
-                    <h3 className="text-3xl font-bold text-zinc-900 mb-2 group-hover:text-red-600 transition-colors">
-                      {job.title}
-                    </h3>
-                    <div className="flex items-center text-zinc-400 text-sm font-medium mb-6 lg:mb-0">
-                      <FaBriefcase className="mr-2" />
-                      {job.place}
+                    <a
+                      href={`mailto:${job.email}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+                      className="inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-semibold text-black transition-colors duration-300 hover:bg-red-600 hover:text-white md:self-auto"
+                    >
+                      Apply now
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white">
+                        <FaArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </a>
+                  </div>
+
+                  <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
+                    {job.facts.map((f) => (
+                      <div key={f.label} className="bg-neutral-950 p-4 md:p-5">
+                        <dt className="text-[0.65rem] font-semibold uppercase tracking-widest text-white/40">
+                          {f.label}
+                        </dt>
+                        <dd className="mt-1 font-semibold text-white">
+                          {f.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-8 max-w-4xl text-lg leading-relaxed text-white/70">
+                    {job.summary}
+                  </p>
+
+                  <div className="mt-10 grid gap-10 lg:grid-cols-2">
+                    <div>
+                      <h4 className="mb-5 border-b border-white/10 pb-2 text-xs font-semibold uppercase tracking-widest">
+                        What you&apos;ll do
+                      </h4>
+                      <ul className="space-y-4">
+                        {job.responsibilities.map((r) => (
+                          <li key={r.title} className="flex items-start">
+                            <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+                            <span className="text-sm leading-relaxed text-white/60">
+                              <strong className="font-semibold text-white">
+                                {r.title}:
+                              </strong>{" "}
+                              {r.text}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="mb-5 border-b border-white/10 pb-2 text-xs font-semibold uppercase tracking-widest">
+                        Who we&apos;re looking for
+                      </h4>
+                      <ul className="space-y-4">
+                        {job.requirements.map((t) => (
+                          <li
+                            key={t}
+                            className="flex items-start text-sm leading-relaxed text-white/60"
+                          >
+                            <FaCheck className="mr-3 mt-1 h-3 w-3 shrink-0 text-red-500" />
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  {/* Right: Description & Requirements */}
-                  <div className="lg:w-2/3">
-                    <p className="text-zinc-600 text-lg mb-8 leading-relaxed">
-                      {job.job_description}
-                    </p>
-
-                    <div className="grid md:grid-cols-2 gap-8 mb-8">
-                      <div>
-                        <h4 className="font-bold text-zinc-900 mb-4 uppercase text-xs tracking-widest border-b border-zinc-200 pb-2">
-                          Requirements
-                        </h4>
-                        <ul className="space-y-2">
-                          {job.requirements
-                            ?.split("\n")
-                            .slice(1)
-                            .map((req: string, i: number) => (
-                              <li
-                                key={i}
-                                className="flex items-start text-sm text-zinc-500"
-                              >
-                                <span className="mr-2 mt-1.5 w-1.5 h-1.5 bg-red-600 rounded-full shrink-0"></span>
-                                {req.replace(/^- /, "")}
-                              </li>
-                            ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-zinc-900 mb-4 uppercase text-xs tracking-widest border-b border-zinc-200 pb-2">
-                          Benefits
-                        </h4>
-                        <ul className="space-y-2">
-                          {job.benefits
-                            ?.split("\n")
-                            .slice(1)
-                            .map((ben: string, i: number) => (
-                              <li
-                                key={i}
-                                className="flex items-start text-sm text-zinc-500"
-                              >
-                                <FaCheck className="mr-2 mt-0.5 w-3 h-3 text-green-500 shrink-0" />
-                                {ben.replace(/^- /, "")}
-                              </li>
-                            ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* --- UPDATED: Email & Button Section --- */}
-                    <div className="flex flex-col items-start gap-4">
-                      {/* 1. Main Button - using <a> tag for mailto */}
-                      <a
-                        href="mailto:birthgiverfilmproductions@gmail.com"
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-red-600 border border-red-600 font-bold uppercase tracking-widest text-xs rounded-2xl hover:bg-red-600 hover:text-white cursor-pointer transition-colors duration-300 hover:shadow-lg hover:shadow-red-600/20"
+                  <div className="mt-10 grid gap-4 md:grid-cols-2">
+                    {job.growth.map((g) => (
+                      <div
+                        key={g.title}
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
                       >
-                        Apply Now <FaArrowRight />
-                      </a>
-
-                      {/* 2. Text fallback for email */}
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 font-medium">
-                        <FaEnvelope className="text-zinc-400 shrink-0" />
-                        <span>Or send your CV to: </span>
-                        <a
-                          href="mailto:birthgiverfilmproductions@gmail.com"
-                          className="text-red-600 hover:underline transition-colors break-all"
-                        >
-                          bgfp@birthgiverfilmproduction.com
-                        </a>
+                        <h4 className="mb-2 font-semibold text-white">
+                          {g.title}
+                        </h4>
+                        <p className="text-sm leading-relaxed text-white/60">
+                          {g.text}
+                        </p>
                       </div>
-                    </div>
-                    {/* --------------------------------------- */}
+                    ))}
                   </div>
+
+                  <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/50">
+                    <FaEnvelope className="shrink-0" /> {job.applyNote}{" "}
+                    <a
+                      href={`mailto:${job.email}`}
+                      className="break-all text-red-400 hover:underline"
+                    >
+                      {job.email}
+                    </a>
+                  </p>
                 </div>
-              </motion.div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
+              </motion.article>
             ))}
           </div>
         </div>
@@ -365,7 +379,9 @@ export default function CareersPage({ careersBlock, cta }: any) {
               {careersBlock?.gain?.title || "Why Join Us?"}
             </h2>
             <p className="text-zinc-500 max-w-2xl">
-              {careersBlock?.gain?.description}
+              Our internship is built to give you real experience and skills
+              that kickstart your career in business development and the
+              creative industry.
             </p>
           </div>
 

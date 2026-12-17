@@ -4,14 +4,12 @@ import {
   getPageBySlug,
   getGlobalData,
   getHomepageQuery,
-  getProject,
 } from "@/data/loader";
 import { getStrapiMedia } from "@/lib/utils";
 import { cardImageFor, sortMarketingCards } from "@/data/serviceCardImages";
 import { FaChartLine } from "react-icons/fa";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import CTASectionTwo from "@/components/CTASectionTwo";
-import CinematicCarousel from "@/components/film/CinematicCarousel";
 import ServiceCard from "@/components/film/ServiceCard";
 import ServicesPanel from "@/components/film/ServicesPanel";
 import type { Metadata } from "next";
@@ -73,9 +71,6 @@ export default async function MarketingStrategyPage() {
       alt: brand.name,
       title: brand.name,
     })) || [];
-
-  // 5. Fetch Projects Data
-  const { data: projects } = await getProject();
 
   // Fallback values
   const heroTitle = herosection?.title || "Marketing & Strategy";
@@ -165,9 +160,6 @@ export default async function MarketingStrategyPage() {
           />
         ))}
       </ServicesPanel>
-
-      {/* --- 4. Our Latest Projects --- */}
-      <CinematicCarousel projects={projects} />
 
       {/* --- 3. Our Brands (Collaborative Partners) --- */}
       {logos.length > 0 && (

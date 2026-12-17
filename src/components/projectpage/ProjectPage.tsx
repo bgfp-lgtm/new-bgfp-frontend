@@ -80,13 +80,20 @@ export default function ProjectPage({
       )}
 
       {/* --- Projects Grid --- */}
-      <div className="w-full px-4 md:px-10 py-10 bg-white">
-        <div className="w-full mx-auto">
-          <div className="mb-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+      <div className="w-full bg-white px-3 py-3 md:px-4 md:py-4">
+        <div className="relative mx-auto w-full overflow-hidden rounded-[28px] bg-neutral-950 px-5 py-16 md:rounded-[36px] md:px-12 md:py-24">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-40 h-[420px] w-[420px] rounded-full bg-red-600/10 blur-[140px]"
+          />
+          <div className="relative mb-12 text-center">
+            <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.3em] text-red-500">
+              Portfolio
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
               {heading}
             </h2>
-            <p className="text-gray-500">
+            <p className="text-white/60">
               TV commercials, ad films and brand films for clients in the UK
               and India. Select a project to watch it.
             </p>
@@ -94,17 +101,17 @@ export default function ProjectPage({
 
           {!displayedProjects ? (
             <div className="flex justify-center items-center py-20">
-              <div className="text-lg text-gray-600">Loading projects...</div>
+              <div className="text-lg text-white/60">Loading projects...</div>
             </div>
           ) : displayedProjects.length === 0 ? (
             <div className="flex justify-center items-center py-20">
-              <div className="text-lg text-gray-600">
+              <div className="text-lg text-white/60">
                 No projects available at the moment.
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {displayedProjects.map((project: any) => {
+            <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+              {displayedProjects.map((project: any, index: number) => {
                 const hasLink = project.link && project.link.trim().length > 0;
                 const href = `/projects/${projectSlug(project)}`;
 
@@ -112,16 +119,17 @@ export default function ProjectPage({
                   <Link
                     key={project.id}
                     href={href}
-                    className="group relative block w-full aspect-video rounded-3xl overflow-hidden text-left focus:outline-none transition-all duration-500"
+                    className="group relative block w-full aspect-video overflow-hidden rounded-[20px] bg-neutral-900 text-left outline-none ring-red-600 transition-all duration-500 focus-visible:ring-2"
                   >
                     {/* 1. Background Image (Scales on Hover) */}
                     {project.image?.url ? (
                       <Image
-                        width={1000}
-                        height={1000}
+                        fill
+                        sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
+                        priority={index < 2}
                         src={project.image.url}
                         alt={projectDisplayTitle(project)}
-                        className="w-full h-full object-cover transform transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+                        className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-500 bg-gray-200">
@@ -159,6 +167,18 @@ export default function ProjectPage({
                         {projectDisplayTitle(project)}
                       </h3>
                     </div>
+                    {hasLink && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-xl backdrop-blur transition-all duration-500 group-hover:scale-100 group-hover:opacity-100"
+                      >
+                        <FaPlay className="ml-1 h-4 w-4" />
+                      </span>
+                    )}
+                    <span className="absolute left-5 top-5 rounded-md border border-white/20 bg-black/30 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-white/80 backdrop-blur-md">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red-600 transition-transform duration-700 group-hover:scale-x-100" />
                   </Link>
                 );
               })}
@@ -170,7 +190,7 @@ export default function ProjectPage({
             <div className="mt-16 flex justify-center">
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 px-8 py-4 bg-white border border-gray-300 text-black hover:text-white rounded-full font-bold uppercase tracking-wider hover:bg-red-600 transition-colors duration-300"
+                className="group relative inline-flex items-center gap-2 px-8 py-4 bg-white text-black hover:text-white rounded-full font-bold uppercase tracking-wider hover:bg-red-600 transition-colors duration-300"
               >
                 View More Projects
                 <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
