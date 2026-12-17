@@ -22,6 +22,34 @@ import {
 import Image from "next/image";
 import CTASectionTwo from "../CTASectionTwo";
 
+// Pictures for the careers page, set here rather than in Strapi. Matched by
+// card title, falling back to the card's position.
+const img = (name: string) => `/careers/${name}.jpg`;
+const cultureImages: Record<string, string> = {
+  "Passion for Storytelling": img("culture-storytelling"),
+  "Innovation First": img("culture-innovation"),
+  "Collaborative Spirit": img("culture-collaboration"),
+  "Growth Mindset": img("culture-growth"),
+};
+const cultureFallback = Object.values(cultureImages);
+const gainImages: Record<string, string> = {
+  "Hands-on film production experience": img("gain-hands-on"),
+  "Professional mentorship program": img("gain-mentorship"),
+  "Portfolio building opportunities": img("gain-portfolio"),
+  "Industry networking events": img("gain-networking"),
+  "Access to latest equipment": img("gain-equipment"),
+  "Real project involvement": img("gain-real-projects"),
+  "Letter of recommendation": img("gain-recommendation"),
+  "Career guidance and advice": img("gain-career-guidance"),
+};
+const gainFallback = Object.values(gainImages);
+const pick = (
+  map: Record<string, string>,
+  fallback: string[],
+  title: string | undefined,
+  index: number,
+) => (title && map[title.trim()]) || fallback[index % fallback.length];
+
 // Icon mapping function
 const getIconForCard = (
   index: number,
@@ -150,10 +178,20 @@ export default function CareersPage({ careersBlock, cta }: any) {
             {cultureCards.map((card: any, index: number) => (
               <div
                 key={card.id}
-                className="group relative bg-zinc-50 h-full p-8 md:p-10 flex flex-col justify-between hover:bg-white hover:shadow-xl transition-all duration-500 min-h-[300px] rounded-3xl border border-zinc-100"
+                className="group relative bg-zinc-50 h-full flex flex-col overflow-hidden hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-500 rounded-3xl border border-zinc-100"
               >
-                <div className="mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center mb-6 group-hover:border-red-600 transition-colors duration-300 shadow-sm">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={pick(cultureImages, cultureFallback, card.title, index)}
+                    alt={card.title}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                </div>
+                <div className="relative p-8 pt-0 flex-1">
+                  <div className="w-14 h-14 -mt-7 relative rounded-2xl bg-white border border-zinc-200 flex items-center justify-center mb-6 group-hover:border-red-600 transition-colors duration-300 shadow-md">
                     {card.image?.url ? (
                       <Image
                         src={card.image.url}
@@ -174,7 +212,7 @@ export default function CareersPage({ careersBlock, cta }: any) {
                   </p>
                 </div>
                 {/* Decorative corner */}
-                <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="w-2 h-2 bg-red-600 rounded-full"></div>
                 </div>
               </div>
@@ -186,16 +224,26 @@ export default function CareersPage({ careersBlock, cta }: any) {
       {/* --- 3. Job Openings (Clean List Layout) --- */}
       <section className="w-full px-6 md:px-12 py-10 bg-white">
         <div className="max-w-screen-xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-red-600 font-mono text-xs uppercase tracking-widest mb-4 block">
-              Join the Team
-            </span>
-            <h2 className="text-4xl md:text-6xl font-bold text-zinc-900 mb-6">
-              {careersBlock?.internship?.title || "Open Positions"}
-            </h2>
-            <p className="text-lg text-zinc-500 max-w-2xl mx-auto">
-              {careersBlock?.internship?.description}
-            </p>
+          <div className="relative text-center mb-12 overflow-hidden rounded-3xl px-6 py-20 md:py-28">
+            <Image
+              src="/careers/internship-bg.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 1280px, 100vw"
+              className="object-cover scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80" />
+            <div className="relative">
+              <span className="text-red-500 font-mono text-xs uppercase tracking-widest mb-4 block">
+                Join the Team
+              </span>
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                {careersBlock?.internship?.title || "Open Positions"}
+              </h2>
+              <p className="text-lg text-zinc-200 max-w-2xl mx-auto">
+                {careersBlock?.internship?.description}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-6">
@@ -325,16 +373,25 @@ export default function CareersPage({ careersBlock, cta }: any) {
             {perkCards.map((card: any, index: number) => (
               <div
                 key={card.id}
-                className="bg-white p-8 flex flex-col items-start hover:shadow-xl transition-all duration-300 min-h-[200px] rounded-3xl border border-zinc-100 group"
+                className="relative overflow-hidden flex flex-col justify-between p-6 min-h-[260px] rounded-3xl group shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500"
               >
-                <div className="mb-auto">
-                  <div className="w-12 h-12 bg-zinc-50 rounded-xl flex items-center justify-center mb-6 text-zinc-900 group-hover:text-red-600 transition-colors">
-                    {getIconForCard(index, "perk")}
-                  </div>
+                <Image
+                  src={pick(gainImages, gainFallback, card.title, index)}
+                  alt={card.title}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-colors duration-500 group-hover:from-red-950/90" />
+                <div className="relative w-12 h-12 bg-white/95 rounded-xl flex items-center justify-center shadow-md">
+                  {getIconForCard(index, "perk")}
                 </div>
-                <h3 className="text-lg font-bold text-zinc-900 group-hover:text-red-600 transition-colors">
-                  {card.title}
-                </h3>
+                <div className="relative">
+                  <span className="block h-0.5 w-8 bg-red-600 mb-3 transition-all duration-500 group-hover:w-16" />
+                  <h3 className="text-lg font-bold text-white leading-snug">
+                    {card.title}
+                  </h3>
+                </div>
               </div>
             ))}
           </div>
