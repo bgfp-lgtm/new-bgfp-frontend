@@ -55,12 +55,12 @@ export default function Header({ data, services }: HeaderProps) {
   }, []);
 
   useEffect(() => {
+    // Lock <html> only. Locking <body> as well makes it its own scroll box, so
+    // the sticky header (and its close button) jumps back to the page top.
     const root = document.documentElement;
     root.style.overflow = isMenuOpen ? "hidden" : "";
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
     return () => {
       root.style.overflow = "";
-      document.body.style.overflow = "";
     };
   }, [isMenuOpen]);
 

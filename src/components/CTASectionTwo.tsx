@@ -34,14 +34,15 @@ const QuoteFormModal = ({
   >("idle");
 
   useEffect(() => {
+    // Lock the page on <html> only: locking <body> too breaks sticky headers.
+    const root = document.documentElement;
     if (isOpen) {
-      document.body.style.overflow = "hidden";
+      root.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
       setStatus("idle"); // Reset status when modal closes
     }
     return () => {
-      document.body.style.overflow = "unset";
+      root.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -88,7 +89,11 @@ const QuoteFormModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4">
+    // data-lenis-prevent: the wheel scrolls this form, not the page behind it.
+    <div
+      data-lenis-prevent
+      className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
+    >
       <div
         className="absolute inset-0 bg-zinc-900/90 backdrop-blur-sm transition-opacity"
         onClick={onClose}

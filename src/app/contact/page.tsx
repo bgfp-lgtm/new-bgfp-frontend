@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -115,6 +115,19 @@ export default function ContactPage() {
       setZone("Asia/Kolkata");
   }, []);
 
+  // Each step has a different height, so on phones the new step could open with
+  // its first fields above the screen. Bring the card's top back into view.
+  const cardRef = useRef<HTMLDivElement>(null);
+  const view = status === "success" ? "done" : step;
+  const shownView = useRef(view);
+  useEffect(() => {
+    if (shownView.current === view) return;
+    shownView.current = view;
+    const card = cardRef.current;
+    if (card && card.getBoundingClientRect().top < 0)
+      card.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [view]);
+
   const slotLabel = useMemo(() => {
     if (day === null || !time || !days[day]) return "";
     const zoneLabel = ZONES.find((z) => z.id === zone)?.label ?? zone;
@@ -219,7 +232,10 @@ export default function ContactPage() {
           </div>
 
           {/* RIGHT: two-step booking card */}
-          <div className="relative rounded-[28px] border border-white/10 bg-neutral-900/70 p-6 shadow-2xl shadow-black/40 backdrop-blur md:p-10">
+          <div
+            ref={cardRef}
+            className="relative scroll-mt-24 rounded-[28px] border border-white/10 bg-neutral-900/70 p-6 shadow-2xl shadow-black/40 backdrop-blur md:p-10"
+          >
             <AnimatePresence mode="wait" initial={false}>
               {status === "success" ? (
                 <motion.div
