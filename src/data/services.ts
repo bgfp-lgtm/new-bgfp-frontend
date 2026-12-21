@@ -301,6 +301,94 @@ const filmVideoSubs: SubService[] = [
       "Digital commercials for YouTube, social and streaming, shot once and delivered in every format, from Birthgiver's UK and India studios.",
   },
   {
+    slug: "ai-video-production",
+    title: "AI Video Production",
+    short: "AI Video Production",
+    summary:
+      "AI-assisted ads and brand videos: AI where it saves time and money, real filming where it earns trust.",
+    heroHeading: "AI video, made by filmmakers.",
+    heroText:
+      "AI-assisted commercials, brand films and social video for the UK and India, with the creative, production and compliance judgement of a film company.",
+    intro: [
+      "AI video tools can now create environments, previsualise a whole commercial, version one ad into many languages and formats, and generate shots that would be too costly to film. What they can't do on their own is decide what the idea should be, which shots must be real, or whether the ad will mislead anyone.",
+      "We use AI where it adds speed, scale or something impossible to film, and we film real people, products and places where trust matters. Every project is planned as one production, so AI shots and live-action footage match in look, sound and story.",
+      "Because the rules are tightening, we also plan for disclosure from the start. In India, ASCI's guidelines on synthetically generated content in ads apply from late December 2026, and in the UK every ad must still meet the CAP and BCAP codes. We flag which shots may need a label before anything is made.",
+    ],
+    capabilities: [
+      {
+        title: "AI previsualisation",
+        text: "Animatics and moving storyboards generated from the script, so you can see the ad before you commit to a shoot.",
+      },
+      {
+        title: "Hybrid AI and live action",
+        text: "Real talent and real products filmed for the moments that need trust, with AI-generated environments, transitions or effects around them.",
+      },
+      {
+        title: "AI-generated scenes",
+        text: "Settings, worlds and visual effects created with AI tools where filming would be impossible or too expensive.",
+      },
+      {
+        title: "Versioning at scale",
+        text: "One master ad adapted into lengths, formats, cut-downs and languages for each market and platform.",
+      },
+      {
+        title: "Voice and localisation",
+        text: "Translation, subtitles and voice versions, with consent in place for any voice or likeness that is replicated.",
+      },
+      {
+        title: "Disclosure and rights checks",
+        text: "Each AI shot reviewed for labelling under ASCI and UK ad rules, and for the rights in the tools and assets used.",
+      },
+    ],
+    deliverables: [
+      "Creative concept and script",
+      "AI animatic or previsualisation",
+      "Hero AI or hybrid commercial",
+      "Cut-downs in 16:9, 1:1, 4:5 and 9:16",
+      "Language and market versions",
+      "Shot list of AI content, with labelling notes",
+    ],
+    faqs: [
+      {
+        question: "What is AI video production?",
+        answer:
+          "It is making video with generative AI tools for some or all of the images, sound or voice, alongside the usual stages of idea, script, edit and delivery. In practice most strong AI ads are hybrid: AI for scenes, effects and versions, with real filming for people and products.",
+      },
+      {
+        question: "Can you make a fully AI-generated TV commercial?",
+        answer:
+          "Yes, where the idea suits it, for example stylised, fantastical or concept-led ads. Where an ad depends on a real person, a real product demonstration or a testimonial, we recommend filming those moments for real, because audiences trust them more and the ad rules are stricter.",
+      },
+      {
+        question: "Do AI-generated ads need to be labelled?",
+        answer:
+          "In India, ASCI's guidelines require a label when synthetic content could materially influence a consumer's decision, such as AI influencers, digital replicas of real people or products that don't exist yet. Routine edits, decorative backgrounds and obvious fantasy don't need one. In the UK, ads must not mislead under the CAP and BCAP codes, whatever tools are used. This is not legal advice; we flag shots for your legal team to review.",
+      },
+      {
+        question: "Is AI video cheaper than a traditional shoot?",
+        answer:
+          "It can be, especially for previsualisation, environments that would be costly to build or travel to, and versioning one ad into many. It does not remove the need for creative, direction, editing, sound and approvals, and fully AI ads can take many rounds to reach broadcast quality. We'll recommend the mix that gives the best result for your budget.",
+      },
+      {
+        question: "Who owns AI-generated footage?",
+        answer:
+          "Ownership depends on the tools used, their licence terms and the law where the ad runs. We agree the tools and the rights position with you before production and avoid using real people's likeness, voices or copyrighted material without permission.",
+      },
+      {
+        question: "Do you make AI videos for brands in India and the UK?",
+        answer:
+          "Yes. We work from London and across India, so one team can create the idea, produce the AI and live-action elements and deliver versions for both markets.",
+      },
+    ],
+    related: ["tv-commercials", "digital-commercials", "social-media-video"],
+    image: "/services/video/visual-effects.jpg",
+    heroVideo: "/services/video/visual-effects.mp4",
+    ctaTopic: "AI video",
+    seoTitle: "AI Video Production Company UK & India | Birthgiver",
+    seoDescription:
+      "AI video production for brands in the UK and India: AI-assisted and hybrid commercials, AI previsualisation, versioning and labelling checks.",
+  },
+  {
     slug: "brand-films",
     title: "Brand Film Production",
     short: "Brand Films",
