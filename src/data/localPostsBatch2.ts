@@ -373,7 +373,7 @@ London has thousands of production companies and freelancers, so filter hard on 
 
 If you market in both countries, working with one company that produces in both keeps the creative consistent and the versions coordinated: one brief, one idea, locally shot or locally adapted. That's how Birthgiver works, from our London studio and across India.
 
-![Crew preparing a camera for a shoot](/blog/crew-setting-up-office-shoot.jpg)
+![Crew lighting a petrol station location for a shoot](/blog/petrol-station-location-set.jpg)
 
 *Good productions are won in pre-production: the plan, the locations and the people.*
 

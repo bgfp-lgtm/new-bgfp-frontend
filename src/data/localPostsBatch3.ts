@@ -23,8 +23,8 @@ export const localPostsBatch3: LocalPost[] = [
     date: "2026-12-21T10:00:00.000Z",
     updatedAt: "2026-12-21T10:00:00.000Z",
     image: {
-      url: "/blog/presenter-on-studio-set.jpg",
-      alt: "Presenter on a studio set during a video shoot",
+      url: "/blog/ai-drinks-ad-bottle-on-golf-course.jpg",
+      alt: "Drinks bottle standing in long grass on a golf course, a frame from an AI-generated ad",
     },
     content: `**Short answer:** from around **29 December 2026**, ads in India that use AI or other "synthetically generated content" (SGC) in a way that could change what a consumer believes about the product must carry a clear label, such as "Video created using AI". Routine edits, decorative backgrounds, obvious fantasy and subtitles need no label. Some uses, such as fake testimonials or a person's likeness without consent, break the ASCI Code **even with a label**.
 
@@ -101,7 +101,7 @@ If your idea depends on one of these, rethink the idea rather than the label.
 
 If you run the same campaign in both markets, plan for the stricter version. India now has a written test for AI labels in ads. A single edit plan with labelled and unlabelled versions saves re-editing later. We produce in both countries from London and across India; see our [Mumbai](/film-production/mumbai) and [Delhi](/film-production/delhi) pages.
 
-![Crew preparing a camera dolly on set](/blog/crew-preparing-camera-dolly.jpg)
+![AI-generated packshot of a drinks bottle with water droplets](/blog/ai-generated-drinks-packshot.jpg)
 
 *Deciding which shots will be real and which will be generated is now a compliance question as well as a creative one.*
 
@@ -125,8 +125,8 @@ Planning an AI-assisted [TV commercial](/services/film-video-production/tv-comme
     date: "2026-12-21T09:00:00.000Z",
     updatedAt: "2026-12-21T09:00:00.000Z",
     image: {
-      url: "/blog/ad-film-commercial-set.jpg",
-      alt: "Film crew working on a commercial set",
+      url: "/blog/pizza-ad-shoot-basil-close-up.jpg",
+      alt: "Close-up of a pizza topped with mozzarella and basil during a food ad shoot",
     },
     content: `**Short answer:** since **5 January 2026**, UK ads for an *identifiable* "less healthy" food or drink can't run on TV or on-demand between **5:30am and 9pm**, and can't run in **paid online media at all**. Brand ads that don't show a specific less healthy product are exempt, and so are smaller businesses with fewer than 250 employees. Two 2026 ASA rulings show the line is drawn tightly: a **named flavour in a click-through offer** and a **sweet's shape and colour** were each enough to break the rules.
 
@@ -188,7 +188,7 @@ Not every food ad fails. Commentary from law firm Birketts notes that the ASA fo
 5. **Brief creators properly.** Gifted or paid creator content is paid media, so the same rules apply to their videos.
 6. **Keep a record** of the nutrient profiling for any product you show, and of your SME status if you rely on that exemption.
 
-![Crew setting up for an office shoot](/blog/crew-setting-up-office-shoot.jpg)
+![Pizza baking in a wood-fired oven during a food ad shoot](/blog/pizza-ad-shoot-wood-fired-oven.jpg)
 
 *Planning versions for TV, paid social and owned channels before the shoot avoids costly reshoots.*
 
