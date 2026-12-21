@@ -14,6 +14,15 @@ export default function FooterComponent({ data }: any) {
   // Map social icons to the component array
   const icons = [BsInstagram, BsLinkedin, BsTiktok];
 
+  // Strapi's LinkedIn entry is misspelt ("Linkendin") and its link carries a
+  // logged-in-only "viewAsMember" setting. Strapi is read-only from here, so
+  // tidy both in code.
+  const cleanSocial = (social: any) => {
+    const path = social.path ?? "";
+    if (!/linkedin\.com/i.test(path)) return social;
+    return { ...social, name: "LinkedIn", path: path.split("?")[0] };
+  };
+
   // --- Form State ---
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -84,7 +93,8 @@ export default function FooterComponent({ data }: any) {
 
             {/* Social Icons */}
             <div className="flex items-center gap-4">
-              {data?.socials?.map((social: any, index: number) => {
+              {data?.socials?.map((raw: any, index: number) => {
+                const social = cleanSocial(raw);
                 const IconComponent = icons[index] || BsInstagram;
                 return (
                   <Link
@@ -177,8 +187,8 @@ export default function FooterComponent({ data }: any) {
                       status === "success"
                         ? "bg-green-600 text-white"
                         : status === "error"
-                        ? "bg-red-800 text-white"
-                        : "bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-900/20 hover:shadow-red-900/40"
+                          ? "bg-red-800 text-white"
+                          : "bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-900/20 hover:shadow-red-900/40"
                     }
                   `}
                 >
@@ -221,7 +231,15 @@ export default function FooterComponent({ data }: any) {
             <span className="text-red-500 font-medium">Working globally</span>
           </div>
 
-          <div className="text-right">{data?.rights}</div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
+            <Link
+              href="/privacy-policy"
+              className="text-neutral-400 underline-offset-4 hover:text-white hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-right">{data?.rights}</span>
+          </div>
         </div>
 
         {/* Giant wordmark and studio clocks */}

@@ -24,15 +24,44 @@ const ZONES = [
   { id: "Asia/Kolkata", label: "New Delhi (India time)" },
 ];
 
-/** The next seven working days, starting tomorrow. */
-function nextWorkingDays(count = 7): Date[] {
+/*
+ * Public holidays when nobody takes calls, by the visitor's chosen time zone.
+ * UK: England and Wales bank holidays (gov.uk). India: the three national
+ * holidays plus Christmas Day. The UK list is dated, so add each new year's
+ * dates from https://www.gov.uk/bank-holidays before the last one passes.
+ */
+const HOLIDAYS: Record<string, string[]> = {
+  "Europe/London": [
+    "2026-12-25",
+    "2026-12-28",
+    "2027-01-01",
+    "2027-03-26",
+    "2027-03-29",
+    "2027-05-03",
+    "2027-05-31",
+    "2027-08-30",
+    "2027-12-27",
+    "2027-12-28",
+  ],
+  "Asia/Kolkata": [],
+};
+const INDIA_FIXED = ["01-26", "08-15", "10-02", "12-25"];
+
+function isHoliday(d: Date, zone: string) {
+  const mmdd = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  if (zone === "Asia/Kolkata") return INDIA_FIXED.includes(mmdd);
+  return (HOLIDAYS[zone] ?? []).includes(`${d.getFullYear()}-${mmdd}`);
+}
+
+/** The next seven working days, starting tomorrow, skipping public holidays. */
+function nextWorkingDays(zone: string, count = 7): Date[] {
   const days: Date[] = [];
   const d = new Date();
   d.setHours(12, 0, 0, 0);
   while (days.length < count) {
     d.setDate(d.getDate() + 1);
     const wd = d.getDay();
-    if (wd !== 0 && wd !== 6) days.push(new Date(d));
+    if (wd !== 0 && wd !== 6 && !isHoliday(d, zone)) days.push(new Date(d));
   }
   return days;
 }
@@ -109,11 +138,16 @@ export default function ContactPage() {
 
   // Dates depend on "today", so build them in the browser only.
   useEffect(() => {
-    setDays(nextWorkingDays());
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta")
       setZone("Asia/Kolkata");
   }, []);
+  // Holidays differ by country, so the day list follows the chosen zone.
+  useEffect(() => {
+    setDays(nextWorkingDays(zone));
+    setDay(null);
+    setTime(null);
+  }, [zone]);
 
   // Each step has a different height, so on phones the new step could open with
   // its first fields above the screen. Bring the card's top back into view.
@@ -301,7 +335,12 @@ export default function ContactPage() {
                     ))}
                   </div>
 
-                  <span className={`${fieldLabel} mt-8`}>Available times</span>
+                  <span className={`${fieldLabel} mt-8`}>
+                    Available times ·{" "}
+                    <span className="text-white/80">
+                      {ZONES.find((z) => z.id === zone)?.label}
+                    </span>
+                  </span>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {TIMES.map((t) => (
                       <button

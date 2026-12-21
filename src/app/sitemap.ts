@@ -63,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/about-us`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/careers`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
     {
       url: `${SITE_URL}/blog`,
       lastModified: latestPost,
