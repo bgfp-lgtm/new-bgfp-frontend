@@ -1,3 +1,4 @@
+import { workPreview } from "@/data/previews/work";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASectionTwo from "@/components/CTASectionTwo";
@@ -75,6 +76,7 @@ export default async function Projects() {
         poster="/home/work-desktop.webp"
         mobileVideo="/home/work-mobile.mp4"
         mobilePoster="/home/work-mobile.webp"
+        preview={workPreview}
         crumbs={[{ name: "Home", href: "/" }, { name: "Our work" }]}
         meta={[`${posters.length} films`, "London", "New Delhi"]}
       >

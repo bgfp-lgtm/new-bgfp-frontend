@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import HeroPreview from "@/components/HeroPreview";
 import ScrambleText from "./ScrambleText";
 
 type Props = {
@@ -14,6 +15,8 @@ type Props = {
   /** Vertical cut for phones (optional). */
   mobileVideo?: string;
   mobilePoster?: string;
+  /** Tiny inline copies of the posters, shown until they load. */
+  preview?: { desktop: string; mobile?: string };
   crumbs?: { name: string; href?: string }[];
   meta?: string[];
   children?: ReactNode;
@@ -31,6 +34,7 @@ export default function CinemaHero({
   poster,
   mobileVideo,
   mobilePoster,
+  preview,
   crumbs,
   meta = [],
   children,
@@ -77,6 +81,7 @@ export default function CinemaHero({
         style={{ scale }}
         className="absolute inset-0 will-change-transform"
       >
+        {preview && <HeroPreview {...preview} />}
         <picture>
           {mobilePoster && (
             <source media="(max-aspect-ratio: 1/1)" srcSet={mobilePoster} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { aboutPreview } from "@/data/previews/about-us";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import CTASection from "@/components/CTASection";
@@ -95,6 +96,7 @@ export default function AboutUs({
                 <HeroVideo
                   src={getStrapiMedia(herosectionData.video.url) || undefined}
                   poster="/home/about-us-hero.webp"
+                  preview={aboutPreview}
                 />
               </div>
             )}

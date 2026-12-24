@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeroPreview from "@/components/HeroPreview";
+import { reelPreview } from "@/data/previews/reel";
 
 // Homepage background: a reel cut from our own films (Ferrari, Hollywood
 // Manor, the BGFP showreel, Porsche, Colours of Winter and C1113). Phones get
@@ -44,6 +46,7 @@ export default function HomeReel() {
 
   return (
     <div className="absolute inset-0">
+      <HeroPreview {...reelPreview} />
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcSet={reel.mobile.poster} />
         <img
