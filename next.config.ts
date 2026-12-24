@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     // 31 days so each size is only made once a month.
     formats: ["image/webp"],
     minimumCacheTTL: 2678400,
+    // 60 is for the large cover at the top of the Journal; 75 is the default.
+    qualities: [60, 75],
     deviceSizes: [640, 828, 1080, 1280, 1920],
     remotePatterns: [
       {

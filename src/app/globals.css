@@ -277,9 +277,22 @@ section:has(> .cinema-bar) {
   }
 }
 @media (max-width: 767px) {
+  /* Moving grain redraws the whole hero; phones keep it still. */
+  .cinema-grain {
+    animation: none;
+  }
   .cinema-bar,
   section:has(> .cinema-bar) {
     --bar: 6vh;
+  }
+  /* Same curtain, opened quickly: it must not hide a page that has loaded. */
+  .cinema-bar {
+    animation-duration: 0.55s;
+    animation-delay: 0s;
+  }
+  .cinema-fade {
+    animation-duration: 0.4s;
+    animation-delay: 0.15s;
   }
   @keyframes cinema-open {
     to {

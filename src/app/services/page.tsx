@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaArrowDown, FaArrowRight } from "react-icons/fa";
 import CTASection from "@/components/CTASection";
 import FaqSection from "@/components/FaqSection";
+import HeroVideo from "@/components/HeroVideo";
 import LogoLoop from "@/components/homepage/LogoLoop";
 import JsonLd from "@/components/JsonLd";
 import NewsletterSection from "@/components/NewsletterSection";
@@ -76,17 +77,12 @@ export default async function Services() {
       {/* --- 1. HERO SECTION --- */}
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 px-6 md:px-12 bg-zinc-900 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-70"
-          >
-            {herosection?.video?.url && (
-              <source src={herosection.video.url} type="video/mp4" />
-            )}
-          </video>
+          <div className="absolute inset-0 opacity-70">
+            <HeroVideo
+              src={herosection?.video?.url}
+              poster="/home/services-hero.webp"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         </div>
 

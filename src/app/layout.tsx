@@ -23,6 +23,9 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-dm-sans",
+  // Not preloaded: on a phone it competed with the main picture. Text shows
+  // at once in a size-matched fallback until it arrives.
+  preload: false,
 });
 
 // Headlines: a sharper display face; body text stays in DM Sans.

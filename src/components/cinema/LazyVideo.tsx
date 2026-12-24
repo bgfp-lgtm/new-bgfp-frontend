@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { lazyPoster } from "@/lib/lazyPoster";
 
 /** Silent loop that only downloads and plays while it is on screen. */
 export default function LazyVideo({
@@ -16,7 +17,9 @@ export default function LazyVideo({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stopPoster = lazyPoster(el, poster);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return stopPoster;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -27,12 +30,14 @@ export default function LazyVideo({
       { rootMargin: "200px" },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [src]);
+    return () => {
+      stopPoster();
+      io.disconnect();
+    };
+  }, [src, poster]);
   return (
     <video
       ref={ref}
-      poster={poster}
       muted
       loop
       playsInline

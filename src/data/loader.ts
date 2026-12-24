@@ -174,7 +174,10 @@ export async function getBlogBySlug(slug: string) {
   const url = new URL(path, BASE_URL);
 
   url.search = blogBySlugQuery(slug);
-  const response = await fetchAPI(url.href, { method: "GET" });
+  const response = await fetchAPI(url.href, {
+    method: "GET",
+    next: { revalidate: 3600 },
+  });
   return Array.isArray(response?.data)
     ? { ...response, data: response.data.map(withCoverOverride) }
     : response;

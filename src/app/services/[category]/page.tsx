@@ -168,9 +168,9 @@ export default async function CategoryPage({ params }: Props) {
             title="From first idea to final frame."
             text={category.heroText}
             video="/home/film-desktop.mp4"
-            poster="/home/film-desktop.jpg"
+            poster="/home/film-desktop.webp"
             mobileVideo="/home/film-mobile.mp4"
-            mobilePoster="/home/film-mobile.jpg"
+            mobilePoster="/home/film-mobile.webp"
             crumbs={[
               { name: "Home", href: "/" },
               { name: "Services", href: "/services" },

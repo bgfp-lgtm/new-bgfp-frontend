@@ -21,6 +21,7 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 import CTASectionTwo from "../CTASectionTwo";
+import HeroVideo from "../HeroVideo";
 import { internshipIntro, openRoles } from "@/data/openRoles";
 
 // Pictures for the careers page, set here rather than in Strapi. Matched by
@@ -86,6 +87,13 @@ const getIconForCard = (
 };
 
 export default function CareersPage({ careersBlock, cta }: any) {
+  // The Strapi original is 7.5 MB; /home/careers-hero.mp4 is the same clip at
+  // 1 MB. A different video uploaded to Strapi is used as it is.
+  const cmsVideo: string | undefined = careersBlock?.herosection?.video?.url;
+  const heroVideo = cmsVideo?.includes("career_9c4c055476")
+    ? "/home/careers-hero.mp4"
+    : cmsVideo;
+
   // Helpers for grid logic
   const cultureCards = careersBlock?.culture?.cards || [];
   const perkCards = careersBlock?.gain?.cards || [];
@@ -97,18 +105,9 @@ export default function CareersPage({ careersBlock, cta }: any) {
       <section className="relative h-[90vh] w-full flex flex-col justify-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-80"
-          >
-            <source
-              src={careersBlock?.herosection?.video?.url}
-              type="video/mp4"
-            />
-          </video>
+          <div className="absolute inset-0 opacity-80">
+            <HeroVideo src={heroVideo} poster="/home/careers-hero.webp" />
+          </div>
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
         </div>
@@ -122,8 +121,9 @@ export default function CareersPage({ careersBlock, cta }: any) {
             </span>
           </div>
 
+          {/* Visible from the first paint; only the slide waits for scripts. */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter mb-8 text-white max-w-6xl"
@@ -134,9 +134,7 @@ export default function CareersPage({ careersBlock, cta }: any) {
           <div className="flex flex-col md:flex-row justify-between items-end gap-8">
             <div className="max-w-2xl">
               <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
+                initial={false}
                 className="text-gray-200 text-lg md:text-xl leading-relaxed mb-6"
               >
                 {careersBlock?.herosection?.description}
