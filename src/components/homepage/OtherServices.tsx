@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BsCameraVideo,
@@ -15,11 +15,20 @@ import {
   BsEnvelope,
   BsGeoAlt,
 } from "react-icons/bs";
-import { FaArrowRight, FaTimes, FaPaperPlane } from "react-icons/fa";
 import Link from "next/link";
-import { submitEnquiry } from "@/lib/submitEnquiry";
+import { QuoteFormModal } from "@/components/CTASectionTwo";
 
 // --- Component Helpers ---
+
+// The Strapi cards carry no page of their own, so match them by title.
+const SERVICE_LINKS: Record<string, string> = {
+  "Event Coverage": "/services/film-video-production/event-films",
+  "Corporate Videos": "/services/film-video-production/corporate-films",
+  "Music Video Production": "/services/film-video-production/music-videos",
+  "TV and Digital Commercials": "/services/film-video-production/tv-commercials",
+  "Digital Content Creation":
+    "/services/film-video-production/social-media-video",
+};
 
 const ICON_MAP: { [key: string]: React.ReactNode } = {
   "Event Coverage": <BsCameraVideo className="w-6 h-6" />,
@@ -135,248 +144,10 @@ const ContactModal = ({
   </AnimatePresence>
 );
 
-// --- New Quote Form Modal with Google Sheets Integration ---
-const QuoteFormModal = ({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) => {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    inquiryType: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error" | "failed"
-  >("idle");
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-      setStatus("idle"); // Reset status when closing
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message || !form.inquiryType) {
-      setStatus("error");
-      return;
-    }
-
-    try {
-      setStatus("submitting");
-      await submitEnquiry(form);
-
-      setStatus("success");
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        inquiryType: "",
-        message: "",
-      });
-
-      // Close modal after a delay on success
-      setTimeout(() => onClose(), 2000);
-    } catch (error) {
-      console.error("Submission error:", error);
-      setStatus("failed");
-    }
-  };
-
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4">
-      <div
-        className="absolute inset-0 bg-zinc-900/90 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-
-      <div className="relative bg-white w-full max-w-lg rounded-3xl p-8 md:p-10 shadow-2xl animate-in fade-in zoom-in duration-300 max-h-[90vh] overflow-y-auto no-scrollbar">
-        <button
-          onClick={onClose}
-          className="absolute top-6 right-6 text-zinc-400 hover:text-red-600 transition-colors"
-        >
-          <FaTimes size={24} />
-        </button>
-
-        <div className="mb-8">
-          <span className="text-red-600 font-mono text-xs font-bold uppercase tracking-widest mb-2 block">
-            Get in Touch
-          </span>
-          <h3 className="text-3xl font-bold text-zinc-900">
-            Start Your Project
-          </h3>
-        </div>
-
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div>
-            <label className="block text-xs font-bold uppercase text-zinc-500 mb-2">
-              Name
-            </label>
-            <input
-              type="text"
-              aria-label="Your name"
-              name="name"
-              required
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Your Name"
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase text-zinc-500 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              aria-label="Email address"
-              name="email"
-              required
-              value={form.email}
-              onChange={handleChange}
-              placeholder="hello@company.com"
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase text-zinc-500 mb-2">
-              Phone (Optional)
-            </label>
-            <input
-              type="tel"
-              aria-label="Phone number"
-              name="phone"
-              value={form.phone}
-              onChange={handleChange}
-              placeholder="Your Phone Number"
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase text-zinc-500 mb-2">
-              Inquiry Type
-            </label>
-            <div className="relative">
-              <select
-                aria-label="Type of enquiry"
-                name="inquiryType"
-                required
-                value={form.inquiryType}
-                onChange={handleChange}
-                className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all appearance-none cursor-pointer"
-              >
-                <option value="" disabled>
-                  Select an Option
-                </option>
-                <option value="Software Development">
-                  Software Development
-                </option>
-                <option value="Film Production">Film Production</option>
-                <option value="Marketing">Marketing</option>
-              </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-400">
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase text-zinc-500 mb-2">
-              Project Details
-            </label>
-            <textarea
-              aria-label="Your message"
-              name="message"
-              required
-              rows={4}
-              value={form.message}
-              onChange={handleChange}
-              placeholder="Tell us about your project..."
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all resize-none"
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="group/submit flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-bold uppercase tracking-widest text-xs transition-all duration-300 mt-4 bg-transparent border border-red-600 text-red-600 hover:bg-red-600 hover:text-white hover:shadow-lg hover:-translate-y-1"
-          >
-            <span>
-              {status === "submitting"
-                ? "Processing..."
-                : status === "success"
-                  ? "Sent!"
-                  : "Send Request"}
-            </span>
-            {status === "success" ? (
-              <FaPaperPlane />
-            ) : (
-              <FaArrowRight className="transition-transform duration-300 group-hover/submit:translate-x-1" />
-            )}
-          </button>
-
-          {status === "error" && (
-            <p className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest">
-              * Please fill out all required fields.
-            </p>
-          )}
-          {status === "failed" && (
-            <p
-              role="alert"
-              className="mt-2 text-red-600 text-center text-xs font-bold uppercase tracking-widest"
-            >
-              Sorry, your message didn't send. Please try again, or message us
-              on WhatsApp.
-            </p>
-          )}
-        </form>
-      </div>
-    </div>
-  );
-};
-
 // Service Card
 const ServiceCard = ({ service }: { service: any }) => (
   <Link
-    href="/services"
+    href={SERVICE_LINKS[service.title] ?? "/services"}
     className="group relative bg-white p-8 h-full border-r border-gray-100 min-w-[300px] md:min-w-[400px] flex flex-col justify-between hover:bg-red-50/30 transition-colors duration-300 block cursor-pointer"
   >
     <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-red-600 transition-colors duration-300" />

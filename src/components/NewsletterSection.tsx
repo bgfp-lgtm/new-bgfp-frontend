@@ -9,7 +9,7 @@ import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "failed">("idle");
 
   // Same endpoint and payload as the footer signup, so both land in the
   // newsletter sheet. (The form previously only logged to the console.)
@@ -22,7 +22,7 @@ export default function NewsletterSection() {
       setEmail("");
       setStatus("done");
     } catch {
-      setStatus("idle");
+      setStatus("failed");
     }
   };
 
@@ -84,6 +84,11 @@ export default function NewsletterSection() {
                   <FaPaperPlane className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
+              {status === "failed" && (
+                <p role="alert" className="text-sm text-red-400">
+                  Sorry, your sign-up didn&apos;t go through. Please try again.
+                </p>
+              )}
             </div>
 
             {/* Right Image */}
