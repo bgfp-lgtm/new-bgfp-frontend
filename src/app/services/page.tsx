@@ -1,3 +1,4 @@
+import { servicesPreview } from "@/data/previews/services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -81,6 +82,7 @@ export default async function Services() {
             <HeroVideo
               src={herosection?.video?.url}
               poster="/home/services-hero.webp"
+              preview={servicesPreview}
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>

@@ -1,3 +1,4 @@
+import { filmPreview } from "@/data/previews/film";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -171,6 +172,7 @@ export default async function CategoryPage({ params }: Props) {
             poster="/home/film-desktop.webp"
             mobileVideo="/home/film-mobile.mp4"
             mobilePoster="/home/film-mobile.webp"
+            preview={filmPreview}
             crumbs={[
               { name: "Home", href: "/" },
               { name: "Services", href: "/services" },

@@ -1,5 +1,6 @@
 "use client";
 
+import { careersPreview } from "@/data/previews/careers";
 import { motion } from "framer-motion";
 import {
   FaBriefcase,
@@ -106,7 +107,11 @@ export default function CareersPage({ careersBlock, cta }: any) {
         {/* Background Video */}
         <div className="absolute inset-0 w-full h-full z-0">
           <div className="absolute inset-0 opacity-80">
-            <HeroVideo src={heroVideo} poster="/home/careers-hero.webp" />
+            <HeroVideo
+              src={heroVideo}
+              poster="/home/careers-hero.webp"
+              preview={careersPreview}
+            />
           </div>
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />

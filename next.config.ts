@@ -3,6 +3,11 @@ import { serviceRedirects } from "./src/data/services";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    // Put the styles inside each page. As a separate file they shared a slow
+    // phone connection with the scripts, and nothing shows until they arrive.
+    inlineCss: true,
+  },
   images: {
     // Vercel resizes and converts images to WebP per screen size. Cached for
     // 31 days so each size is only made once a month.

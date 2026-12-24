@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import HeroPreview from "@/components/HeroPreview";
 
 /**
  * Hero background: the poster paints first (and is the LCP image), the
@@ -12,10 +13,13 @@ import { useEffect, useState } from "react";
 export default function HeroVideo({
   src,
   poster,
+  preview,
   className = "",
 }: {
   src?: string;
   poster?: string;
+  /** Tiny inline copy of the poster, shown until it loads. */
+  preview?: string;
   className?: string;
 }) {
   const [play, setPlay] = useState(false);
@@ -41,6 +45,7 @@ export default function HeroVideo({
 
   return (
     <div className="absolute inset-0">
+      {preview && <HeroPreview desktop={preview} className={className} />}
       {poster && (
         <Image
           src={poster}
