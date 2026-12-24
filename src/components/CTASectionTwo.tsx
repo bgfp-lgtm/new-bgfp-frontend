@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -14,7 +14,8 @@ import { FaTimes, FaArrowRight, FaPaperPlane } from "react-icons/fa";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 
 // --- 1. Quote Form Modal (Get Your Quote) with Google Sheets Integration ---
-const QuoteFormModal = ({
+// Shared with the homepage (OtherServices), so keep this the only copy.
+export const QuoteFormModal = ({
   isOpen,
   onClose,
 }: {
@@ -33,6 +34,10 @@ const QuoteFormModal = ({
     "idle" | "submitting" | "success" | "error" | "failed"
   >("idle");
 
+  // Goes up each time the pop-up closes, so a slow reply to an earlier send
+  // can't clear or close a form that has since been reopened.
+  const visit = useRef(0);
+
   useEffect(() => {
     // Lock the page on <html> only: locking <body> too breaks sticky headers.
     const root = document.documentElement;
@@ -43,8 +48,17 @@ const QuoteFormModal = ({
     }
     return () => {
       root.style.overflow = "";
+      visit.current += 1;
     };
   }, [isOpen]);
+
+  // Close shortly after a successful send. The cleanup cancels the timer if
+  // the visitor closes the pop-up first, so it can't shut a reopened form.
+  useEffect(() => {
+    if (!isOpen || status !== "success") return;
+    const id = setTimeout(onClose, 2000);
+    return () => clearTimeout(id);
+  }, [isOpen, status, onClose]);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -64,10 +78,12 @@ const QuoteFormModal = ({
       return;
     }
 
+    const sentFrom = visit.current;
     try {
       setStatus("submitting");
 
       await submitEnquiry(form);
+      if (visit.current !== sentFrom) return;
 
       setStatus("success");
       setForm({
@@ -77,11 +93,9 @@ const QuoteFormModal = ({
         inquiryType: "",
         message: "",
       });
-
-      // Auto-close modal after success message
-      setTimeout(() => onClose(), 2000);
     } catch (error) {
       console.error("Submission error:", error);
+      if (visit.current !== sentFrom) return;
       setStatus("failed");
     }
   };

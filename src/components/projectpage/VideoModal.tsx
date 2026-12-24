@@ -29,13 +29,15 @@ export default function VideoModal({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    // Lock the page on <html> only: locking <body> too breaks sticky headers.
+    const root = document.documentElement;
     if (open) {
       document.addEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "hidden";
+      root.style.overflow = "hidden";
     }
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      root.style.overflow = "";
     };
   }, [open, onClose]);
 
@@ -47,7 +49,9 @@ export default function VideoModal({
   if (!open || !videoUrl) return null;
 
   return (
+    // data-lenis-prevent: smooth scrolling must not move the page behind.
     <div
+      data-lenis-prevent
       className="fixed inset-0 z-[9999] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
