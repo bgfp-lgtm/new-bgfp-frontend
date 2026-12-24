@@ -13,7 +13,6 @@ export default function OurBrandsLogos({ data }: any) {
           width={brand.width || 120}
           height={brand.height || 45}
           className="h-[45px] w-auto object-contain"
-          unoptimized
           // Logos are usually below the fold or small enough that lazy is fine,
           // but if they are in viewport, priority might be needed.
           // Given "OurBrandsLogos", it's likely further down -> lazy default is good.

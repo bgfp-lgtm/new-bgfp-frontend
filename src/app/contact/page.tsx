@@ -13,6 +13,7 @@ import {
   FaMapMarkerAlt,
   FaPhoneAlt,
 } from "react-icons/fa";
+import LazyMap from "@/components/LazyMap";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 
 /* ---------- booking helpers ---------- */
@@ -521,15 +522,9 @@ export default function ContactPage() {
       {/* Map */}
       <section className="px-3 pb-3 md:px-4 md:pb-4">
         <div className="h-[50vh] min-h-[360px] overflow-hidden rounded-[28px] md:rounded-[36px]">
-          <iframe
+          <LazyMap
             title="Birthgiver Film Productions, Seymour Road, London"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2479.231221193306!2d-0.12267682337651047!3d51.582315771832815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b947c49b085%3A0xc3f58a36916578a1!2sSeymour%20Rd%2C%20London%20N8%200BH%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
             className="h-full w-full grayscale invert-[.9] contrast-[.9]"
           />
         </div>

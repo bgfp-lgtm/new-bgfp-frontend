@@ -72,9 +72,9 @@ export default async function Projects() {
         title="Films that move."
         text="Commercials, brand films and trailers, made by one team across the UK and India."
         video="/home/work-desktop.mp4"
-        poster="/home/work-desktop.jpg"
+        poster="/home/work-desktop.webp"
         mobileVideo="/home/work-mobile.mp4"
-        mobilePoster="/home/work-mobile.jpg"
+        mobilePoster="/home/work-mobile.webp"
         crumbs={[{ name: "Home", href: "/" }, { name: "Our work" }]}
         meta={[`${posters.length} films`, "London", "New Delhi"]}
       >

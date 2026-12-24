@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { lazyPoster } from "@/lib/lazyPoster";
 
 // Short silent loops cut from our own productions.
 const scenes = [
@@ -21,7 +22,13 @@ function Scene({ n, label }: { n: number; label: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stopPoster = lazyPoster(
+      el,
+      `/home/scenes/scene-${n}.webp`,
+      el.closest("section") ?? el,
+    );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return stopPoster;
     // Load and play only while the card is on screen.
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -33,14 +40,16 @@ function Scene({ n, label }: { n: number; label: string }) {
       { rootMargin: "100px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      stopPoster();
+      io.disconnect();
+    };
   }, [n]);
 
   return (
     <figure className="relative aspect-[4/5] w-[68vw] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 sm:w-[44vw] md:w-[300px] lg:w-[340px]">
       <video
         ref={ref}
-        poster={`/home/scenes/scene-${n}.jpg`}
         muted
         loop
         playsInline

@@ -13,7 +13,7 @@ import Markdown, { type Components } from "react-markdown";
 import ShareButton from "@/components/blog/ShareButton";
 import CTASectionTwo from "@/components/CTASectionTwo";
 import JsonLd from "@/components/JsonLd";
-import { getBlogBySlug } from "@/data/loader";
+import { getBlogBySlug, getBlogs } from "@/data/loader";
 import {
   blogPostingJsonLd,
   breadcrumbJsonLd,
@@ -22,6 +22,15 @@ import {
 } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Posts are built ahead of time and refreshed hourly, so they open at once
+// instead of being rendered on every visit.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const { data } = await getBlogs();
+  return (data ?? []).map((post: { slug: string }) => ({ slug: post.slug }));
+}
 
 /*
  * Styles for post bodies. The page uses `prose` classes, but the Tailwind
@@ -160,6 +169,7 @@ export default async function BlogDetailPage({ params }: Props) {
                     width={1200}
                     height={630}
                     priority
+                    sizes="(min-width: 960px) 896px, 100vw"
                     src={post.image.url}
                     alt={post.image.alt || post.title}
                     className="w-full h-full object-cover"

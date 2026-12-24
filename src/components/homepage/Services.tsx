@@ -11,6 +11,7 @@ import {
   BsCodeSlash,
   BsMegaphone,
 } from "react-icons/bs";
+import { lazyPoster } from "@/lib/lazyPoster";
 import {
   serviceHighlights,
   servicePath,
@@ -25,15 +26,15 @@ import {
 const mediaByPath: { [path: string]: { video: string; poster: string } } = {
   "/film-production": {
     video: "/services/film-production.mp4",
-    poster: "/services/film-production.jpg",
+    poster: "/services/film-production.webp",
   },
   "/marketing-strategy": {
     video: "/services/marketing-strategy.mp4",
-    poster: "/services/marketing-strategy.jpg",
+    poster: "/services/marketing-strategy.webp",
   },
   "/software-development": {
     video: "/services/software-development.mp4",
-    poster: "/services/software-development.jpg",
+    poster: "/services/software-development.webp",
   },
 };
 
@@ -59,8 +60,10 @@ function ServiceVideo({ video, poster }: { video: string; poster: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const stopPoster = lazyPoster(el, poster);
     // Keep a still poster for people who ask for less motion.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return stopPoster;
 
     // Only load and play the clip while the card is on screen.
     const io = new IntersectionObserver(
@@ -74,15 +77,17 @@ function ServiceVideo({ video, poster }: { video: string; poster: string }) {
       { threshold: 0.25 },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    return () => {
+      stopPoster();
+      io.disconnect();
+    };
+  }, [poster]);
 
   return (
     <video
       ref={ref}
       className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
       src={video}
-      poster={poster}
       muted
       loop
       playsInline

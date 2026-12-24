@@ -32,6 +32,7 @@ const pickImg = (
   i: number,
 ) => (title && map[title.trim()]) || fallback[i % fallback.length];
 import CTASectionTwo from "../CTASectionTwo";
+import HeroVideo from "../HeroVideo";
 
 // --- Helper Component ---
 const SafeImage = ({
@@ -90,18 +91,12 @@ export default function AboutUs({
           {/* Background Video */}
           <div className="absolute inset-0 w-full h-full z-0">
             {herosectionData?.video?.url && (
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover opacity-90"
-              >
-                <source
-                  src={getStrapiMedia(herosectionData.video.url) || ""}
-                  type="video/mp4"
+              <div className="absolute inset-0 opacity-90">
+                <HeroVideo
+                  src={getStrapiMedia(herosectionData.video.url) || undefined}
+                  poster="/home/about-us-hero.webp"
                 />
-              </video>
+              </div>
             )}
             {/* Gradient for text readability */}
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
@@ -116,8 +111,9 @@ export default function AboutUs({
               </span>
             </div>
 
+            {/* Visible from the first paint; only the slide waits for scripts. */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter mb-8 text-white max-w-6xl"
@@ -127,7 +123,7 @@ export default function AboutUs({
 
             <div className="flex flex-col md:flex-row justify-between items-end gap-8">
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-gray-200 text-lg md:text-xl max-w-2xl leading-relaxed"
@@ -140,9 +136,7 @@ export default function AboutUs({
 
         {/* --- MAIN CONTENT WRAPPER --- */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          initial={false}
           className="w-full"
         >
           {/* --- SECTION 1: WHAT IS BGFP --- */}

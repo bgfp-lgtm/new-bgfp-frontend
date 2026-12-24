@@ -8,9 +8,9 @@ import { useEffect, useRef, useState } from "react";
 const reel = {
   desktop: {
     video: "/home/reel-desktop.mp4",
-    poster: "/home/reel-desktop.jpg",
+    poster: "/home/reel-desktop.webp",
   },
-  mobile: { video: "/home/reel-mobile.mp4", poster: "/home/reel-mobile.jpg" },
+  mobile: { video: "/home/reel-mobile.mp4", poster: "/home/reel-mobile.webp" },
 };
 
 export default function HomeReel() {

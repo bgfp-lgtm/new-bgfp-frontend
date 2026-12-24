@@ -81,6 +81,7 @@ export default async function BlogPage() {
                     <Image
                       fill
                       priority
+                      quality={60}
                       sizes="(min-width: 1024px) 60vw, 100vw"
                       src={featuredPost.image.url}
                       alt={featuredPost.title}
