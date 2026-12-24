@@ -128,6 +128,11 @@ export default function PrivacyPolicyPage() {
               form submissions for us (Google Apps Script and Google Sheets).
             </li>
             <li>
+              <strong className="text-white">Google Maps</strong> shows the map
+              on our Contact page. It loads with that page, so Google receives
+              your IP address and may set its own cookies.
+            </li>
+            <li>
               <strong className="text-white">Vercel</strong> hosts this website,
               and its servers process technical information such as your IP
               address so pages can load.
