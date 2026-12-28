@@ -694,47 +694,82 @@ const filmVideoSubs: SubService[] = [
     slug: "feature-films",
     title: "Feature Film Production",
     short: "Feature Films",
-    summary: "Feature film development and production support.",
+    summary:
+      "Feature film production services in the UK and India, from script to final delivery.",
     heroHeading: "Stories big enough for the big screen.",
     heroText:
-      "Development, production and post-production support for feature films in the UK and India.",
+      "Feature film production services for producers, directors and investors in London, Mumbai, Delhi and across the UK and India.",
     intro: [
-      "Feature films need careful development, solid planning and a team that can hold a long production together. We support projects from development through to post.",
-      "Whether you need a full production partner or specific services such as crew, post or VFX, we'll shape our involvement around your film.",
+      "A feature film is a long commitment, and most problems start before the first shoot day: a script that costs more than the budget, a schedule with no slack, or post-production nobody planned for. We work through those questions early, so the film you shoot is the film you can afford to finish.",
+      "You can bring us in as the production company for the whole film, or for one part of it: development, line production, crew, locations, a shoot in the UK or India, or post-production and VFX.",
+      "With studios in London and New Delhi, we can also plan a film that shoots in both countries as one production, with one schedule and one point of contact.",
     ],
     capabilities: [
       {
         title: "Development",
-        text: "Script development, lookbooks and pitch materials.",
+        text: "Script notes and rewrites, lookbooks, pitch decks and proof-of-concept scenes to show investors and partners.",
       },
       {
-        title: "Production planning",
-        text: "Breakdowns, schedules and budgets.",
+        title: "Budget and schedule",
+        text: "Script breakdowns, shooting schedules and budgets, so you know what the film needs before you commit.",
       },
       {
-        title: "Crew and equipment",
-        text: "Experienced crews and cinema camera packages.",
+        title: "Line production",
+        text: "Day-to-day running of the shoot: crew, contracts, transport, accommodation, equipment and cost tracking.",
       },
       {
-        title: "Locations in the UK and India",
-        text: "Scouting and permits in both countries.",
+        title: "Casting and crew",
+        text: "Casting support, heads of department and local crew in the UK and India.",
       },
       {
-        title: "Post-production",
-        text: "Edit, grade, sound and VFX.",
+        title: "Locations and permissions",
+        text: "Scouting, recces and filming permissions in London, Mumbai, Delhi and other parts of the UK and India.",
       },
       {
-        title: "Marketing materials",
-        text: "Trailers, key art and festival strategy.",
+        title: "Post-production and VFX",
+        text: "Edit, colour grade, sound design, mix, visual effects and delivery files.",
+      },
+      {
+        title: "Trailer and launch materials",
+        text: "Trailers, posters, stills and festival strategy, planned while the film is still shooting.",
       },
     ],
     deliverables: [
-      "Development materials",
-      "Production services",
-      "Post-production and VFX",
-      "Trailers and key art",
+      "Script breakdown, budget and schedule",
+      "Lookbook and pitch materials",
+      "Crew, equipment and locations",
+      "Edit, grade, sound and VFX",
+      "Cinema, festival and streaming files",
+      "Trailer and key art",
+    ],
+    process: [
+      {
+        title: "Script and scope",
+        text: "We read the script, talk through your plans and agree which parts of the film you want us to handle.",
+      },
+      {
+        title: "Budget and plan",
+        text: "We break down the script, build the schedule and budget, and flag scenes that could be simplified.",
+      },
+      {
+        title: "Pre-production",
+        text: "Cast, crew, locations, permissions, insurance and design are locked before the shoot begins.",
+      },
+      {
+        title: "Shoot",
+        text: "One production team runs the shoot day to day and reports progress and spend against the plan.",
+      },
+      {
+        title: "Post and delivery",
+        text: "Edit, grade, sound and VFX, then the files and materials your distributor, festival or platform asks for.",
+      },
     ],
     faqs: [
+      {
+        question: "What do feature film production services include?",
+        answer:
+          "They cover everything needed to turn a script into a finished film: development, budgeting and scheduling, casting, crew, locations and permissions, the shoot, editing, colour, sound, visual effects and delivery. You can hire a company for the whole film or for selected stages.",
+      },
       {
         question: "Do you co-produce or provide services?",
         answer:
@@ -743,14 +778,40 @@ const filmVideoSubs: SubService[] = [
       {
         question: "Can you help with shooting in India?",
         answer:
-          "Yes. With a studio in New Delhi, we can help with locations, crew and logistics in India.",
+          "Yes. With a studio in New Delhi, we can help with locations, crew, permissions and logistics in India, including for producers based in the UK. Productions from outside India may need central government permission as well as local permissions, so we plan that at the start.",
+      },
+      {
+        question:
+          "Can an Indian production shoot its film in London or the UK?",
+        answer:
+          "Yes. Our London studio can help with UK crew, equipment, locations and borough filming permissions. Visas, insurance and any work permissions need to be planned early, with specialist advice where needed.",
+      },
+      {
+        question: "How much does it cost to produce a feature film?",
+        answer:
+          "It depends on the script more than anything else: the number of locations, shoot days, cast, period detail, stunts and visual effects. The reliable way to get a figure is a script breakdown and schedule, which is where we start. Send us the script, or a synopsis and your budget range, and we'll tell you what we need to prepare one.",
+      },
+      {
+        question: "How long does it take to make a feature film?",
+        answer:
+          "Plan in months rather than weeks, and often more than a year from finished script to finished film. The shoot is usually the shortest stage. Development, finance, pre-production and post-production take most of the time.",
+      },
+      {
+        question: "Are there tax credits or incentives for feature films?",
+        answer:
+          "Both the UK and India run government schemes for qualifying films. In the UK, a film generally needs to be certified as British, through a cultural test or an official co-production treaty, before it can claim. The rules and rates change, so check the current position with the BFI, HMRC or India Cine Hub, and take advice from a specialist accountant before you build an incentive into your budget.",
+      },
+      {
+        question: "Can you handle only the post-production or VFX?",
+        answer:
+          "Yes. We can take on the edit, colour, sound or visual effects for a film that has already been shot. It helps to talk before the shoot if you can, so footage is recorded in a way that suits the finish.",
       },
     ],
     related: ["short-films", "documentaries", "music-videos"],
     image: img("feature-films"),
-    seoTitle: "Feature Film Production Support UK & India | Birthgiver",
+    seoTitle: "Feature Film Production Company UK & India | Birthgiver",
     seoDescription:
-      "Feature film development, production and post-production support in the UK and India from Birthgiver Film Productions.",
+      "Feature film production services in London, Mumbai, Delhi and across the UK and India: development, budgets, line production, crew, locations and post.",
   },
   {
     slug: "event-films",
